@@ -1,0 +1,371 @@
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:19:26"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:19:49"}
+{"message":"Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:22:05"}
+{"message":"Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:22:14"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:22:25"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:28:56"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:39:50"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:40:14"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:42:04"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:42:16"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:42:31"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:42:44"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:43:36"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:46:10"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 12:46:10"}
+{"message":"🟢 dependencyInjectorLoader loaded","level":"info","timestamp":"2020-06-01 12:46:10"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:46:20"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 12:46:20"}
+{"message":"🟢 dependency Injector loaded","level":"info","timestamp":"2020-06-01 12:46:20"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 12:46:24"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 12:46:24"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 12:46:24"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:08:00"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:08:00"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:08:00"}
+{"message":"🔴 404 | Not fund","level":"info","timestamp":"2020-06-01 13:08:00"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:08:15"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:08:15"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:08:15"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:09:26"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:09:26"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:09:26"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:09:36"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:13:29"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:13:29"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:13:29"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:13:33"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:13:58"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:13:58"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:13:58"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:13:59"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:15:47"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:15:47"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:15:47"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:15:49"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:17:02"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:17:02"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:17:02"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:24:53"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:24:53"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:24:53"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:25:01"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:25:01"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:25:01"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:26:09"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:26:09"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:26:09"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:26:39"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:26:39"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:26:39"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:29:23"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:29:23"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:29:23"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:30:09"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:30:09"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:30:09"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:34:55"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:34:55"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:34:55"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:36:44"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:36:44"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:36:44"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:37:04"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:37:04"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:37:04"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:37:17"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:37:17"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:37:17"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:44:45"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:44:45"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:44:45"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:44:52"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:44:52"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:44:52"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:46:08"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:46:08"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:46:08"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:46:15"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:46:21"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:46:30"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:46:36"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:46:50"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:46:58"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:46:58"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:46:58"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:46:59"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:47:17"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:47:17"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:47:17"}
+{"message":"Calling Sign-Up endpoint with body","level":"debug","timestamp":"2020-06-01 13:47:19"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:48:04"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:48:04"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:48:04"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:48:16"}
+{"message":"Calling Sign-Up endpoint with body","level":"debug","timestamp":"2020-06-01 13:48:19"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:49:53"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:49:53"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:49:53"}
+{"message":"Calling Sign-Up endpoint with body","level":"debug","timestamp":"2020-06-01 13:49:57"}
+{"message":"Calling Sign-Up endpoint with body","level":"debug","timestamp":"2020-06-01 13:50:07"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 13:50:46"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:52:26"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:52:26"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:52:26"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:54:09"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:54:09"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:54:09"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 13:54:26"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 13:54:26"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 13:54:26"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 14:00:02"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 14:00:02"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 14:00:02"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 14:00:25"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 14:00:25"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 14:00:25"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 19:44:07"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 19:44:07"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 19:44:07"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 19:44:36"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 19:44:36"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 19:44:36"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:44:57"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:44:57"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:45:16"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:45:34"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 19:45:53"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 19:45:53"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 19:45:53"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 19:45:59"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 19:45:59"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 19:45:59"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:45:59"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:46:02"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 19:46:47"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 19:46:47"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 19:46:47"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:46:54"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 19:48:00"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 19:48:00"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 19:48:00"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:48:01"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:48:04"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 19:48:12"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 19:48:12"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 19:48:12"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:48:15"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 19:48:16"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 19:48:55"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 19:48:55"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 19:48:55"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 19:49:52"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 19:49:52"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 19:49:52"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:02:48"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:02:48"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:02:48"}
+{"message":"Calling Sign-Up endpoint with body","level":"debug","timestamp":"2020-06-01 20:02:57"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 20:03:09"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 20:03:30"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:05:09"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:05:10"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:05:10"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:05:48"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:05:48"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:05:48"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:06:24"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:06:24"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:06:24"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:06:36"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:06:36"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:06:36"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:06:50"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:06:50"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:06:50"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:07:13"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:07:13"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:07:13"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:07:41"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:07:41"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:07:41"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:09:04"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:09:04"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:09:04"}
+{"message":"Calling Sign-Up endpoint with body","level":"debug","timestamp":"2020-06-01 20:09:06"}
+{"message":"Calling Sign-Up endpoint with body","level":"debug","timestamp":"2020-06-01 20:10:22"}
+{"message":"Calling Sign-Up endpoint with body","level":"debug","timestamp":"2020-06-01 20:10:56"}
+{"message":"Calling Sign-Up endpoint with body","level":"debug","timestamp":"2020-06-01 20:11:19"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:12:03"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:12:03"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:12:03"}
+{"message":"Calling Sign-Up endpoint with body","level":"debug","timestamp":"2020-06-01 20:12:03"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:14:49"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:14:49"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:14:49"}
+{"message":"🔵 Callign /api/auth/signup endpoint with body: [object Object]","level":"debug","timestamp":"2020-06-01 20:14:50"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:16:22"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:16:22"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:16:22"}
+{"level":"debug","message":"🔵 Callign /api/auth/signup endpoint with body: { username: 'paulpuga' }","timestamp":"2020-06-01 20:16:24"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:16:55"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:16:55"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:16:55"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:17:28"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:17:28"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:17:28"}
+{"message":"🔵 Calling /api/status endpoint with body: %o","level":"debug","timestamp":"2020-06-01 20:17:29"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:17:46"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:17:46"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:17:46"}
+{"message":"🔵 Calling /api/status endpoint","level":"debug","timestamp":"2020-06-01 20:17:46"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:19:25"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:19:25"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:19:25"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-01 20:19:37"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:23:45"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:23:45"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:23:45"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-01 20:24:40"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:24:49"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:24:49"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:24:49"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-01 20:24:53"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:26:30"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:26:30"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:26:30"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:28:53"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:28:53"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:28:53"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:35:41"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:35:41"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:35:41"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:37:02"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:37:02"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:37:02"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:37:20"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:37:20"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:37:20"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:38:02"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:38:02"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:38:02"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:38:13"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:38:13"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:38:13"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:38:29"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:38:29"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:38:29"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:40:00"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:40:00"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:40:00"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:41:02"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:41:02"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:41:02"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:41:56"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:41:56"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:41:56"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:42:21"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:42:21"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:42:21"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:43:07"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:43:07"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:43:07"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:43:16"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:43:16"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:43:16"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:44:05"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:44:05"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:44:05"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:44:35"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:44:35"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:44:35"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:45:49"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:45:49"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:45:49"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:48:18"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:48:18"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:48:18"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:48:31"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:48:31"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:48:31"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:48:53"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:48:53"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:48:53"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:49:30"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:49:30"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:49:30"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:52:22"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:52:22"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:52:22"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:53:21"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:53:21"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:53:21"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:54:37"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:54:37"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:54:37"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:55:01"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:55:01"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:55:01"}
+{"message":"🔴 404 | Not fund","level":"error","timestamp":"2020-06-01 20:55:27"}
+{"message":"🔵 Calling /api/status endpoint","level":"debug","timestamp":"2020-06-01 20:55:41"}
+{"message":"🔵 Calling /api/status endpoint","level":"debug","timestamp":"2020-06-01 20:58:23"}
+{"message":"🔵 Calling /api/status endpoint","level":"debug","timestamp":"2020-06-01 20:58:27"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:58:41"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:58:41"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:58:41"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 20:59:50"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 20:59:50"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 20:59:50"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:00:29"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:00:29"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:00:29"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:01:45"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:01:45"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:01:45"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:02:08"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:02:08"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:02:08"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:02:21"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:02:21"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:02:21"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:02:57"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:02:57"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:02:57"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:03:52"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:03:52"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:03:52"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:04:56"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:04:56"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:04:56"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:06:18"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:06:18"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:06:18"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-01 21:08:40"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-01 21:09:16"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:09:47"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:10:55"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:10:55"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:10:55"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-01 21:11:11"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-01 21:11:12"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:11:39"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:11:39"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:11:39"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:12:04"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:12:04"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:12:04"}
+{"message":"🔴 Error: \"name\" is required","level":"error","timestamp":"2020-06-01 21:12:08"}
+{"message":"🔴 Error: \"name\" is required","level":"error","timestamp":"2020-06-01 21:12:13"}
+{"message":"🔴 Error: \"name\" is required","level":"error","timestamp":"2020-06-01 21:12:15"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:13:17"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:13:17"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:13:17"}
+{"message":"🔴 Error In the body segment, \"name\" is required","level":"error","timestamp":"2020-06-01 21:13:20"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-01 21:13:35"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-01 21:13:38"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:14:37"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:14:37"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:14:37"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:33:45"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:33:45"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:33:45"}
