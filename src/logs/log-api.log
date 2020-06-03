@@ -369,3 +369,136 @@
 {"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:33:45"}
 {"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:33:45"}
 {"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:33:45"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:41:05"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:41:05"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:41:05"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-01 21:41:46"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-01 21:41:46"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-01 21:41:46"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 12:06:18"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 12:06:18"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 12:06:18"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 12:11:26"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 12:11:26"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 12:11:26"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { names: 'paul' }","timestamp":"2020-06-02 12:12:05"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { names: 'paul' }","timestamp":"2020-06-02 12:12:11"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 12:12:56"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 12:12:56"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 12:12:56"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:19:00"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:19:00"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:19:00"}
+{"message":"🔴 Error In the body segment, \"name\" is required","level":"error","timestamp":"2020-06-02 13:19:10"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:19:27"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:19:27"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:19:27"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:19:49"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:19:49"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:19:49"}
+{"message":"🔴 Error In the body segment, \"name\" is required","level":"error","timestamp":"2020-06-02 13:19:53"}
+{"message":"🔴 Error In the body segment, \"name\" is required","level":"error","timestamp":"2020-06-02 13:19:55"}
+{"message":"🔴 Error In the body segment, \"name\" is required","level":"error","timestamp":"2020-06-02 13:19:57"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:21:03"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:21:03"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:21:03"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:21:22"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:21:22"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:21:22"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:23:48"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:23:48"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:23:48"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:27:03"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:27:03"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:27:03"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:30:09"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:30:09"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:30:09"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:30:20"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:30:20"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:30:20"}
+{"message":"🔴 Error In the body segment, \"name\" is required","level":"error","timestamp":"2020-06-02 13:30:29"}
+{"message":"🔴 Error In the body segment, \"name\" is required","level":"error","timestamp":"2020-06-02 13:30:30"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:31:18"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:31:18"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:31:18"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:32:08"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:32:08"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:32:08"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:33:02"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:33:38"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:33:38"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:33:38"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:33:55"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:33:55"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:33:55"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:34:06"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:34:06"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:34:06"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:34:19"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:34:19"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:34:19"}
+{"message":"🔴 Error In the body segment, \"name\" is required","level":"error","timestamp":"2020-06-02 13:38:12"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:42:31"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:42:31"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:42:31"}
+{"message":"🔴 Error In the body segment, \"name\" is required","level":"error","timestamp":"2020-06-02 13:42:34"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-02 13:42:39"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: { name: 'paul' }","timestamp":"2020-06-02 13:44:44"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 13:45:43"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 13:45:43"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 13:45:43"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 20:51:35"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 20:52:04"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 20:52:04"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 20:52:04"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 20:52:12"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 20:52:19"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 20:52:19"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 20:52:19"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 20:53:03"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 20:53:03"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 20:53:03"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 20:57:07"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 20:57:07"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 20:57:07"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 20:57:46"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 20:57:46"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 20:57:46"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 20:59:19"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 20:59:42"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 20:59:42"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 20:59:42"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 21:04:42"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 21:04:42"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 21:04:42"}
+{"message":"🔴 Error In the body segment, \"email\" with value \"john\" fails to match the required pattern: /^\\w+@+?\\.$/","level":"error","timestamp":"2020-06-02 21:09:15"}
+{"message":"🔴 Error In the body segment, \"email\" with value \"john@cena.com\" fails to match the required pattern: /^\\w+@+?\\.$/","level":"error","timestamp":"2020-06-02 21:09:34"}
+{"message":"🔴 Error In the body segment, \"email\" with value \"john@cena.com\" fails to match the required pattern: /^\\w+@+?\\.$/","level":"error","timestamp":"2020-06-02 21:09:35"}
+{"message":"🔴 Error In the body segment, \"email\" with value \"john@cena.com\" fails to match the required pattern: /^\\w+@+?\\.$/","level":"error","timestamp":"2020-06-02 21:09:36"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 21:10:31"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 21:10:31"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 21:10:31"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 21:11:06"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 21:11:06"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 21:11:06"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: {\n  role_id: 1,\n  first_name: 'john',\n  last_name: 'Cena',\n  email: 'john@cena.com',\n  username: 'johnCena1',\n  password: '12345678',\n  is_active: true,\n  department: 'WWE',\n  job_title: 'Wrasttler',\n  city: 'Oaxaca',\n  region: 'Oaxaca',\n  hiring_date: 2020-06-03T02:07:30.000Z,\n  employee_code: 1970-01-01T00:00:00.420Z,\n  photo: './photos/johncena',\n  path: '/johncena'\n}","timestamp":"2020-06-02 21:11:13"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: {\n  role_id: 1,\n  first_name: 'John',\n  last_name: 'Cena',\n  email: 'john@cena.com',\n  username: 'johnCena1',\n  password: '12345678',\n  is_active: true,\n  department: 'WWE',\n  job_title: 'Wrasttler',\n  city: 'Oaxaca',\n  region: 'Oaxaca',\n  hiring_date: 2020-06-03T02:07:30.000Z,\n  employee_code: 1970-01-01T00:00:00.420Z,\n  photo: './photos/johncena',\n  path: '/johncena'\n}","timestamp":"2020-06-02 21:11:26"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: {\n  role_id: 1,\n  first_name: 'John',\n  last_name: 'Cena',\n  email: 'john@cena.com',\n  username: 'johnCena1',\n  password: '12345678',\n  is_active: true,\n  department: 'WWE',\n  job_title: 'Wrasttler',\n  city: 'Oaxaca',\n  region: 'Oaxaca',\n  hiring_date: 2020-06-03T02:07:30.000Z,\n  employee_code: 1970-01-01T00:00:00.420Z,\n  photo: './photos/johncena',\n  path: '/johncena'\n}","timestamp":"2020-06-02 21:11:27"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 21:12:04"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 21:12:04"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 21:12:04"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: {\n  role_id: 1,\n  first_name: 'John',\n  last_name: 'Cena',\n  email: 'john@cena.com',\n  username: 'johnCena1',\n  password: '12345678',\n  is_active: true,\n  department: 'WWE',\n  job_title: 'Wrasttler',\n  city: 'Oaxaca',\n  region: 'Oaxaca',\n  hiring_date: 2020-06-03T02:07:30.000Z,\n  employee_code: '420',\n  photo: './photos/johncena',\n  path: '/johncena'\n}","timestamp":"2020-06-02 21:12:10"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: {\n  role_id: 1,\n  first_name: 'John',\n  last_name: 'Cena',\n  email: 'john@cena.com',\n  username: 'johnCena1',\n  password: '12345678',\n  is_active: true,\n  department: 'WWE',\n  job_title: 'Wrasttler',\n  city: 'Oaxaca',\n  region: 'Oaxaca',\n  hiring_date: 2020-06-03T02:07:30.000Z,\n  employee_code: '420',\n  photo: './photos/johncena',\n  path: '/johncena'\n}","timestamp":"2020-06-02 21:12:13"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 21:12:41"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 21:12:41"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 21:12:41"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: {\n  role_id: 1,\n  first_name: 'John',\n  last_name: 'Cena',\n  email: 'john@cena.com',\n  username: 'johnCena1',\n  password: '12345678',\n  is_active: true,\n  department: 'WWE',\n  job_title: 'Wrasttler',\n  city: 'Oaxaca',\n  region: 'Oaxaca',\n  hiring_date: 2020-06-03T02:07:30.000Z,\n  employee_code: '420',\n  photo: './photos/johncena',\n  path: '/johncena'\n}","timestamp":"2020-06-02 21:13:13"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: {\n  role_id: 1,\n  first_name: 'John',\n  last_name: 'Cena',\n  email: 'john@cena.com',\n  username: 'johnCena1',\n  password: '12345678',\n  is_active: true,\n  department: 'WWE',\n  job_title: 'Wrasttler',\n  city: 'Oaxaca',\n  region: 'Oaxaca',\n  hiring_date: 2020-06-03T02:07:30.000Z,\n  employee_code: '420',\n  photo: './photos/johncena',\n  path: '/johncena'\n}","timestamp":"2020-06-02 21:13:14"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-02 21:14:56"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-02 21:14:56"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-02 21:14:56"}
+{"level":"debug","message":"🔵 Calling /api/auth/signup endpoint with body: {\n  role_id: 1,\n  first_name: 'John',\n  last_name: 'Cena',\n  email: 'john@cena.com',\n  username: 'johnCena1',\n  password: '12345678',\n  is_active: true,\n  department: 'WWE',\n  job_title: 'Wrasttler',\n  city: 'Oaxaca',\n  region: 'Oaxaca',\n  hiring_date: 2020-06-03T02:07:30.000Z,\n  employee_code: '420',\n  photo: './photos/johncena',\n  path: '/johncena'\n}","timestamp":"2020-06-02 21:17:55"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-03 10:18:14"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-03 10:18:14"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-03 10:18:14"}
