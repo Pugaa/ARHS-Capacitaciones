@@ -1,4 +1,6 @@
 import dotenv from 'dotenv';
+import fs from 'fs';
+import path from 'path';
 
 // Set the NODE_ENV to 'development' by default
 process.env.NODE_ENV = process.env.NODE_ENV || 'development';
@@ -24,5 +26,12 @@ export default {
    */
   api: {
     prefix: '/api',
+  },
+  /**
+   * JWT Configs
+   */
+  jwtCredentials: {
+    privateKey: fs.readFileSync(path.join(__dirname, '..', '..', 'id_rsa_priv.pem'), 'utf8'),
+    publicKey: fs.readFileSync(path.join(__dirname, '..', '..', 'id_rsa_pub.pem'), 'utf8'),
   },
 };

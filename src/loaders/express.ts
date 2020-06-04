@@ -1,14 +1,21 @@
 import express, { Request, Response, NextFunction } from 'express';
 import morgan from 'morgan';
+import passport from 'passport';
 import cors from 'cors';
 import routes from '../api';
 import config from '../config';
 import Logger from '../loaders/logger';
-import { isCelebrate, CelebrateError, Segments } from 'celebrate';
+// import { isCelebrate, CelebrateError, Segments } from 'celebrate';
 
 export default ({ app }: { app: express.Application }) => {
+  /**
+   * Morgan logger
+   */
   app.use(morgan(config.logs.morganLogType));
-
+  /**
+   * This will initialize the passport object on every request
+   */
+  app.use(passport.initialize());
   /**
    * Health Check endpoints
    * @TODO Explain why they are here
@@ -17,9 +24,13 @@ export default ({ app }: { app: express.Application }) => {
     Logger.debug('🔵 Calling /api/status endpoint');
     res.sendStatus(200);
   });
-
+  /**
+   * Allows external clients to make HTTP requests to Express application.
+   */
   app.use(cors());
-
+  /**
+   * Instead of using body-parser middleware, use the new Express implementation of the same thing
+   */
   app.use(express.json());
 
   /**

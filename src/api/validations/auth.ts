@@ -21,4 +21,12 @@ export default {
         path: Joi.string(),
       }),
     }),
+  signIn: () =>
+    celebrate({
+      [Segments.BODY]: Joi.object().keys({
+        email: Joi.string().pattern(new RegExp(/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/)),
+        username: Joi.string().alphanum(),
+        password: Joi.string(),
+      }),
+    }),
 };
