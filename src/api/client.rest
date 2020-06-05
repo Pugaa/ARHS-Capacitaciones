@@ -12,6 +12,7 @@
       "username": "johnCena1",
       "password": "12345678",
       "is_active": true,
+      "phone": "33123135342",
       "department": "WWE",
       "job_title": "Wrasttler",
       "city": "Oaxaca",
@@ -33,3 +34,8 @@
       "username": "johnCena1",
       "password": "12345678"
     }
+
+###
+    # TEST PRIVATE
+    GET http://localhost:8080/api/auth/private
+    Authorization: Bearer <token>

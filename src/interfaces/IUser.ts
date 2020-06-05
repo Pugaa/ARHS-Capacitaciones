@@ -1,19 +1,29 @@
 export interface IUser {
+  id: number;
   role_id: number;
   first_name: string;
   last_name: string;
   email: string;
   username: string;
   password: string;
+  phone?: string;
   is_active: boolean;
-  department: string;
-  job_title: string;
-  city: string;
-  region: string;
-  hiring_date: string;
-  employee_code: string;
-  photo: string;
-  path: string;
+  department?: string;
+  job_title?: string;
+  city?: string;
+  region?: string;
+  hiring_date?: string;
+  employee_code?: string;
+  photo?: string;
+  folder_path: string;
+}
+export interface ILoger {
+  created_at: Date;
+  created_by: number;
+  updated_at: Date;
+  updated_by: number;
+  deleted_at: Date;
+  deleted_by: number;
 }
 
 export interface IUserInputDTO {
@@ -21,15 +31,16 @@ export interface IUserInputDTO {
   first_name: string;
   last_name: string;
   email: string;
-  username: string;
   password: string;
+  username: string;
+  phone?: string;
   is_active: boolean;
-  department: string;
-  job_title: string;
-  city: string;
-  region: string;
-  hiring_date: string;
-  employee_code: string;
-  photo: string;
-  path: string;
+  department?: string;
+  job_title?: string;
+  city?: string;
+  region?: string;
+  hiring_date?: string;
+  employee_code?: string;
+  photo?: string;
+  folder_path: string;
 }

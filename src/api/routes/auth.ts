@@ -5,6 +5,8 @@ import { isCelebrate } from 'celebrate';
 import validateReqOf from '../validations/auth';
 import AuthService from '../../services/auth';
 import { IUserInputDTO } from '../../interfaces/IUser';
+import checkNewUser from '../middlewares/checkNewUser';
+import passport from 'passport';
 const route = Router();
 
 export default (app: Router) => {
@@ -13,18 +15,23 @@ export default (app: Router) => {
   /**
    *  SIGN UP
    */
-  route.post('/signup', validateReqOf.signUp(), async (req: Request, res: Response, next: NextFunction) => {
-    const logger: Logger = Container.get('logger');
-    logger.debug('🔵 Calling /api/auth/signup endpoint with body: %o', req.body);
-    try {
-      const authServiceInstance = Container.get(AuthService);
-      const data = await authServiceInstance.SignUp(req.body as IUserInputDTO);
-      res.json({ data });
-    } catch (error) {
-      logger.error(`🔴 Error: ${error}`);
-      return next(error);
-    }
-  });
+  route.post(
+    '/signup',
+    validateReqOf.signUp(),
+    checkNewUser,
+    async (req: Request, res: Response, next: NextFunction) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/auth/signup endpoint with body: %o', req.body);
+      try {
+        const authServiceInstance = Container.get(AuthService);
+        const data = await authServiceInstance.SignUp(req.body as IUserInputDTO);
+        res.json({ data });
+      } catch (error) {
+        logger.error(`🔴 Error: ${error}`);
+        return next(error);
+      }
+    },
+  );
   /**
    * SIGN IN
    */
@@ -32,14 +39,20 @@ export default (app: Router) => {
     const logger: Logger = Container.get('logger');
     logger.debug('🔵 Calling /api/auth/signin endpoint, with body: %o', req.body);
     try {
-      /**
-       * @TODO Sign In Service
-       */
-      res.json({ status: 'OK', body: req.body });
+      const authServiceInstance = Container.get(AuthService);
+      const { token, expires } = await authServiceInstance.SignIn(
+        req.body.username as string,
+        req.body.password as string,
+      );
+      res.json({ token, expires });
     } catch (error) {
       logger.error(`🔴 Error: ${error}`);
       return next(error);
     }
+  });
+
+  route.get('/private', passport.authenticate('jwt', { session: false }), (req, res, next) => {
+    res.json({ status: 'SUCCESS' });
   });
 
   /**

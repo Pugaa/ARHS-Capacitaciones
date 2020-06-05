@@ -34,4 +34,15 @@ export default {
     privateKey: fs.readFileSync(path.join(__dirname, '..', '..', 'id_rsa_priv.pem'), 'utf8'),
     publicKey: fs.readFileSync(path.join(__dirname, '..', '..', 'id_rsa_pub.pem'), 'utf8'),
   },
+  /**
+   * MySQL Config
+   */
+  database: {
+    connectionLimit: 10,
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database: process.env.DB_NAME,
+    port: parseInt(process.env.DB_PORT as string),
+  },
 };

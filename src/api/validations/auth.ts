@@ -5,28 +5,30 @@ export default {
     celebrate({
       [Segments.BODY]: Joi.object().keys({
         role_id: Joi.number().integer(),
-        first_name: Joi.string(),
-        last_name: Joi.string(),
-        email: Joi.string().pattern(new RegExp(/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/)),
-        username: Joi.string().alphanum(),
-        password: Joi.string(),
-        is_active: Joi.boolean(),
+        first_name: Joi.string().required(),
+        last_name: Joi.string().required(),
+        email: Joi.string()
+          .pattern(new RegExp(/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/))
+          .required(),
+        username: Joi.string().alphanum().required(),
+        password: Joi.string().required(),
+        is_active: Joi.boolean().required(),
         department: Joi.string(),
+        phone: Joi.string(),
         job_title: Joi.string(),
         city: Joi.string(),
         region: Joi.string(),
         hiring_date: Joi.date(),
         employee_code: Joi.string().alphanum(),
         photo: Joi.string(),
-        path: Joi.string(),
+        folder_path: Joi.string().required(),
       }),
     }),
   signIn: () =>
     celebrate({
       [Segments.BODY]: Joi.object().keys({
-        email: Joi.string().pattern(new RegExp(/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/)),
-        username: Joi.string().alphanum(),
-        password: Joi.string(),
+        username: Joi.string().alphanum().required(),
+        password: Joi.string().required(),
       }),
     }),
 };
