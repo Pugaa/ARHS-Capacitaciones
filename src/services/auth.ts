@@ -103,18 +103,17 @@ export default class AuthService {
   }
   private generateToken(user: { id: number; name: string; role: number }): { token: string; expires: string } {
     //One day expiration
-    const expiresIn = '1d';
+    const expiresIn = '20s';
 
     const payload = {
       sub: user.id,
-      iat: Date.now(),
       role: user.role,
       name: user.name,
     };
 
     const signedToken = jsonwebtoken.sign(payload, config.jwtCredentials.privateKey, {
-      expiresIn: expiresIn,
       algorithm: 'RS256',
+      expiresIn: expiresIn,
     });
 
     return {

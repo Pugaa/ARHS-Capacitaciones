@@ -27,7 +27,7 @@ export default {
   signIn: () =>
     celebrate({
       [Segments.BODY]: Joi.object().keys({
-        username: Joi.string().alphanum().required(),
+        username: Joi.string().pattern(new RegExp(/^[a-zA-Z]\w+(@\w+\.\w{1,5})?$/i)),
         password: Joi.string().required(),
       }),
     }),

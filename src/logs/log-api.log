@@ -1788,3 +1788,198 @@
 {"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-05 12:48:51"}
 {"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-05 12:48:51"}
 {"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-05 12:48:51"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 09:39:27"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 09:39:27"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 09:39:27"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 09:39:27"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 09:39:27"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:03:11"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:03:11"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:03:11"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:03:11"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:03:11"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:04:34"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:13:29"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:13:29"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:13:29"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:13:29"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:13:29"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:14:09"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:16:00"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:16:00"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:16:00"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:16:00"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:16:00"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:16:30"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:20:17"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:20:17"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:20:17"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:20:17"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:20:17"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:22:49"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:22:49"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:22:49"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:22:49"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:22:49"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:23:21"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:23:21"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:23:21"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:23:21"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:23:21"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:25:44"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:25:44"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:25:44"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:25:44"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:25:44"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:35:16"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:35:16"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:35:16"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:35:16"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:35:16"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:35:50"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:36:32"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:37:24"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:37:24"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:37:24"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:37:24"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:37:24"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:37:25"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:39:03"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:39:03"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:39:03"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:39:03"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:39:03"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:39:08"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:39:08"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:39:08"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:39:08"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:39:08"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:39:38"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:39:38"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:39:38"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:39:38"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:39:38"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:39:39"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:40:30"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:40:30"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:40:30"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:40:30"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:40:30"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:40:32"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:43:01"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:43:01"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:43:01"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:43:01"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:43:01"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:43:17"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:43:17"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:43:17"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:43:17"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:43:17"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:43:49"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:43:49"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:43:49"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:43:49"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:43:49"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:44:17"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:44:17"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:44:17"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:44:17"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:44:17"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:55:50"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:55:50"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:55:50"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:55:50"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:55:50"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:55:57"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 10:56:47"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 10:56:47"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 10:56:47"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 10:56:47"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 10:56:47"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:56:53"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 10:56:53"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:00:59"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:00:59"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:00:59"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:00:59"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:00:59"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:01:16"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:01:16"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:01:16"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:01:16"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:01:16"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:01:54"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:01:54"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:01:54"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:01:54"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:01:54"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 11:02:07"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 11:02:08"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:02:55"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:02:55"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:02:55"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:02:55"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:02:55"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:06:03"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:06:03"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:06:03"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:06:03"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:06:03"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 11:06:12"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:10:50"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:10:50"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:10:50"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:10:50"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:10:50"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 11:10:59"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:14:33"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:14:33"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:14:33"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:14:33"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:14:33"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 11:14:33"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:49:50"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:49:50"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:49:50"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:49:50"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:49:50"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:53:35"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:53:35"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:53:35"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:53:35"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:53:35"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:54:26"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:54:26"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:54:27"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:54:27"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:54:27"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:57:44"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:57:44"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:57:44"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:57:44"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:57:44"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 11:57:49"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:59:29"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:59:29"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:59:29"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:59:29"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:59:29"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 11:59:53"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 11:59:53"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 11:59:53"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 11:59:53"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 11:59:53"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 12:01:38"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 12:01:38"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 12:01:38"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 12:01:38"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 12:01:38"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 12:01:42"}
+{"message":"✅ Server listening on port 8080.","level":"info","timestamp":"2020-06-08 12:02:50"}
+{"message":"🟢 database loaded","level":"info","timestamp":"2020-06-08 12:02:50"}
+{"message":"🟢 Express loaded","level":"info","timestamp":"2020-06-08 12:02:50"}
+{"message":"🟢 dependency injector loaded","level":"info","timestamp":"2020-06-08 12:02:50"}
+{"message":"🟢 passport loaded","level":"info","timestamp":"2020-06-08 12:02:50"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 12:02:54"}
+{"level":"debug","message":"🔵 Calling /api/auth/signin endpoint, with body: { username: 'johnCena1', password: '12345678' }","timestamp":"2020-06-08 12:03:28"}

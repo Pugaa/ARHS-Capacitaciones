@@ -20,7 +20,7 @@
       "hiring_date": "Tue Jun 02 2020 21:07:30 GMT-0500",
       "employee_code": "420",
       "photo": "./photos/johncena",
-      "path": "/johncena"
+      "folder_path": "/johncena"
     }
     
 ###
@@ -30,7 +30,6 @@
     Content-Type: application/json
 
     {
-      "email": "john@cena.com",
       "username": "johnCena1",
       "password": "12345678"
     }
@@ -38,4 +37,4 @@
 ###
     # TEST PRIVATE
     GET http://localhost:8080/api/auth/private
-    Authorization: Bearer <token>
+    Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjgsInJvbGUiOjEsIm5hbWUiOiJKb2huIENlbmEiLCJpYXQiOjE1OTE2MzU4MDgsImV4cCI6MTU5MTYzNTgyOH0.W_LftkvgwbozrTj2e9fPcUazteVgSVhrZ11xONYwyakuJSrKqu1AVpHVLguURfI4FV9I74dWimHxK5E0b4iDoiYXFp4LCrBPWGl-41nrybH1gD5iaYqPVkyw3rYkcrtHFVnL9lz9R58d0d6bg43_NAjybiDFaeNzf8CM2RJcIK9h_B2IiaY58I_fhjCUYyZAnXW8JPswgeNpoP23rE0V7CFBtQfemrftUURCWsrpf-bcgow4NkazGU-x8aSBNddlvEhPqTkHvcKscXgg1DsKUQ0DTup3kSASsGgPmpAsoTGdVKW8yC-M14KYaQfbJdrwY54_aBer--p7LozjKXMoRoqBXHVuYqfqlSwLvYWgF3Mh23AqwUoL4bXAFEPoEOvE2VS7-oEfEMeMLXPb1y2TeQkxSVYD6edjPKmOgDwE_qChEiXNIhyPcLrPes4aIm0pDMqgKaD588CpTgKAHLgnL6olVZ0vuTC9g-r1cKrKVXEjFzgPTkvxYcWqnY0xVuC2yE1Lvov_3NjZgmGUIxZ22n8k7b0DYktbVk9XY1MK8NA7Q_MOsuO0NsoGRZfc-vbElLNRgF3ont2Cz194sQo6e2DasiSZ0AGg0X8Yz5DS7QC2f6q_udi1LOWEpkHjymhnXC_sXgLB0K0m1uZ6uh5njh7pswT8vgTSBfos8LFu72I

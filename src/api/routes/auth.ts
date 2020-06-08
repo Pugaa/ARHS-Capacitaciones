@@ -5,7 +5,7 @@ import { isCelebrate } from 'celebrate';
 import validateReqOf from '../validations/auth';
 import AuthService from '../../services/auth';
 import { IUserInputDTO } from '../../interfaces/IUser';
-import checkNewUser from '../middlewares/checkNewUser';
+import middleware from '../middlewares';
 import passport from 'passport';
 const route = Router();
 
@@ -18,7 +18,7 @@ export default (app: Router) => {
   route.post(
     '/signup',
     validateReqOf.signUp(),
-    checkNewUser,
+    middleware.checkNewUser,
     async (req: Request, res: Response, next: NextFunction) => {
       const logger: Logger = Container.get('logger');
       logger.debug('🔵 Calling /api/auth/signup endpoint with body: %o', req.body);
