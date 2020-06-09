@@ -3,7 +3,7 @@ import { UserStatic } from '../interfaces/IUser';
 
 export default function UserFactory(sequelize: Sequelize): UserStatic {
   return <UserStatic>sequelize.define(
-    'users',
+    'Users',
     {
       // attributes
       role_id: {
