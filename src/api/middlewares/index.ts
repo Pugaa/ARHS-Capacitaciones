@@ -1,7 +1,5 @@
-import checkNewUser from './checkNewUser';
-import isAuth from './isAuth';
+import checkNewUserIsUnique from './checkNewUserIsUnique';
 
 export default {
-  checkNewUser,
-  isAuth,
+  checkNewUserIsUnique,
 };

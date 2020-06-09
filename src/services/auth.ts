@@ -1,4 +1,4 @@
-import { IUserInputDTO, UserStatic } from '../interfaces/IUser';
+import { IUserInputDTO, UserStatic, IUser, ILoger } from '../interfaces/IUser';
 import { Service, Inject } from 'typedi';
 import { Pool } from 'mysql2';
 import { Logger } from 'winston';
@@ -11,102 +11,70 @@ import bcrypt from 'bcrypt';
 export default class AuthService {
   constructor(@Inject('userModel') private userModel: UserStatic, @Inject('logger') private logger: Logger) {}
 
-  // public async SignUp(userInputDTO: IUserInputDTO): Promise<{ user: IUser & ILoger; token: string; expires: string }> {
-  public async SignUp(userInputDTO: IUserInputDTO): Promise<{ user: any; token: string; expires: string }> {
-    // eslint-disable-next-line no-useless-catch
+  public async SignUp(userInputDTO: IUserInputDTO): Promise<{ user: IUser & ILoger; token: string; expires: string }> {
     try {
-      const data = await this.userModel.findAll();
-
-      return {
-        user: data,
-        token: 'token',
-        expires: '1d',
-      };
-      /* const salt = await bcrypt.genSalt();
+      const salt = await bcrypt.genSalt();
       const hashedPassword = await bcrypt.hash(userInputDTO.password, salt);
 
-      await this.pool.query(`
-        INSERT INTO User (
-          role_id,
-          first_name,
-          last_name,
-          email,
-          username,
-          password,
-          is_active,
-          department,
-          job_title,
-          city,
-          region,
-          hiring_date,
-          employee_code,
-          photo,
-          folder_path
-          )
-          VALUES (
-            ${userInputDTO.role_id},
-            '${userInputDTO.first_name}',
-            '${userInputDTO.last_name}',
-            '${userInputDTO.email}',
-            '${userInputDTO.username}',
-            '${hashedPassword}',
-            ${userInputDTO.is_active},
-            ${userInputDTO.department ? `'${userInputDTO.department}'` : null},
-            ${userInputDTO.job_title ? `'${userInputDTO.job_title}'` : null},
-            ${userInputDTO.city ? `'${userInputDTO.city}'` : null},
-            ${userInputDTO.region ? `'${userInputDTO.region}'` : null},
-            ${userInputDTO.hiring_date ? `'${moment(userInputDTO.hiring_date).format('YYYY-MM-DD')}'` : null},
-            ${userInputDTO.employee_code ? `'${userInputDTO.employee_code}'` : null},
-            ${userInputDTO.photo ? `'${userInputDTO.photo}'` : null},
-            ${userInputDTO.folder_path ? `'${userInputDTO.folder_path}'` : null}
-          )
-      `);
-      const newUserId: any = await this.pool.query(`
-            SELECT * FROM User WHERE email = '${userInputDTO.email}' AND username = '${userInputDTO.username}'
-      `);
-      const tokenData = this.generateToken({
-        id: newUserId[0][0].id,
-        name: `${newUserId[0][0].first_name} ${newUserId[0][0].last_name}`,
-        role: newUserId[0][0].role_id,
+      const userRecord: IUser & ILoger = await this.userModel.create({
+        ...userInputDTO,
+        password: hashedPassword,
       });
-      return { user: newUserId[0][0], ...tokenData }; */
+
+      const newToken = this.generateToken({
+        id: userRecord.id as number,
+        name: `${userRecord.first_name} ${userRecord.last_name}`,
+        role: userRecord.role_id,
+      });
+      return { user: userRecord, ...newToken };
     } catch (e) {
-      this.logger.error(e);
+      this.logger.error(`🔴 Sign Up error: ${e}`);
       throw e;
     }
   }
   public async SignIn(username: string, password: string): Promise<{ token: string; expires: string }> {
     const isEmail = username.match(/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/);
-    let user: any;
+    let userRecord: any;
 
+    /**
+     * Checks if the user in the petition uses the email or the username
+     */
     try {
-      /* if (isEmail) {
-        user = await this.pool.query(`
-          SELECT id,role_id, email, first_name, last_name, password FROM User WHERE email = '${username}'
-        `);
+      if (isEmail) {
+        userRecord = await this.userModel.findOne({
+          where: { email: username },
+        });
       } else {
-        user = await this.pool.query(`
-          SELECT id,role_id, email, first_name, last_name, password FROM User WHERE username = '${username}'
-        `);
+        userRecord = await this.userModel.findOne({
+          where: { username: username },
+        });
       }
-      if (user[0].length === 0) {
-        throw new Error('username doesnt exist');
+      if (userRecord === null || userRecord === undefined) {
+        throw new Error('email or username are not valid');
       }
 
-      if (!(await bcrypt.compare(password, user[0][0].password))) {
+      /**
+       * Getting the data of the serched user
+       */
+      const { id, first_name, last_name, role_id, password: hash } = userRecord;
+
+      const isPasswordCorrect = await bcrypt.compare(password, hash);
+      /**
+       * Check if the password is correct.
+       * If not will be rejected
+       */
+      if (!isPasswordCorrect) {
         throw new Error('password incorrect');
       }
-      const token = this.generateToken({
-        id: user[0][0].id,
-        name: `${user[0][0].first_name} ${user[0][0].last_name}`,
-        role: user[0][0].role_id,
+
+      const newToken = this.generateToken({
+        id: id,
+        name: `${first_name} ${last_name}`,
+        role: role_id,
       });
+
       return {
-        ...token,
-      }; */
-      return {
-        token: 'token',
-        expires: 'expires',
+        ...newToken,
       };
     } catch (error) {
       this.logger.error(error);

@@ -18,7 +18,7 @@ export default (app: Router) => {
   route.post(
     '/signup',
     validateReqOf.signUp(),
-    middleware.checkNewUser,
+    middleware.checkNewUserIsUnique,
     async (req: Request, res: Response, next: NextFunction) => {
       const logger: Logger = Container.get('logger');
       logger.debug('🔵 Calling /api/auth/signup endpoint with body: %o', req.body);
@@ -51,8 +51,8 @@ export default (app: Router) => {
     }
   });
 
-  route.get('/private', passport.authenticate('jwt', { session: false }), (req, res, next) => {
-    res.json({ status: 'SUCCESS' });
+  route.get('/check-access', passport.authenticate('jwt', { session: false }), (req, res, next) => {
+    res.status(200).json({ message: 'ACCESS ALLOWED' });
   });
 
   /**
@@ -62,7 +62,8 @@ export default (app: Router) => {
   app.use((err: any, req: Request, res: Response, next: NextFunction) => {
     const logger: Logger = Container.get('logger');
     //If this is not a celebrate error pass forward to the next error handler
-    if (!isCelebrate(err)) next(err);
+
+    if (!isCelebrate(err)) return next(err);
     //Otherwise handle the celebrate error
     logger.error(`🔴 Error In the ${err.meta.source} segment, ${err.joi.message}`);
     res.status(400);
