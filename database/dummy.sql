@@ -1,32 +1,32 @@
 USE RH_CAPACITACIONES;
 
-INSERT INTO Roles (
+INSERT INTO roles (
   name
 )
 VALUES (
   'ADMIN'
 );
-INSERT INTO Roles (
+INSERT INTO roles (
   name
 )
 VALUES (
   'INSTRUCTOR'
 );
-INSERT INTO Roles (
+INSERT INTO roles (
   name
 )
 VALUES (
   'STUDENT'
 );
 
-INSERT INTO Permissions (
+INSERT INTO permissions (
   name
 )
 VALUES (
   'DEVELOPER'
 );
 
-INSERT INTO Users
+INSERT INTO users
   (
     role_id,
     first_name,
@@ -64,7 +64,7 @@ VALUES (
   '/root'
 );
 
-INSERT INTO Folders (
+INSERT INTO folders (
   name, parent, children
 )
 VALUES (
