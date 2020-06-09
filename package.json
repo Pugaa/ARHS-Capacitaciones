@@ -8,7 +8,9 @@
     "dev": "nodemon src/app.ts",
     "build": "tsc -p .",
     "lint": "eslint . --ext .ts",
-    "lint-and-fix": "eslint . --ext .ts --fix"
+    "lint-and-fix": "eslint . --ext .ts --fix",
+    "db:create": "node ./database/databaseInit.js",
+    "db:delete": "node ./database/dropDB.js"
   },
   "repository": {
     "type": "git",
@@ -44,6 +46,7 @@
     "@types/mysql2": "github:types/mysql2",
     "@types/passport": "^1.0.3",
     "@types/passport-jwt": "^3.0.3",
+    "@types/validator": "^13.0.0",
     "bcrypt": "^4.0.1",
     "celebrate": "^12.1.1",
     "cors": "^2.8.5",
@@ -54,6 +57,7 @@
     "passport": "^0.4.1",
     "passport-jwt": "^4.0.0",
     "reflect-metadata": "^0.1.13",
+    "sequelize": "^5.21.12",
     "typedi": "^0.8.0",
     "winston": "^3.2.1"
   }

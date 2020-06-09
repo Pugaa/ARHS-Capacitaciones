@@ -2,7 +2,7 @@ CREATE DATABASE RH_CAPACITACIONES;
 
 USE RH_CAPACITACIONES;
 
-  CREATE TABLE User
+  CREATE TABLE Users
   (
     id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
     role_id INT NOT NULL,
@@ -14,21 +14,22 @@ USE RH_CAPACITACIONES;
     is_active BOOLEAN,
     department VARCHAR(128),
     job_title VARCHAR(128),
+    phone VARCHAR(128),
     city VARCHAR(128),
     region VARCHAR(128),
     hiring_date DATE,
     employee_code VARCHAR(128),
     photo VARCHAR(128),
     folder_path VARCHAR(128) NOT NULL,
-    created_at TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by INT,
-    updated_at  TIMESTAMP,
-    updated_by  INT,
-    deleted_at  TIMESTAMP,
-    deleted_by  INT
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_by INT,
+    deleted_at TIMESTAMP,
+    deleted_by INT
   );
 
-  CREATE TABLE Folder
+  CREATE TABLE Folders
   (
     id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
     name VARCHAR(64),
@@ -36,31 +37,31 @@ USE RH_CAPACITACIONES;
     children VARCHAR(128)
   );
 
-  CREATE TABLE Role
+  CREATE TABLE Roles
   (
     id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
     name VARCHAR(64) NOT NULL,
-    created_at TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by INT,
-    updated_at TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     updated_by INT,
     deleted_at TIMESTAMP,
     deleted_by INT
   );
 
-  CREATE TABLE Permission
+  CREATE TABLE Permissions
   (
     id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
     name VARCHAR(128),
-    created_at TIMESTAMP,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by INT,
-    updated_at TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     updated_by INT,
     deleted_at TIMESTAMP,
     deleted_by INT
   );
 
-  CREATE TABLE Role_Permission
+  CREATE TABLE Roles_Permissions
   (
   role_id INT NOT NULL,
   permission_id INT NOT NULL

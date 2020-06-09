@@ -1,11 +1,14 @@
 import { Container } from 'typedi';
 import LoggerInstance from './logger';
-import { Pool } from 'mysql2/promise.js';
+import { Sequelize } from 'sequelize/types';
 
-export default ({ pool }: { pool: Pool }) => {
+export default ({ dbConnection, models }: { dbConnection: Sequelize; models: { name: string; model: any }[] }) => {
   try {
+    models.forEach((model) => {
+      Container.set(model.name, model.model(dbConnection));
+    });
     Container.set('logger', LoggerInstance);
-    Container.set('pool', pool);
+    // Container.set('pool', pool);
   } catch (e) {
     LoggerInstance.error('🔴 Error on dependency injector loader: %o', e);
     throw e;

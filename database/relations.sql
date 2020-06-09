@@ -1,34 +1,34 @@
 USE RH_CAPACITACIONES;
 
-ALTER TABLE User
-ADD FOREIGN KEY (role_id) REFERENCES Role(id);
+ALTER TABLE Users
+ADD FOREIGN KEY (role_id) REFERENCES Roles(id);
 
-ALTER TABLE User
-ADD FOREIGN KEY (created_by) REFERENCES User(id);
-ALTER TABLE User
-ADD FOREIGN KEY (updated_by) REFERENCES User(id);
-ALTER TABLE User
-ADD FOREIGN KEY (deleted_by) REFERENCES User(id);
+ALTER TABLE Users
+ADD FOREIGN KEY (created_by) REFERENCES Users(id);
+ALTER TABLE Users
+ADD FOREIGN KEY (updated_by) REFERENCES Users(id);
+ALTER TABLE Users
+ADD FOREIGN KEY (deleted_by) REFERENCES Users(id);
 
 -- ALTER TABLE Folder
 -- ADD FOREIGN KEY (parent) REFERENCES Folder(id);
 
-ALTER TABLE Role
-ADD FOREIGN KEY (created_by) REFERENCES Role(id);
-ALTER TABLE Role
-ADD FOREIGN KEY (updated_by) REFERENCES Role(id);
-ALTER TABLE Role
-ADD FOREIGN KEY (deleted_by) REFERENCES Role(id);
+ALTER TABLE Roles
+ADD FOREIGN KEY (created_by) REFERENCES Roles(id);
+ALTER TABLE Roles
+ADD FOREIGN KEY (updated_by) REFERENCES Roles(id);
+ALTER TABLE Roles
+ADD FOREIGN KEY (deleted_by) REFERENCES Roles(id);
 
-ALTER TABLE Permission
-ADD FOREIGN KEY (created_by) REFERENCES Permission(id);
-ALTER TABLE Permission
-ADD FOREIGN KEY (updated_by) REFERENCES Permission(id);
-ALTER TABLE Permission
-ADD FOREIGN KEY (deleted_by) REFERENCES Permission(id);
+ALTER TABLE Permissions
+ADD FOREIGN KEY (created_by) REFERENCES Permissions(id);
+ALTER TABLE Permissions
+ADD FOREIGN KEY (updated_by) REFERENCES Permissions(id);
+ALTER TABLE Permissions
+ADD FOREIGN KEY (deleted_by) REFERENCES Permissions(id);
 
-ALTER TABLE Role_Permission
-ADD FOREIGN KEY (role_id) REFERENCES Role(id);
-ALTER TABLE Role_Permission
-ADD FOREIGN KEY (permission_id) REFERENCES Permission(id);
+ALTER TABLE Roles_Permissions
+ADD FOREIGN KEY (role_id) REFERENCES Roles(id);
+ALTER TABLE Roles_Permissions
+ADD FOREIGN KEY (permission_id) REFERENCES Permissions(id);
 

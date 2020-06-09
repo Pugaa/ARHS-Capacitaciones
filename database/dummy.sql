@@ -1,32 +1,32 @@
 USE RH_CAPACITACIONES;
 
-INSERT INTO Role (
+INSERT INTO Roles (
   name
 )
 VALUES (
   'ADMIN'
 );
-INSERT INTO Role (
+INSERT INTO Roles (
   name
 )
 VALUES (
   'INSTRUCTOR'
 );
-INSERT INTO Role (
+INSERT INTO Roles (
   name
 )
 VALUES (
   'STUDENT'
 );
 
-INSERT INTO Permission (
+INSERT INTO Permissions (
   name
 )
 VALUES (
   'DEVELOPER'
 );
 
-INSERT INTO User
+INSERT INTO Users
   (
     role_id,
     first_name,
@@ -37,6 +37,7 @@ INSERT INTO User
     is_active,
     department,
     job_title,
+    phone,
     city,
     region,
     hiring_date,
@@ -54,15 +55,16 @@ VALUES (
   true,
   'Sistemas',
   'Developer',
+  '331231241',
   'Guadalajara',
   'Oeste',
-  'Thu Jun 04 2020 10:42:51 GMT-0500',
+  '2020-06-13',
   '0111',
   null,
   '/root'
 );
 
-INSERT INTO Folder (
+INSERT INTO Folders (
   name, parent, children
 )
 VALUES (

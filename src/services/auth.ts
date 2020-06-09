@@ -1,4 +1,4 @@
-import { IUser, IUserInputDTO, ILoger } from '../interfaces/IUser';
+import { IUserInputDTO, UserStatic } from '../interfaces/IUser';
 import { Service, Inject } from 'typedi';
 import { Pool } from 'mysql2';
 import { Logger } from 'winston';
@@ -9,12 +9,20 @@ import bcrypt from 'bcrypt';
 
 @Service()
 export default class AuthService {
-  constructor(@Inject('logger') private logger: Logger, @Inject('pool') private pool: Pool) {}
+  constructor(@Inject('userModel') private userModel: UserStatic, @Inject('logger') private logger: Logger) {}
 
-  public async SignUp(userInputDTO: IUserInputDTO): Promise<{ user: IUser & ILoger; token: string; expires: string }> {
+  // public async SignUp(userInputDTO: IUserInputDTO): Promise<{ user: IUser & ILoger; token: string; expires: string }> {
+  public async SignUp(userInputDTO: IUserInputDTO): Promise<{ user: any; token: string; expires: string }> {
     // eslint-disable-next-line no-useless-catch
     try {
-      const salt = await bcrypt.genSalt();
+      const data = await this.userModel.findAll();
+
+      return {
+        user: data,
+        token: 'token',
+        expires: '1d',
+      };
+      /* const salt = await bcrypt.genSalt();
       const hashedPassword = await bcrypt.hash(userInputDTO.password, salt);
 
       await this.pool.query(`
@@ -61,7 +69,7 @@ export default class AuthService {
         name: `${newUserId[0][0].first_name} ${newUserId[0][0].last_name}`,
         role: newUserId[0][0].role_id,
       });
-      return { user: newUserId[0][0], ...tokenData };
+      return { user: newUserId[0][0], ...tokenData }; */
     } catch (e) {
       this.logger.error(e);
       throw e;
@@ -72,7 +80,7 @@ export default class AuthService {
     let user: any;
 
     try {
-      if (isEmail) {
+      /* if (isEmail) {
         user = await this.pool.query(`
           SELECT id,role_id, email, first_name, last_name, password FROM User WHERE email = '${username}'
         `);
@@ -95,6 +103,10 @@ export default class AuthService {
       });
       return {
         ...token,
+      }; */
+      return {
+        token: 'token',
+        expires: 'expires',
       };
     } catch (error) {
       this.logger.error(error);
@@ -103,7 +115,7 @@ export default class AuthService {
   }
   private generateToken(user: { id: number; name: string; role: number }): { token: string; expires: string } {
     //One day expiration
-    const expiresIn = '20s';
+    const expiresIn = '10d';
 
     const payload = {
       sub: user.id,

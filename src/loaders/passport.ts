@@ -4,7 +4,7 @@ import config from '../config';
 import { PassportStatic } from 'passport';
 import { Strategy, ExtractJwt as ExtractJwt_ } from 'passport-jwt';
 import Container from 'typedi';
-import { Pool } from 'mysql2/promise';
+// import { Pool } from 'mysql2/promise';
 
 const JwtStrategy = Strategy;
 const ExtractJwt = ExtractJwt_;
@@ -15,12 +15,13 @@ const options = {
 };
 
 export default async (passport: PassportStatic) => {
-  const pool: Pool = Container.get('pool');
+  // const pool: Pool = Container.get('pool');
   passport.use(
     new JwtStrategy(options, async (payload, done) => {
-      const user: any = await pool.query(`
-        SELECT * FROM User WHERE id = ${payload.sub}
-      `);
+      // const user: any = await pool.query(`
+      //   SELECT * FROM User WHERE id = ${payload.sub}
+      // `);
+      const user = [[{ id: 1 }]];
 
       if (user[0].length === 0) {
         return done(

@@ -1,5 +1,7 @@
+import { Model, BuildOptions } from 'sequelize/types';
+
 export interface IUser {
-  id: number;
+  id?: number;
   role_id: number;
   first_name: string;
   last_name: string;
@@ -44,3 +46,11 @@ export interface IUserInputDTO {
   photo?: string;
   folder_path: string;
 }
+
+export interface IUserModel extends Model<IUser & ILoger>, IUser, ILoger {}
+
+export class User extends Model<IUserModel & IUser> {}
+
+export type UserStatic = typeof Model & {
+  new (values?: any, options?: BuildOptions): IUserModel;
+};

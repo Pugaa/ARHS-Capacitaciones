@@ -7,13 +7,18 @@ import passport from 'passport';
 import Logger from './logger';
 
 export default async ({ expressApp }: { expressApp: express.Application }) => {
-  const DBconnection = await databaseLoader();
-  Logger.info('🟢 database loaded');
+  const DBconnection = await databaseLoader.initConnection();
+  Logger.info('🟢 database loaded', DBconnection);
 
   await expressLoader({ app: expressApp });
   Logger.info('🟢 Express loaded');
 
-  await dependencyInjectorLoader({ pool: DBconnection });
+  const userModel = {
+    name: 'userModel',
+    model: require('../models/user').default,
+  };
+
+  await dependencyInjectorLoader({ dbConnection: DBconnection, models: [userModel] });
   Logger.info('🟢 dependency injector loaded');
 
   await passportLoader(passport);

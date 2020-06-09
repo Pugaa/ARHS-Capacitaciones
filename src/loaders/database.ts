@@ -1,15 +1,30 @@
-import { createPool } from 'mysql2/promise';
+import { Sequelize } from 'sequelize';
 import config from '../config';
+import Logger from './logger';
 
-const poolConf = {
-  connectionLimit: 10,
+const db = new Sequelize(config.database.database, config.database.user, config.database.password, {
   host: config.database.host,
-  user: config.database.user,
-  password: config.database.password,
-  database: config.database.database,
   port: config.database.port,
-};
+  dialect: 'mysql',
+  pool: {
+    max: 5,
+    min: 0,
+    acquire: 30000,
+    idle: 10000,
+  },
+});
 
-export default async () => {
-  return await createPool(poolConf);
+async function initConn(): Promise<Sequelize> {
+  try {
+    await db.authenticate();
+    return db;
+  } catch (error) {
+    Logger.error(`🔴 ${error}`);
+    throw error;
+  }
+}
+
+export default {
+  db,
+  initConnection: initConn,
 };
