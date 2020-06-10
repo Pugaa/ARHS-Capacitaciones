@@ -54,23 +54,4 @@ export default (app: Router) => {
   route.get('/check-access', passport.authenticate('jwt', { session: false }), (req, res, next) => {
     res.status(200).json({ message: 'ACCESS ALLOWED' });
   });
-
-  /**
-   * Celebrete error handler
-   * ? Should I move this handler to the express loader file with the other error handlers ?
-   */
-  app.use((err: any, req: Request, res: Response, next: NextFunction) => {
-    const logger: Logger = Container.get('logger');
-    //If this is not a celebrate error pass forward to the next error handler
-
-    if (!isCelebrate(err)) return next(err);
-    //Otherwise handle the celebrate error
-    logger.error(`🔴 Error In the ${err.meta.source} segment, ${err.joi.message}`);
-    res.status(400);
-    res.json({
-      status: 400,
-      message: `In the ${err.meta.source} segment, ${err.joi.message}`,
-      details: err.joi,
-    });
-  });
 };

@@ -21,7 +21,7 @@ export default {
         hiring_date: Joi.date(),
         employee_code: Joi.string().alphanum(),
         photo: Joi.string(),
-        folder_path: Joi.string().required(),
+        folder_id: Joi.number().integer(),
       }),
     }),
   signIn: () =>

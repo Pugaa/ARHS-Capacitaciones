@@ -53,8 +53,8 @@ export default function UserFactory(sequelize: Sequelize): UserStatic {
       photo: {
         type: DataTypes.STRING,
       },
-      folder_path: {
-        type: DataTypes.STRING,
+      folder_id: {
+        type: DataTypes.INTEGER,
       },
     },
     {

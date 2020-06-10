@@ -20,21 +20,24 @@ USE RH_CAPACITACIONES;
     hiring_date DATE,
     employee_code VARCHAR(128),
     photo VARCHAR(128),
-    folder_path VARCHAR(128) NOT NULL,
+    folder_id INT NOT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by INT,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    updated_by INT,
-    deleted_at TIMESTAMP,
-    deleted_by INT
+    updated_by INT
+    -- deleted_at TIMESTAMP,
+    -- deleted_by INT
   );
 
   CREATE TABLE folders
   (
     id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
     name VARCHAR(64),
-    parent VARCHAR(64),
-    children VARCHAR(128)
+    parent_id INT(8),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    created_by INT,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    updated_by INT
   );
 
   CREATE TABLE roles
@@ -44,9 +47,9 @@ USE RH_CAPACITACIONES;
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by INT,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    updated_by INT,
-    deleted_at TIMESTAMP,
-    deleted_by INT
+    updated_by INT
+    -- deleted_at TIMESTAMP,
+    -- deleted_by INT
   );
 
   CREATE TABLE permissions
@@ -56,9 +59,9 @@ USE RH_CAPACITACIONES;
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by INT,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    updated_by INT,
-    deleted_at TIMESTAMP,
-    deleted_by INT
+    updated_by INT
+    -- deleted_at TIMESTAMP,
+    -- deleted_by INT
   );
 
   CREATE TABLE roles_permissions

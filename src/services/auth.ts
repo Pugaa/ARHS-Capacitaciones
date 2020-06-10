@@ -1,10 +1,8 @@
 import { IUserInputDTO, UserStatic, IUser, ILoger } from '../interfaces/IUser';
 import { Service, Inject } from 'typedi';
-import { Pool } from 'mysql2';
 import { Logger } from 'winston';
 import jsonwebtoken from 'jsonwebtoken';
 import config from '../config';
-import moment from 'moment';
 import bcrypt from 'bcrypt';
 
 @Service()
@@ -16,16 +14,22 @@ export default class AuthService {
       const salt = await bcrypt.genSalt();
       const hashedPassword = await bcrypt.hash(userInputDTO.password, salt);
 
-      const userRecord: IUser & ILoger = await this.userModel.create({
+      const userRecord = await this.userModel.create({
         ...userInputDTO,
         password: hashedPassword,
       });
+
+      /**
+       * @TODO
+       * Removing the password of the object to send it
+       */
 
       const newToken = this.generateToken({
         id: userRecord.id as number,
         name: `${userRecord.first_name} ${userRecord.last_name}`,
         role: userRecord.role_id,
       });
+
       return { user: userRecord, ...newToken };
     } catch (e) {
       this.logger.error(`🔴 Sign Up error: ${e}`);

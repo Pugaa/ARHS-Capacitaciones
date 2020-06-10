@@ -6,12 +6,14 @@ INSERT INTO roles (
 VALUES (
   'ADMIN'
 );
+
 INSERT INTO roles (
   name
 )
 VALUES (
   'INSTRUCTOR'
 );
+
 INSERT INTO roles (
   name
 )
@@ -24,6 +26,14 @@ INSERT INTO permissions (
 )
 VALUES (
   'DEVELOPER'
+);
+
+INSERT INTO folders (
+  name, parent_id
+)
+VALUES (
+  'root',
+  null
 );
 
 INSERT INTO users
@@ -43,7 +53,7 @@ INSERT INTO users
     hiring_date,
     employee_code,
     photo,
-    folder_path
+    folder_id
   )
 VALUES (
   1,
@@ -61,14 +71,5 @@ VALUES (
   '2020-06-13',
   '0111',
   null,
-  '/root'
+  1
 );
-
-INSERT INTO folders (
-  name, parent, children
-)
-VALUES (
-  '/root',
-  'NAN',
-  '[]'
-)

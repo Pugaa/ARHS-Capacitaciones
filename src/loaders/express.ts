@@ -5,7 +5,7 @@ import cors from 'cors';
 import routes from '../api';
 import config from '../config';
 import Logger from '../loaders/logger';
-// import { isCelebrate, CelebrateError, Segments } from 'celebrate';
+import { isCelebrate } from 'celebrate';
 
 export default ({ app }: { app: express.Application }) => {
   /**
@@ -37,6 +37,22 @@ export default ({ app }: { app: express.Application }) => {
    * API Router
    */
   app.use(config.api.prefix, routes());
+
+  /**
+   * Celebrete error handler
+   */
+  app.use((err: any, req: Request, res: Response, next: NextFunction) => {
+    //If this is not a celebrate error pass forward to the next error handler
+    if (!isCelebrate(err)) return next(err);
+    //Otherwise handle the celebrate error
+    Logger.error(`🔴 Error In the ${err.meta.source} segment, ${err.joi.message}`);
+    res.status(400);
+    res.json({
+      status: 400,
+      message: `In the ${err.meta.source} segment, ${err.joi.message}`,
+      details: err.joi,
+    });
+  });
 
   // catch 404 and forward to error handler
   app.use((req, res, next) => {
