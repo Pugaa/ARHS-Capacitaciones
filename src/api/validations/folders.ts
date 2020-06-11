@@ -5,6 +5,7 @@ export default {
     celebrate({
       [Segments.QUERY]: {
         folder_id: Joi.number().integer(),
+        as_a_tree: Joi.boolean(),
       },
     }),
   createFolder: () =>

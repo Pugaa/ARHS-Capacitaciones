@@ -2,6 +2,7 @@ import { FolderStatic } from '../interfaces/IFolder';
 import { UserStatic } from '../interfaces/IUser';
 import { Service, Inject } from 'typedi';
 import { Logger } from 'winston';
+import LoggerInstance from '../loaders/logger';
 
 @Service()
 export default class FoldersService {
@@ -13,10 +14,34 @@ export default class FoldersService {
   /**
    * GET FOLDERS
    */
-  public async getFolders() {
+  public async getFolders(asATree: boolean = true) {
     try {
-      const folders = await this.folderModel.findAll();
-      return folders;
+      const folders: any = await this.folderModel.findAll();
+      if (asATree) {
+        const enhancedFolders: any = folders.map((el: any) => el.dataValues);
+        let root: any;
+
+        const idMapping = enhancedFolders.reduce((acc: any, el: any, i: any) => {
+          acc[el.id] = i;
+          return acc;
+        }, {});
+
+        enhancedFolders.forEach((el: any) => {
+          // Handle the root element
+          if (el.parent_id === null) {
+            root = el;
+            return;
+          }
+          // Use our mapping to locate the parent element in our data array
+          const parentEl: any = enhancedFolders[idMapping[el.parent_id]];
+          // Add our current el to its parent's `children` array
+          parentEl.children = [...(parentEl.children || []), el];
+        });
+
+        return root;
+      } else {
+        return folders;
+      }
     } catch (error) {
       this.logger.error(`🔴 getFolders error: %o`, error);
       throw error;
@@ -40,7 +65,7 @@ export default class FoldersService {
    */
   public async createFolder(parent_id: number, name: string) {
     try {
-      const existedFolders = await this.getFolders();
+      const existedFolders = await this.getFolders(false);
 
       existedFolders.forEach((folder: any) => {
         if (folder.name === name && folder.parent_id === parent_id) {
@@ -64,7 +89,7 @@ export default class FoldersService {
    */
   public async updateFolder(folder_id: number, data: any) {
     try {
-      const existedFolders = await this.getFolders();
+      const existedFolders = await this.getFolders(false);
 
       const folderToEdit: any = await this.getFolder(folder_id);
 
@@ -76,9 +101,9 @@ export default class FoldersService {
         });
       }
 
-      const updatedFolder = await this.folderModel.update({ ...data }, { where: { id: folder_id } });
+      await this.folderModel.update({ ...data }, { where: { id: folder_id } });
 
-      return updatedFolder;
+      return 'folder updated';
     } catch (error) {
       this.logger.error(`🔴 createFolder error: %o`, error);
       throw error;
