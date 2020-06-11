@@ -1,4 +1,5 @@
 import { Model, BuildOptions } from 'sequelize/types';
+import { ILoger } from '../types/apiRest';
 
 export interface IUser {
   id?: number;
@@ -19,19 +20,15 @@ export interface IUser {
   photo?: string;
   folder_path: string;
 }
-export interface IFolder {
-  id?: number;
-  first_name: string;
-  parent_id: number;
-}
-export interface ILoger {
-  created_at: Date;
-  created_by: number;
-  updated_at: Date;
-  updated_by: number;
-  deleted_at: Date;
-  deleted_by: number;
-}
+
+// export interface ILoger {
+//   created_at: Date;
+//   created_by: number;
+//   updated_at: Date;
+//   updated_by: number;
+//   deleted_at: Date;
+//   deleted_by: number;
+// }
 
 export interface IUserInputDTO {
   role_id: number;
@@ -53,13 +50,9 @@ export interface IUserInputDTO {
 }
 
 export interface IUserModel extends Model<IUser & ILoger>, IUser, ILoger {}
-export interface IFolderModel extends Model<IFolder & ILoger>, IFolder, ILoger {}
 
 export class User extends Model<IUserModel & IUser> {}
 
-export type FolderStatic = typeof Model & {
-  new (values?: any, options?: BuildOptions): IFolderModel;
-};
 export type UserStatic = typeof Model & {
   new (values?: any, options?: BuildOptions): IUserModel;
 };

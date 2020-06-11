@@ -1,9 +1,10 @@
-import { IUserInputDTO, UserStatic, IUser, ILoger } from '../interfaces/IUser';
+import { IUserInputDTO, UserStatic, IUser } from '../interfaces/IUser';
 import { Service, Inject } from 'typedi';
 import { Logger } from 'winston';
 import jsonwebtoken from 'jsonwebtoken';
 import config from '../config';
 import bcrypt from 'bcrypt';
+import { ILoger } from '../types/apiRest';
 
 @Service()
 export default class AuthService {

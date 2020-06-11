@@ -1,5 +1,5 @@
 import { DataTypes, Sequelize } from 'sequelize';
-import { FolderStatic } from '../interfaces/IUser';
+import { FolderStatic } from '../interfaces/IFolder';
 
 export default function UserFactory(sequelize: Sequelize): FolderStatic {
   return <FolderStatic>sequelize.define(
