@@ -27,6 +27,7 @@ export default class FoldersService {
             return {
               // ...el.dataValues,
               id: el.dataValues.id,
+              value: el.dataValues.id,
               key: el.dataValues.id,
               title: el.dataValues.name,
               parent_id: el.dataValues.parent_id,
