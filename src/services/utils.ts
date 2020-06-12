@@ -19,42 +19,43 @@ export default class UtilsService {
     try {
       const startIndex = (page - 1) * limit;
       const endIndex = page * limit;
-      let data = {};
+      const data: any = {};
 
-      const { count: totalElements } = await model.findAndCountAll();
+      /**
+       * Finding the number of total pages
+       */
+      const { count: totalItemsCount } = await model.findAndCountAll({ ...findAttributes });
+      const numberOfPages = Math.floor((totalItemsCount + limit - 1) / limit);
 
-      if (endIndex < totalElements) {
-        data = {
-          ...data,
-          next: {
-            page: page + 1,
-            limit,
-          },
-        };
-      }
+      /**
+       * Setting metadata
+       */
+      data.meta = {
+        limit,
+        start: startIndex,
+        end: endIndex,
+        total_items: totalItemsCount,
+        total_pages: numberOfPages,
+        current_page: page,
+        previus_page: startIndex > 0 ? page - 1 : null,
+        next_page: endIndex < totalItemsCount ? page + 1 : null,
+      };
 
-      if (startIndex > 0) {
-        data = {
-          ...data,
-          previous: {
-            page: page - 1,
-            limit,
-          },
-        };
-      }
-
+      /**
+       * Searching the elements setting the limit
+       */
       const modelRecord = await model.findAll({
-        offset: startIndex,
-        limit: endIndex,
-        subQuery: false,
         ...findAttributes,
+        limit,
+        offset: startIndex,
+        subQuery: false,
       });
 
-      data = {
-        ...data,
-        results: modelRecord,
-      };
-      console.log('🌀', totalElements);
+      /**
+       * Setting all ready to send
+       */
+      data.results = modelRecord;
+
       return data;
     } catch (error) {
       this.logger.error(`🔴 getUsers error: %o`, error);
