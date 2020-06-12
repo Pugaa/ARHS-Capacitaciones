@@ -30,6 +30,9 @@ export default class FoldersService {
               key: el.dataValues.id,
               title: el.dataValues.name,
               parent_id: el.dataValues.parent_id,
+              slots: {
+                icon: 'icon',
+              },
             };
           });
         }
