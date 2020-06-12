@@ -15,25 +15,60 @@ export default class UsersService {
     folder,
     page,
     limit,
+    order,
+    orderBy,
   }: {
     paginated: boolean;
     folder: number;
     page: number;
     limit: number;
+    order: string;
+    orderBy: string;
   }): Promise<{ data: any }> {
     let users = {};
     try {
       if (paginated) {
         const utilsServiceInstance = Container.get(UtilsService);
-        users = await utilsServiceInstance.paginatedResults({
+        let paginatePaylod: any = {
           model: this.userModel,
           page,
           limit,
           findAttributes: { where: { folder_id: folder } },
-        });
+        };
+        if (order && orderBy) {
+          paginatePaylod = {
+            ...paginatePaylod,
+            findAttributes: {
+              ...paginatePaylod.findAttributes,
+              order: [[orderBy, order.toUpperCase()]],
+            },
+          };
+        }
+        console.log('💊', paginatePaylod);
+
+        users = await utilsServiceInstance.paginatedResults(paginatePaylod);
         return { data: users };
       } else {
-        return { data: {} };
+        let users = {};
+        if (folder) {
+          if (order && orderBy) {
+            users = await this.userModel.findAll({
+              where: { folder_id: folder },
+              order: [[orderBy, order.toUpperCase()]],
+            });
+          } else {
+            users = await this.userModel.findAll({ where: { folder_id: folder } });
+          }
+        } else {
+          if (order && orderBy) {
+            users = await this.userModel.findAll({
+              order: [[orderBy, order.toUpperCase()]],
+            });
+          } else {
+            users = await this.userModel.findAll();
+          }
+        }
+        return { data: users };
       }
     } catch (error) {
       this.logger.error(`🔴 getUsers error: %o`, error);

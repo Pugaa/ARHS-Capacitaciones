@@ -16,18 +16,32 @@ export default (app: Router) => {
     const logger: Logger = Container.get('logger');
     logger.debug('🔵 Calling /api/users/ endpoint with GET Method');
     try {
-      const { folder_id, page, limit } = req.query;
+      const { folder_id, page, limit, order, order_by } = req.query;
 
       const usersServiceInstance = Container.get(UsersService);
+
+      if (page && !limit)
+        throw {
+          status: 400,
+          message: 'You must especify the limit too',
+        };
+      if (limit && !page)
+        throw {
+          status: 400,
+          message: 'You must especify the page too',
+        };
+
       const data = await usersServiceInstance.getUsers({
         paginated: page && limit ? true : false,
         folder: parseInt(folder_id as string),
         page: parseInt(page as string),
         limit: parseInt(limit as string),
+        order: order as string,
+        orderBy: order_by as string,
       });
       res.json(data);
     } catch (error) {
-      logger.error(`🔴 Error: ${error}`);
+      logger.error(`🔴 Error: %o`, error);
       return next(error);
     }
   });
