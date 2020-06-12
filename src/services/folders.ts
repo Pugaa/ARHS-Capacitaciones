@@ -14,12 +14,25 @@ export default class FoldersService {
   /**
    * GET FOLDERS
    */
-  public async getFolders(asATree: boolean = true) {
+  public async getFolders(asATree = true, asAntStructure = false) {
     try {
       const folders: any = await this.folderModel.findAll();
       if (asATree) {
-        const enhancedFolders: any = folders.map((el: any) => el.dataValues);
+        let enhancedFolders: any;
         let root: any;
+        if (!asAntStructure) {
+          enhancedFolders = folders.map((el: any) => el.dataValues);
+        } else {
+          enhancedFolders = folders.map((el: any) => {
+            return {
+              // ...el.dataValues,
+              id: el.dataValues.id,
+              key: el.dataValues.id,
+              title: el.dataValues.name,
+              parent_id: el.dataValues.parent_id,
+            };
+          });
+        }
 
         const idMapping = enhancedFolders.reduce((acc: any, el: any, i: any) => {
           acc[el.id] = i;
@@ -30,11 +43,13 @@ export default class FoldersService {
           // Handle the root element
           if (el.parent_id === null) {
             root = el;
+
             return;
           }
           // Use our mapping to locate the parent element in our data array
           const parentEl: any = enhancedFolders[idMapping[el.parent_id]];
           // Add our current el to its parent's `children` array
+
           parentEl.children = [...(parentEl.children || []), el];
         });
 

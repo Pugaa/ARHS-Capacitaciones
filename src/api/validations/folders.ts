@@ -6,6 +6,7 @@ export default {
       [Segments.QUERY]: {
         folder_id: Joi.number().integer(),
         as_a_tree: Joi.boolean(),
+        as_ant_structure: Joi.boolean(),
       },
     }),
   createFolder: () =>
