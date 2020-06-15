@@ -58,20 +58,32 @@ export default class UsersService {
               attributes: ['id'],
               where: { parent_id: folder },
             });
-            const folderIds: Array<any> = record;
-            const whereInstance: any = folderIds.map((el: any) => {
-              return { folder_id: el.id };
-            });
+            if (record.length !== 0) {
+              const folderIds: Array<any> = record;
+              const whereInstance: any = folderIds.map((el: any) => {
+                return { folder_id: el.id };
+              });
 
-            paginatePaylod = {
-              ...paginatePaylod,
-              findAttributes: {
-                ...paginatePaylod.findAttributes,
-                where: {
-                  [Op.or]: [...whereInstance],
+              paginatePaylod = {
+                ...paginatePaylod,
+                findAttributes: {
+                  ...paginatePaylod.findAttributes,
+                  where: {
+                    [Op.or]: [...whereInstance],
+                  },
                 },
-              },
-            };
+              };
+            } else {
+              paginatePaylod = {
+                ...paginatePaylod,
+                findAttributes: {
+                  ...paginatePaylod.findAttributes,
+                  where: {
+                    folder_id: folder,
+                  },
+                },
+              };
+            }
           }
         }
         /**
