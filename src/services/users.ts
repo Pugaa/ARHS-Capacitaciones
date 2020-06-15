@@ -1,12 +1,20 @@
-import { UserStatic, IUser } from '../interfaces/IUser';
+import { UserStatic, IUser, IUserInputDTO } from '../interfaces/IUser';
 import Container, { Service, Inject } from 'typedi';
+import bcrypt from 'bcrypt';
 import { Logger } from 'winston';
 import UtilsService from './utils';
 import { ILoger } from '../types/apiRest';
+import { FolderStatic } from '../interfaces/IFolder';
+import { Op } from 'sequelize';
 
 @Service()
 export default class UsersService {
-  constructor(@Inject('userModel') private userModel: UserStatic, @Inject('logger') private logger: Logger) {}
+  constructor(
+    @Inject('userModel') private userModel: UserStatic,
+    @Inject('folderModel') private folderModel: FolderStatic,
+    @Inject('logger') private logger: Logger,
+    private utilsServiceInstance = Container.get(UtilsService),
+  ) {}
   /**
    * GET USERS
    */
@@ -27,14 +35,48 @@ export default class UsersService {
   }): Promise<{ data: any }> {
     let users = {};
     try {
+      /**
+       * If paginated is true, that means that limit and page params exists and returns the users paginated
+       */
       if (paginated) {
-        const utilsServiceInstance = Container.get(UtilsService);
         let paginatePaylod: any = {
           model: this.userModel,
           page,
           limit,
-          findAttributes: { where: { folder_id: folder } },
+          findAttributes: {},
         };
+        /**
+         * Checks if you want users of a specific folder
+         */
+        if (folder) {
+          /**
+           * Checking the users inside the folders where has as parent the folder attribure
+           */
+          /* equals 1 means that wants to require the root, therefore return all the users */
+          if (folder !== 1) {
+            const record = await this.folderModel.findAll({
+              attributes: ['id'],
+              where: { parent_id: folder },
+            });
+            const folderIds: Array<any> = record;
+            const whereInstance: any = folderIds.map((el: any) => {
+              return { folder_id: el.id };
+            });
+
+            paginatePaylod = {
+              ...paginatePaylod,
+              findAttributes: {
+                ...paginatePaylod.findAttributes,
+                where: {
+                  [Op.or]: [...whereInstance],
+                },
+              },
+            };
+          }
+        }
+        /**
+         * At this point the result will returned paginated, but here, will define if it`ll be sorted
+         */
         if (order && orderBy) {
           paginatePaylod = {
             ...paginatePaylod,
@@ -44,35 +86,77 @@ export default class UsersService {
             },
           };
         }
-        console.log('💊', paginatePaylod);
 
-        users = await utilsServiceInstance.paginatedResults(paginatePaylod);
+        users = await this.utilsServiceInstance.paginatedResults(paginatePaylod);
+
         return { data: users };
+        /**
+         * if this the results won't be paginated
+         */
       } else {
         let users = {};
+        let paginatePaylod: any = {};
+        /**
+         * If folder value exists, returns the users linked to the folder
+         */
         if (folder) {
-          if (order && orderBy) {
-            users = await this.userModel.findAll({
-              where: { folder_id: folder },
-              order: [[orderBy, order.toUpperCase()]],
-            });
-          } else {
-            users = await this.userModel.findAll({ where: { folder_id: folder } });
-          }
-        } else {
-          if (order && orderBy) {
-            users = await this.userModel.findAll({
-              order: [[orderBy, order.toUpperCase()]],
-            });
-          } else {
-            users = await this.userModel.findAll();
+          /* equals 1 means that wants to require the root, therefore return all the users */
+          if (folder !== 1) {
+            paginatePaylod = {
+              ...paginatePaylod,
+              where: {
+                ...paginatePaylod.where,
+                folder_id: folder === 1 ? null : folder,
+              },
+            };
           }
         }
+        /**
+         * If order and orderBy add the parameters
+         */
+        if (order && orderBy) {
+          paginatePaylod = {
+            ...paginatePaylod,
+            order: [[orderBy, order.toUpperCase()]],
+          };
+        }
+
+        users = await this.userModel.findAll(paginatePaylod);
+
         return { data: users };
       }
     } catch (error) {
       this.logger.error(`🔴 getUsers error: %o`, error);
       throw error;
+    }
+  }
+  /**
+   * CREATE USER
+   */
+  public async createUser(userInputDTO: IUserInputDTO): Promise<{ user: IUser & ILoger; message: string }> {
+    try {
+      const userFolder = userInputDTO.folder_id;
+
+      const { count: folderHasFolderChildren } = await this.folderModel.findAndCountAll({
+        where: { parent_id: userFolder },
+      });
+
+      if (folderHasFolderChildren !== 0) {
+        throw new Error('you only can create a user in a folder without folder children');
+      }
+
+      const salt = await bcrypt.genSalt();
+      const hashedPassword = await bcrypt.hash(userInputDTO.password, salt);
+
+      const userRecord = await this.userModel.create({
+        ...userInputDTO,
+        password: hashedPassword,
+      });
+
+      return { user: userRecord, message: 'user created successfully' };
+    } catch (e) {
+      this.logger.error(`🔴 createUser error: ${e}`);
+      throw e;
     }
   }
   /**

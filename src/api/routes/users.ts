@@ -1,9 +1,12 @@
-import { Router } from 'express';
+import { Router, Request, Response, NextFunction } from 'express';
 import { Container } from 'typedi';
 import { Logger } from 'winston';
 import UsersService from '../../services/users';
+import middleware from '../middlewares';
 import validate from '../validations/users';
+import validateFromAuth from '../validations/auth';
 import passport from 'passport';
+import { IUserInputDTO } from '../../interfaces/IUser';
 const route = Router();
 
 export default (app: Router) => {
@@ -45,6 +48,26 @@ export default (app: Router) => {
       return next(error);
     }
   });
+  /**
+   * CREATE USER
+   */
+  route.post(
+    '/',
+    validateFromAuth.signUp(),
+    middleware.checkNewUserIsUnique,
+    async (req: Request, res: Response, next: NextFunction) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/users/ endpoint with POST Method');
+      try {
+        const usersServiceInstance = Container.get(UsersService);
+        const data = await usersServiceInstance.createUser(req.body as IUserInputDTO);
+        res.json({ data });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
   /**
    * POST MULTIPLE USERS (DEVELOPER ROUTE ¡NOT PRODUCTION!)
    */

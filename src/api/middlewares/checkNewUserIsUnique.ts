@@ -9,12 +9,13 @@ const checkNewUserIsUnique = async (req: Request, res: Response, next: NextFunct
   const logger: Logger = Container.get('logger');
   const newUser = req.body as IUserInputDTO;
   try {
-    const { count } = await userModel.findAndCountAll({
+    const record = await userModel.findAndCountAll({
       where: {
-        [Op.and]: [{ email: newUser.email }, { username: newUser.username }],
+        [Op.or]: [{ email: newUser.email }, { username: newUser.username }],
       },
     });
-    if (count !== 0) {
+
+    if (record.count !== 0) {
       throw {
         status: 400,
         message: `"username" or "email" already in use`,
@@ -23,7 +24,7 @@ const checkNewUserIsUnique = async (req: Request, res: Response, next: NextFunct
         },
       };
     }
-    next();
+    return next();
   } catch (error) {
     logger.error('🔴 checkNewUserIsUnique error: %o', error);
     return next(error);

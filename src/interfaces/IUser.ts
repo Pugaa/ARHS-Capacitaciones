@@ -18,7 +18,7 @@ export interface IUser {
   hiring_date?: string;
   employee_code?: string;
   photo?: string;
-  folder_path: string;
+  folder_id: string;
 }
 
 // export interface ILoger {
@@ -46,7 +46,7 @@ export interface IUserInputDTO {
   hiring_date?: string;
   employee_code?: string;
   photo?: string;
-  folder_path: string;
+  folder_id: string;
 }
 
 export interface IUserModel extends Model<IUser & ILoger>, IUser, ILoger {}
