@@ -15,8 +15,13 @@ export default (app: Router) => {
     const logger: Logger = Container.get('logger');
     logger.debug('🔵 Calling /api/folders/folders endpoint with GET Method');
     try {
-      const { folder_id, as_a_tree, as_ant_structure } = req.query;
+      const { folder_id, as_a_tree, as_ant_structure, just_folders_without_children } = req.query;
       let folders: any;
+      if (just_folders_without_children) {
+        const foldersServiceInstance = Container.get(FoldersService);
+        folders = await foldersServiceInstance.getFolders(false, false, true);
+        res.json(folders);
+      }
       if (folder_id) {
         const foldersServiceInstance = Container.get(FoldersService);
         const folder = await foldersServiceInstance.getFolder(parseInt(folder_id as string));

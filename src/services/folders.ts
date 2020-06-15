@@ -2,7 +2,6 @@ import { FolderStatic } from '../interfaces/IFolder';
 import { UserStatic } from '../interfaces/IUser';
 import { Service, Inject } from 'typedi';
 import { Logger } from 'winston';
-import LoggerInstance from '../loaders/logger';
 
 @Service()
 export default class FoldersService {
@@ -14,11 +13,22 @@ export default class FoldersService {
   /**
    * GET FOLDERS
    */
-  public async getFolders(asATree = true, asAntStructure = false) {
+  public async getFolders(asATree = true, asAntStructure = false, justFoldersWithoutChildren = false) {
     try {
       const folders: any = await this.folderModel.findAll();
-      if (asATree) {
-        let enhancedFolders: any;
+      let enhancedFolders: any;
+      if (justFoldersWithoutChildren) {
+        enhancedFolders = folders.map((el: any) => el.dataValues);
+        const data = enhancedFolders
+          .map((el: any) => {
+            const numbOfElementsWithoutRelation = enhancedFolders.filter((dir: any) => el.id !== dir.parent_id).length;
+            if (numbOfElementsWithoutRelation === enhancedFolders.length) {
+              return el;
+            }
+          })
+          .filter((el: any) => el !== null && el !== undefined);
+        return data;
+      } else if (asATree) {
         let root: any;
         if (!asAntStructure) {
           enhancedFolders = folders.map((el: any) => el.dataValues);

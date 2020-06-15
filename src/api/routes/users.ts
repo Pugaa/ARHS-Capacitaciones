@@ -54,6 +54,7 @@ export default (app: Router) => {
   route.post(
     '/',
     validateFromAuth.signUp(),
+    passport.authenticate('jwt', { session: false }),
     middleware.checkNewUserIsUnique,
     async (req: Request, res: Response, next: NextFunction) => {
       const logger: Logger = Container.get('logger');
