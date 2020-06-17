@@ -31,27 +31,35 @@ export default function UserFactory(sequelize: Sequelize): UserStatic {
       },
       department: {
         type: DataTypes.BOOLEAN,
+        allowNull: true,
       },
       job_title: {
         type: DataTypes.BOOLEAN,
+        allowNull: true,
       },
       phone: {
         type: DataTypes.BOOLEAN,
+        allowNull: true,
       },
       city: {
         type: DataTypes.BOOLEAN,
+        allowNull: true,
       },
       region: {
         type: DataTypes.BOOLEAN,
+        allowNull: true,
       },
       hiring_date: {
         type: DataTypes.DATE,
+        allowNull: true,
       },
       employee_code: {
         type: DataTypes.STRING,
+        allowNull: true,
       },
       photo: {
         type: DataTypes.STRING,
+        allowNull: true,
       },
       folder_id: {
         type: DataTypes.INTEGER,

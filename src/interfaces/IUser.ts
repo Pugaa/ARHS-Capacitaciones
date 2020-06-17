@@ -31,6 +31,7 @@ export interface IUser {
 // }
 
 export interface IUserInputDTO {
+  id?: number;
   role_id: number;
   first_name: string;
   last_name: string;

@@ -14,7 +14,7 @@ export default {
         password: Joi.string().required(),
         is_active: Joi.boolean().required(),
         department: Joi.string(),
-        phone: Joi.string(),
+        phone: Joi.string().allow(null),
         job_title: Joi.string(),
         city: Joi.string(),
         region: Joi.string(),

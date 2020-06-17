@@ -4,7 +4,6 @@ import { Logger } from 'winston';
 import UsersService from '../../services/users';
 import middleware from '../middlewares';
 import validate from '../validations/users';
-import validateFromAuth from '../validations/auth';
 import passport from 'passport';
 import { IUserInputDTO } from '../../interfaces/IUser';
 const route = Router();
@@ -53,7 +52,7 @@ export default (app: Router) => {
    */
   route.post(
     '/',
-    validateFromAuth.signUp(),
+    validate.createUser(),
     passport.authenticate('jwt', { session: false }),
     middleware.checkNewUserIsUnique,
     async (req: Request, res: Response, next: NextFunction) => {
