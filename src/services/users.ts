@@ -172,6 +172,30 @@ export default class UsersService {
     }
   }
   /**
+   * SEARCH USER
+   */
+  public async searchUser(query: string, searhBy: Array<string>, searchLimit: number): Promise<any> {
+    try {
+      const results = await this.userModel.findAll({
+        where: {
+          [Op.or]: searhBy.map((el: any) => {
+            return {
+              [el]: {
+                [Op.like]: `%${query}%`,
+              },
+            };
+          }),
+        },
+        limit: searchLimit,
+      });
+
+      return results;
+    } catch (error) {
+      this.logger.error(`🔴 searchUser error: %o`, error);
+      throw error;
+    }
+  }
+  /**
    * DEVELOPER METHOD TO LOAD MULTIPLE USERS
    */
   public async createMultipleUsers(users: IUser & ILoger[]) {

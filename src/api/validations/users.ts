@@ -11,4 +11,14 @@ export default {
         order_by: Joi.string(),
       },
     }),
+  searchUser: () =>
+    celebrate({
+      [Segments.QUERY]: {
+        q: Joi.string().alphanum().required(),
+        search_limit: Joi.number().integer().required(),
+        search_by: Joi.string()
+          .pattern(new RegExp(/^\w+(?:,\w+)*$/i))
+          .required(),
+      },
+    }),
 };

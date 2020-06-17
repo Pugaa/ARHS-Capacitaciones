@@ -70,6 +70,32 @@ export default (app: Router) => {
     },
   );
   /**
+   * SEARCH USER
+   */
+  route.get(
+    '/search',
+    validate.searchUser(),
+    passport.authenticate('jwt', { session: false }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/users/search endpoint with GET Method');
+      try {
+        const search_by = req.query.search_by as string;
+        const query = req.query.q as string;
+        const searchLimit = parseInt(req.query.search_limit as string);
+
+        const searchBy: Array<string> = search_by.split(',');
+
+        const usersServiceInstance = Container.get(UsersService);
+        const data = await usersServiceInstance.searchUser(query, searchBy, searchLimit);
+        res.json({ data });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * POST MULTIPLE USERS (DEVELOPER ROUTE ¡NOT PRODUCTION!)
    */
   route.post('/dev/multi-users', passport.authenticate('jwt', { session: false }), async (req, res, next) => {
