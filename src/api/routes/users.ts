@@ -82,11 +82,12 @@ export default (app: Router) => {
         const search_by = req.query.search_by as string;
         const query = req.query.q as string;
         const searchLimit = parseInt(req.query.search_limit as string);
+        const folderId = parseInt(req.query.folder_id as string);
 
         const searchBy: Array<string> = search_by.split(',');
 
         const usersServiceInstance = Container.get(UsersService);
-        const data = await usersServiceInstance.searchUser(query, searchBy, searchLimit);
+        const data = await usersServiceInstance.searchUser(query, searchBy, searchLimit, folderId);
         res.json({ data });
       } catch (error) {
         logger.error(`🔴 Error: %o`, error);

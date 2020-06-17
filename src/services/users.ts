@@ -174,10 +174,16 @@ export default class UsersService {
   /**
    * SEARCH USER
    */
-  public async searchUser(query: string, searhBy: Array<string>, searchLimit: number): Promise<any> {
+  public async searchUser(
+    query: string,
+    searhBy: Array<string>,
+    searchLimit: number,
+    folderId: number | null,
+  ): Promise<any> {
     try {
-      const results = await this.userModel.findAll({
+      const searchUserParams: any = {
         where: {
+          // folder_id: folderId || '',
           [Op.or]: searhBy.map((el: any) => {
             return {
               [el]: {
@@ -187,7 +193,12 @@ export default class UsersService {
           }),
         },
         limit: searchLimit,
-      });
+      };
+
+      //If folder exist insert the condition
+      if (folderId) searchUserParams.where.folder_id = folderId;
+
+      const results = await this.userModel.findAll(searchUserParams);
 
       return results;
     } catch (error) {

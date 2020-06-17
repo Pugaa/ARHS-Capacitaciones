@@ -39,6 +39,7 @@ export default {
       [Segments.QUERY]: {
         q: Joi.string().alphanum().required(),
         search_limit: Joi.number().integer().required(),
+        folder_id: Joi.number().integer(),
         search_by: Joi.string()
           .pattern(new RegExp(/^\w+(?:,\w+)*$/i))
           .required(),
