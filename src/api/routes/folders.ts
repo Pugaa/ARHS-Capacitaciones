@@ -40,7 +40,7 @@ export default (app: Router) => {
         res.json(folders);
       }
     } catch (error) {
-      logger.error(`🔴 Error: ${error}`);
+      logger.error(`🔴 Error: %o`, error);
       return next(error);
     }
   });
@@ -56,7 +56,7 @@ export default (app: Router) => {
       const folder = await foldersServiceInstance.createFolder(parent_id, name);
       res.json(folder);
     } catch (error) {
-      logger.error(`🔴 Error: ${error}`);
+      logger.error(`🔴 Error: %o`, error);
       return next(error);
     }
   });
@@ -72,7 +72,7 @@ export default (app: Router) => {
       const folder = await foldersServiceInstance.updateFolder(id, data);
       res.json(folder);
     } catch (error) {
-      logger.error(`🔴 Error: ${error}`);
+      logger.error(`🔴 Error: %o`, error);
       return next(error);
     }
   });
@@ -92,7 +92,7 @@ export default (app: Router) => {
         const folder = await foldersServiceInstance.deleteFolder(id as number);
         res.json(folder);
       } catch (error) {
-        logger.error(`🔴 Error: ${error}`);
+        logger.error(`🔴 Error: %o`, error);
         return next(error);
       }
     },

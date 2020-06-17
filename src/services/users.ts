@@ -6,6 +6,7 @@ import UtilsService from './utils';
 import { ILoger } from '../types/apiRest';
 import { FolderStatic } from '../interfaces/IFolder';
 import { Op } from 'sequelize';
+import { parse } from 'path';
 
 @Service()
 export default class UsersService {
@@ -149,12 +150,14 @@ export default class UsersService {
     try {
       const userFolder = userInputDTO.folder_id;
 
-      const { count: folderHasFolderChildren } = await this.folderModel.findAndCountAll({
-        where: { parent_id: userFolder },
-      });
-
-      if (folderHasFolderChildren !== 0) {
-        throw new Error('you only can create a user in a folder without folder children');
+      // if it's not the root folder check if the folder id has folder children
+      if (parseInt(userFolder) !== 1) {
+        const { count: folderHasFolderChildren } = await this.folderModel.findAndCountAll({
+          where: { parent_id: userFolder },
+        });
+        if (folderHasFolderChildren !== 0) {
+          throw new Error('you only can create a user in a folder without folder children');
+        }
       }
 
       const salt = await bcrypt.genSalt();

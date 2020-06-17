@@ -19,7 +19,7 @@ export default class FoldersService {
       let enhancedFolders: any;
       if (justFoldersWithoutChildren) {
         enhancedFolders = folders.map((el: any) => el.dataValues);
-        const data = enhancedFolders
+        let data = enhancedFolders
           .map((el: any) => {
             const numbOfElementsWithoutRelation = enhancedFolders.filter((dir: any) => el.id !== dir.parent_id).length;
             if (numbOfElementsWithoutRelation === enhancedFolders.length) {
@@ -27,6 +27,11 @@ export default class FoldersService {
             }
           })
           .filter((el: any) => el !== null && el !== undefined);
+        /**
+         * Inserting the root object, because the default folder will be that,
+         * so it has to be added later couse in the algorithm bellow rejected it
+         */
+        data = [enhancedFolders.find((el: any) => el.id === 1), ...data];
         return data;
       } else if (asATree) {
         let root: any;
