@@ -96,6 +96,27 @@ export default (app: Router) => {
     },
   );
   /**
+   * UPDATE USER
+   */
+  route.put(
+    '/',
+    validate.updateUser(),
+    passport.authenticate('jwt', { session: false }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/users/ endpoint with PUT Method');
+      try {
+        const { id, data: userData } = req.body;
+        const usersServiceInstance = Container.get(UsersService);
+        const data = await usersServiceInstance.updateUser(id, userData);
+        res.status(201).json({ message: data });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * POST MULTIPLE USERS (DEVELOPER ROUTE ¡NOT PRODUCTION!)
    */
   route.post('/dev/multi-users', passport.authenticate('jwt', { session: false }), async (req, res, next) => {

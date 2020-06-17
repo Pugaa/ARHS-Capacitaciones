@@ -24,6 +24,30 @@ export default {
         folder_id: Joi.number().integer().allow(null),
       }),
     }),
+  updateUser: () =>
+    celebrate({
+      [Segments.BODY]: Joi.object().keys({
+        id: Joi.number().integer().required(),
+        data: {
+          role_id: Joi.number().integer(),
+          first_name: Joi.string(),
+          last_name: Joi.string(),
+          email: Joi.string().pattern(new RegExp(/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/)),
+          username: Joi.string().alphanum(),
+          password: Joi.string(),
+          is_active: Joi.boolean(),
+          department: Joi.string(),
+          phone: Joi.number().integer(),
+          job_title: Joi.string(),
+          city: Joi.string(),
+          region: Joi.string(),
+          hiring_date: Joi.date(),
+          employee_code: Joi.string().alphanum(),
+          photo: Joi.string(),
+          folder_id: Joi.number().integer(),
+        },
+      }),
+    }),
   getUsers: () =>
     celebrate({
       [Segments.QUERY]: {

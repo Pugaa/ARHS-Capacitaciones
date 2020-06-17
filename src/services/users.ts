@@ -172,6 +172,19 @@ export default class UsersService {
     }
   }
   /**
+   * UPDATE USER
+   */
+  public async updateUser(userId: string, userData: IUser): Promise<any> {
+    try {
+      await this.userModel.update({ ...userData }, { where: { id: userId } });
+
+      return 'user updated successfully';
+    } catch (error) {
+      this.logger.error(`🔴 updateUser error: %o`, error);
+      throw error;
+    }
+  }
+  /**
    * SEARCH USER
    */
   public async searchUser(
