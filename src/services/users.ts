@@ -6,7 +6,6 @@ import UtilsService from './utils';
 import { ILoger } from '../types/apiRest';
 import { FolderStatic } from '../interfaces/IFolder';
 import { Op } from 'sequelize';
-import { parse } from 'path';
 
 @Service()
 export default class UsersService {
@@ -55,11 +54,14 @@ export default class UsersService {
            */
           /* equals 1 means that wants to require the root, therefore return all the users */
           if (folder !== 1) {
+            // Returns all the folders where their parent is the folder id
             const record = await this.folderModel.findAll({
               attributes: ['id'],
               where: { parent_id: folder },
             });
+            // If this is 0 means that the current folder has children, so the service has to return the users of the children
             if (record.length !== 0) {
+              //Here, I created de object that'll be in the db consult, where I define the children ids to get the users
               const folderIds: Array<any> = record;
               const whereInstance: any = folderIds.map((el: any) => {
                 return { folder_id: el.id };
@@ -74,7 +76,9 @@ export default class UsersService {
                   },
                 },
               };
-            } else {
+            }
+            //Means that the current folder doesn't have folder children, so it just returns the users of the id
+            else {
               paginatePaylod = {
                 ...paginatePaylod,
                 findAttributes: {
@@ -197,22 +201,64 @@ export default class UsersService {
     folderId: number | null,
   ): Promise<any> {
     try {
+      // const searchUserParams: any = {
+      //   where: {
+      //     [Op.or]: searhBy.map((el: any) => {
+      //       return {
+      //         [el]: {
+      //           [Op.like]: `%${query}%`,
+      //         },
+      //       };
+      //     }),
+      //   },
+      //   limit: searchLimit,
+      // };
       const searchUserParams: any = {
         where: {
-          // folder_id: folderId || '',
-          [Op.or]: searhBy.map((el: any) => {
-            return {
-              [el]: {
-                [Op.like]: `%${query}%`,
-              },
-            };
-          }),
+          [Op.and]: [
+            {
+              [Op.or]: searhBy.map((el: any) => {
+                return {
+                  [el]: {
+                    [Op.like]: `%${query}%`,
+                  },
+                };
+              }),
+            },
+            // {
+            //   [Op.or]: [{ folder_id: 1 }],
+            // },
+          ],
         },
         limit: searchLimit,
       };
 
       //If folder exist insert the condition
-      if (folderId) searchUserParams.where.folder_id = folderId;
+      if (folderId) {
+        // If equals 1 means that is the root
+        if (folderId !== 1) {
+          // Returns all the folders where their parent is the folder id
+          const record = await this.folderModel.findAll({
+            attributes: ['id'],
+            where: { parent_id: folderId },
+          });
+          // If this is 0 means that the current folder has children, so the service has to return the users of the children
+          if (record.length !== 0) {
+            //Here, I created de object that'll be in the db consult, where I define the children ids to get the users
+            const folderIds: Array<any> = record;
+            const whereInstance: any = folderIds.map((el: any) => {
+              return { folder_id: el.id };
+            });
+
+            searchUserParams.where[Op.and].push({ [Op.or]: [...whereInstance] });
+          } else {
+            searchUserParams.where = {
+              ...searchUserParams.where,
+              folder_id: folderId,
+            };
+          }
+        }
+      }
 
       const results = await this.userModel.findAll(searchUserParams);
 
