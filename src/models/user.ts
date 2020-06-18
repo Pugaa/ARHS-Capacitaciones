@@ -6,6 +6,11 @@ export default function UserFactory(sequelize: Sequelize): UserStatic {
     'users',
     {
       // attributes
+      id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        unique: true,
+      },
       role_id: {
         type: DataTypes.INTEGER,
       },

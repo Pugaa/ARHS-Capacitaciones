@@ -148,6 +148,19 @@ export default class UsersService {
     }
   }
   /**
+   * GET USER
+   */
+  public async getUser(userId: number): Promise<{ data: any }> {
+    try {
+      const user = await this.userModel.findOne({ where: { id: userId } });
+
+      return user;
+    } catch (error) {
+      this.logger.error(`🔴 getUser error: %o`, error);
+      throw error;
+    }
+  }
+  /**
    * CREATE USER
    */
   public async createUser(userInputDTO: IUserInputDTO): Promise<{ user: IUser & ILoger; message: string }> {

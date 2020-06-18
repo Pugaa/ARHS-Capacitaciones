@@ -48,6 +48,22 @@ export default (app: Router) => {
     }
   });
   /**
+   * GET USER
+   */
+  route.get('/:id', validate.getUser(), passport.authenticate('jwt', { session: false }), async (req, res, next) => {
+    const logger: Logger = Container.get('logger');
+    logger.debug('🔵 Calling /api/users/user endpoint with GET Method');
+    try {
+      const { id } = req.params;
+      const usersServiceInstance = Container.get(UsersService);
+      const userData = await usersServiceInstance.getUser(parseInt(id as string));
+      res.status(200).json({ data: userData });
+    } catch (error) {
+      logger.error(`🔴 Error: %o`, error);
+      return next(error);
+    }
+  });
+  /**
    * CREATE USER
    */
   route.post(
