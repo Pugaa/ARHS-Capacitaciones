@@ -72,7 +72,7 @@ export default {
   getUser: () =>
     celebrate({
       [Segments.PARAMS]: {
-        id: Joi.number().required(),
+        id: Joi.number(),
       },
     }),
 };
