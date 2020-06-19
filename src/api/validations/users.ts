@@ -77,4 +77,10 @@ export default {
         id: Joi.number(),
       },
     }),
+  deleteUser: () =>
+    celebrate({
+      [Segments.PARAMS]: {
+        id: Joi.number(),
+      },
+    }),
 };

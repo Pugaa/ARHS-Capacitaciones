@@ -138,6 +138,27 @@ export default (app: Router) => {
     },
   );
   /**
+   * DELETE USER
+   */
+  route.delete(
+    '/:id',
+    validate.deleteUser(),
+    passport.authenticate('jwt', { session: false }),
+    async (req: Request, res: Response, next: NextFunction) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/users/:id endpoint with DELETE Method');
+      try {
+        const { id } = req.params;
+        const usersServiceInstance = Container.get(UsersService);
+        const data = await usersServiceInstance.deleteUser(parseInt(id as string));
+        res.json({ data });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * POST MULTIPLE USERS (DEVELOPER ROUTE ¡NOT PRODUCTION!)
    */
   route.post('/dev/multi-users', passport.authenticate('jwt', { session: false }), async (req, res, next) => {

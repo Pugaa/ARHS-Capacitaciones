@@ -24,9 +24,9 @@ USE RH_CAPACITACIONES;
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by INT,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    updated_by INT
-    -- deleted_at TIMESTAMP,
-    -- deleted_by INT
+    updated_by INT,
+    deleted_at DATETIME,
+    deleted_by INT
   );
 
   CREATE TABLE folders
@@ -37,7 +37,9 @@ USE RH_CAPACITACIONES;
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by INT,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    updated_by INT
+    updated_by INT,
+    deleted_at DATETIME,
+    deleted_by INT
   );
 
   CREATE TABLE roles
@@ -47,9 +49,9 @@ USE RH_CAPACITACIONES;
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by INT,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    updated_by INT
-    -- deleted_at TIMESTAMP,
-    -- deleted_by INT
+    updated_by INT,
+    deleted_at DATETIME,
+    deleted_by INT
   );
 
   CREATE TABLE permissions
@@ -59,9 +61,9 @@ USE RH_CAPACITACIONES;
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     created_by INT,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    updated_by INT
-    -- deleted_at TIMESTAMP,
-    -- deleted_by INT
+    updated_by INT,
+    deleted_at DATETIME,
+    deleted_by INT
   );
 
   CREATE TABLE roles_permissions

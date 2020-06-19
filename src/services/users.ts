@@ -205,6 +205,17 @@ export default class UsersService {
     }
   }
   /**
+   * DELETE USER
+   */
+  public async deleteUser(userId: number): Promise<any> {
+    try {
+      return 'user deleted successfully' + userId;
+    } catch (error) {
+      this.logger.error(`🔴 updateUser error: %o`, error);
+      throw error;
+    }
+  }
+  /**
    * SEARCH USER
    */
   public async searchUser(
