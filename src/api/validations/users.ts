@@ -61,7 +61,9 @@ export default {
   searchUser: () =>
     celebrate({
       [Segments.QUERY]: {
-        q: Joi.string().alphanum().required(),
+        q: Joi.string()
+          .pattern(new RegExp(/[a-zA-Z0-9\sÁ-ú]/i))
+          .required(),
         search_limit: Joi.number().integer().required(),
         folder_id: Joi.number().integer(),
         search_by: Joi.string()
