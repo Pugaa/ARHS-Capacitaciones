@@ -73,6 +73,7 @@ export default function UserFactory(sequelize: Sequelize): UserStatic {
     {
       // options
       underscored: true,
+      paranoid: true,
     },
   );
 }

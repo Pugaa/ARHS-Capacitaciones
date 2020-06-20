@@ -150,8 +150,8 @@ export default (app: Router) => {
       try {
         const { id } = req.params;
         const usersServiceInstance = Container.get(UsersService);
-        const data = await usersServiceInstance.deleteUser(parseInt(id as string));
-        res.json({ data });
+        const deleteUserRes = await usersServiceInstance.deleteUser(parseInt(id as string));
+        res.status(200).json({ message: deleteUserRes });
       } catch (error) {
         logger.error(`🔴 Error: %o`, error);
         return next(error);

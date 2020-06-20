@@ -207,11 +207,13 @@ export default class UsersService {
   /**
    * DELETE USER
    */
-  public async deleteUser(userId: number): Promise<any> {
+  public async deleteUser(userId: number): Promise<string> {
     try {
-      return 'user deleted successfully' + userId;
+      await this.userModel.destroy({ where: { id: userId } });
+
+      return 'user deleted successfully';
     } catch (error) {
-      this.logger.error(`🔴 updateUser error: %o`, error);
+      this.logger.error(`🔴 deleteUser error: %o`, error);
       throw error;
     }
   }
