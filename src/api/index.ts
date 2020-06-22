@@ -1,14 +1,14 @@
 import { Router } from 'express';
 import auth from './routes/auth';
-import users from './routes/users';
-import folders from './routes/folders';
+import user from './routes/user';
+import folder from './routes/folder';
 
 // guaranteed to get dependencies
 export default () => {
   const app = Router();
   auth(app);
-  users(app);
-  folders(app);
+  user(app);
+  folder(app);
 
   return app;
 };

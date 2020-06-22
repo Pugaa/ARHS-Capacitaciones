@@ -1,9 +1,9 @@
 import { Router, Request, Response, NextFunction } from 'express';
 import { Container } from 'typedi';
 import { Logger } from 'winston';
-import UsersService from '../../services/users';
+import UsersService from '../../services/user';
 import middleware from '../middlewares';
-import validate from '../validations/users';
+import validate from '../validations/user';
 import passport from 'passport';
 import { IUserInputDTO } from '../../interfaces/IUser';
 const route = Router();

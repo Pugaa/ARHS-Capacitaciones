@@ -1,8 +1,8 @@
 import { Router } from 'express';
 import { Container } from 'typedi';
 import { Logger } from 'winston';
-import FoldersService from '../../services/folders';
-import validate from '../validations/folders';
+import FoldersService from '../../services/folder';
+import validate from '../validations/folder';
 import passport from 'passport';
 const route = Router();
 

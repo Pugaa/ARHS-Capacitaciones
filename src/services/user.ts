@@ -8,7 +8,7 @@ import { FolderStatic } from '../interfaces/IFolder';
 import { Op } from 'sequelize';
 
 @Service()
-export default class UsersService {
+export default class UserService {
   constructor(
     @Inject('userModel') private userModel: UserStatic,
     @Inject('folderModel') private folderModel: FolderStatic,

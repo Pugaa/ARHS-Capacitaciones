@@ -4,7 +4,7 @@ import { Service, Inject } from 'typedi';
 import { Logger } from 'winston';
 
 @Service()
-export default class FoldersService {
+export default class FolderService {
   constructor(
     @Inject('userModel') private userModel: UserStatic,
     @Inject('folderModel') private folderModel: FolderStatic,
