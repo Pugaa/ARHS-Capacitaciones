@@ -3,7 +3,7 @@ import { FolderStatic } from '../interfaces/IFolder';
 
 export default function UserFactory(sequelize: Sequelize): FolderStatic {
   return <FolderStatic>sequelize.define(
-    'folders',
+    'Folder',
     {
       // attributes
       name: {
@@ -16,6 +16,7 @@ export default function UserFactory(sequelize: Sequelize): FolderStatic {
     {
       // options
       underscored: true,
+      tableName: 'folder',
     },
   );
 }

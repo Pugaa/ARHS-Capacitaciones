@@ -2,7 +2,7 @@ CREATE DATABASE RH_CAPACITACIONES;
 
 USE RH_CAPACITACIONES;
 
-  CREATE TABLE users
+  CREATE TABLE user
   (
     id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
     role_id INT NOT NULL,
@@ -29,7 +29,7 @@ USE RH_CAPACITACIONES;
     deleted_by INT
   );
 
-  CREATE TABLE folders
+  CREATE TABLE folder
   (
     id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
     name VARCHAR(64),
@@ -42,7 +42,7 @@ USE RH_CAPACITACIONES;
     deleted_by INT
   );
 
-  CREATE TABLE roles
+  CREATE TABLE role
   (
     id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
     name VARCHAR(64) NOT NULL,
@@ -54,7 +54,7 @@ USE RH_CAPACITACIONES;
     deleted_by INT
   );
 
-  CREATE TABLE permissions
+  CREATE TABLE permission
   (
     id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
     name VARCHAR(128),
@@ -66,7 +66,7 @@ USE RH_CAPACITACIONES;
     deleted_by INT
   );
 
-  CREATE TABLE roles_permissions
+  CREATE TABLE role_permission
   (
   role_id INT NOT NULL,
   permission_id INT NOT NULL

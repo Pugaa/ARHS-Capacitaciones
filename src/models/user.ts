@@ -3,7 +3,7 @@ import { UserStatic } from '../interfaces/IUser';
 
 export default function UserFactory(sequelize: Sequelize): UserStatic {
   return <UserStatic>sequelize.define(
-    'users',
+    'User',
     {
       // attributes
       id: {
@@ -74,6 +74,7 @@ export default function UserFactory(sequelize: Sequelize): UserStatic {
       // options
       underscored: true,
       paranoid: true,
+      tableName: 'user',
     },
   );
 }

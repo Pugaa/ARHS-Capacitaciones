@@ -1,43 +1,43 @@
 USE RH_CAPACITACIONES;
 
-ALTER TABLE users
-ADD FOREIGN KEY (role_id) REFERENCES roles(id);
-ALTER TABLE users
-ADD FOREIGN KEY (folder_id) REFERENCES folders(id);
+ALTER TABLE user
+ADD FOREIGN KEY (role_id) REFERENCES role(id);
+ALTER TABLE user
+ADD FOREIGN KEY (folder_id) REFERENCES folder(id);
 
-ALTER TABLE users
-ADD FOREIGN KEY (created_by) REFERENCES users(id);
-ALTER TABLE users
-ADD FOREIGN KEY (updated_by) REFERENCES users(id);
-ALTER TABLE users
-ADD FOREIGN KEY (deleted_by) REFERENCES users(id);
+ALTER TABLE user
+ADD FOREIGN KEY (created_by) REFERENCES user(id);
+ALTER TABLE user
+ADD FOREIGN KEY (updated_by) REFERENCES user(id);
+ALTER TABLE user
+ADD FOREIGN KEY (deleted_by) REFERENCES user(id);
 
-ALTER TABLE folders
-ADD FOREIGN KEY (parent_id) REFERENCES folders(id);
+ALTER TABLE folder
+ADD FOREIGN KEY (parent_id) REFERENCES folder(id);
 
-ALTER TABLE roles
-ADD FOREIGN KEY (created_by) REFERENCES roles(id);
-ALTER TABLE roles
-ADD FOREIGN KEY (updated_by) REFERENCES roles(id);
-ALTER TABLE roles
-ADD FOREIGN KEY (deleted_by) REFERENCES roles(id);
+ALTER TABLE role
+ADD FOREIGN KEY (created_by) REFERENCES role(id);
+ALTER TABLE role
+ADD FOREIGN KEY (updated_by) REFERENCES role(id);
+ALTER TABLE role
+ADD FOREIGN KEY (deleted_by) REFERENCES role(id);
 
-ALTER TABLE folders
-ADD FOREIGN KEY (created_by) REFERENCES folders(id);
-ALTER TABLE folders
-ADD FOREIGN KEY (updated_by) REFERENCES folders(id);
-ALTER TABLE folders
-ADD FOREIGN KEY (deleted_by) REFERENCES folders(id);
+ALTER TABLE folder
+ADD FOREIGN KEY (created_by) REFERENCES folder(id);
+ALTER TABLE folder
+ADD FOREIGN KEY (updated_by) REFERENCES folder(id);
+ALTER TABLE folder
+ADD FOREIGN KEY (deleted_by) REFERENCES folder(id);
 
-ALTER TABLE permissions
-ADD FOREIGN KEY (created_by) REFERENCES permissions(id);
-ALTER TABLE permissions
-ADD FOREIGN KEY (updated_by) REFERENCES permissions(id);
-ALTER TABLE permissions
-ADD FOREIGN KEY (deleted_by) REFERENCES permissions(id);
+ALTER TABLE permission
+ADD FOREIGN KEY (created_by) REFERENCES permission(id);
+ALTER TABLE permission
+ADD FOREIGN KEY (updated_by) REFERENCES permission(id);
+ALTER TABLE permission
+ADD FOREIGN KEY (deleted_by) REFERENCES permission(id);
 
-ALTER TABLE roles_permissions
-ADD FOREIGN KEY (role_id) REFERENCES roles(id);
-ALTER TABLE roles_permissions
-ADD FOREIGN KEY (permission_id) REFERENCES permissions(id);
+ALTER TABLE role_permission
+ADD FOREIGN KEY (role_id) REFERENCES role(id);
+ALTER TABLE role_permission
+ADD FOREIGN KEY (permission_id) REFERENCES permission(id);
 
