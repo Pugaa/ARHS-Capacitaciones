@@ -1,10 +1,11 @@
 import { celebrate, Joi, Segments } from 'celebrate';
 
 export default {
-  signIn: () =>
+  assignUserToGroup: () =>
     celebrate({
       [Segments.BODY]: Joi.object().keys({
-        password: Joi.string().required(),
+        group_id: Joi.number().integer().required(),
+        users_id: Joi.array().items(Joi.number().integer()).required(),
       }),
     }),
 };

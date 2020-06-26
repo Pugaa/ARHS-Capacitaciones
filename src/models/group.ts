@@ -26,6 +26,7 @@ export default function UserFactory(sequelize: Sequelize): GroupStatic {
     },
     {
       // options
+      paranoid: true,
       underscored: true,
       tableName: 'team',
     },

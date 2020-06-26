@@ -24,4 +24,25 @@ export default (app: Router) => {
       return next(error);
     }
   });
+  /**
+   * ASSING USERS TO GROUP
+   */
+  route.post(
+    '/users',
+    validate.assignUserToGroup(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/groups/users endpoint with POST Method');
+      try {
+        const { group_id, users_id } = req.body;
+        const groupServiceInstance = Container.get(GroupService);
+        const message = await groupServiceInstance.assignUsersToGroup(group_id, users_id);
+        res.status(200).json({ message });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
 };

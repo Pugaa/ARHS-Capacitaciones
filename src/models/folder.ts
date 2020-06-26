@@ -16,6 +16,7 @@ export default function UserFactory(sequelize: Sequelize): FolderStatic {
     {
       // options
       underscored: true,
+      paranoid: true,
       tableName: 'folder',
     },
   );
