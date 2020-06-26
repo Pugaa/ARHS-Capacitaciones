@@ -21,8 +21,12 @@ export default async ({ expressApp }: { expressApp: express.Application }) => {
     name: 'folderModel',
     model: require('../models/folder').default,
   };
+  const groupModel = {
+    name: 'groupModel',
+    model: require('../models/group').default,
+  };
 
-  await dependencyInjectorLoader({ dbConnection: DBconnection, models: [userModel, folderModel] });
+  await dependencyInjectorLoader({ dbConnection: DBconnection, models: [userModel, folderModel, groupModel] });
   Logger.info('🟢 dependency injector loaded');
 
   await passportLoader(passport);

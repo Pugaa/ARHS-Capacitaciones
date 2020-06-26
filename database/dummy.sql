@@ -1,122 +1,33 @@
 USE RH_CAPACITACIONES;
 
-INSERT INTO role
-  (
-  name
-  )
-VALUES
-  (
-    'ADMIN'
-);
+-- Role
+INSERT INTO role ( name ) VALUES ('ADMIN');
 
-INSERT INTO role
-  (
-  name
-  )
-VALUES
-  (
-    'INSTRUCTOR'
-);
+INSERT INTO role ( name ) VALUES ( 'INSTRUCTOR' );
 
-INSERT INTO role
-  (
-  name
-  )
-VALUES
-  (
-    'STUDENT'
-);
+INSERT INTO role( name ) VALUES ( 'STUDENT' );
 
-INSERT INTO permission
-  (
-  name
-  )
-VALUES
-  (
-    'DEVELOPER'
-);
 
-INSERT INTO folder
-  (
-  name, parent_id
-  )
-VALUES
-  (
-    'General',
-    null
-);
-INSERT INTO folder
-  (
-  name, parent_id
-  )
-VALUES
-  (
-    'child 1',
-    1
-);
-INSERT INTO folder
-  (
-  name, parent_id
-  )
-VALUES
-  (
-    'child 2',
-    1
-);
-INSERT INTO folder
-  (
-  name, parent_id
-  )
-VALUES
-  (
-    'child 3',
-    1
-);
-INSERT INTO folder
-  (
-  name, parent_id
-  )
-VALUES
-  (
-    'child 2a',
-    2
-);
+-- Permission
+INSERT INTO permission( name ) VALUES ( 'DEVELOPER' );
 
--- INSERT INTO user
---   (
---   role_id,
---   first_name,
---   last_name,
---   email,
---   username,
---   password,
---   is_active,
---   department,
---   job_title,
---   phone,
---   city,
---   region,
---   hiring_date,
---   employee_code,
---   photo,
---   folder_id
---   )
--- VALUES
---   (
---     1,
---     'Administrator',
---     'Developer',
---     'admin@email.com',
---     'developer',
---     '123',
---     true,
---     'Sistemas',
---     'Developer',
---     '331231241',
---     'Guadalajara',
---     'Oeste',
---     '2020-06-13',
---     '0111',
---     null,
---     1
--- );
+
+-- Folder
+INSERT INTO folder ( name, parent_id ) VALUES ( 'Main', null );
+
+INSERT INTO folder( name, parent_id ) VALUES ( 'child 1', 1 );
+
+INSERT INTO folder ( name, parent_id ) VALUES ( 'child 2', 1 );
+
+INSERT INTO folder ( name, parent_id ) VALUES ( 'child 3', 1 );
+
+INSERT INTO folder ( name, parent_id ) VALUES ( 'child 2a', 2 );
+
+
+-- Team (Group)
+INSERT INTO team ( name, description, thumbnail, is_active ) VALUES (
+  "Alpha",
+  "Grupo destinado a la grandeza en este sucio mundo, solo ellos podran obtener la redencion de los dioses.",
+  "https://images-na.ssl-images-amazon.com/images/I/51NA4HfQo1L.jpg",
+  true
+);

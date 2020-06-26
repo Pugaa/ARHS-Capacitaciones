@@ -1,0 +1,33 @@
+import { DataTypes, Sequelize } from 'sequelize';
+import { GroupStatic } from '../interfaces/IGroup';
+
+export default function UserFactory(sequelize: Sequelize): GroupStatic {
+  return <GroupStatic>sequelize.define(
+    'Group',
+    {
+      // attributes
+      id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        unique: true,
+      },
+      name: {
+        type: DataTypes.STRING,
+      },
+      description: {
+        type: DataTypes.STRING,
+      },
+      thumbnail: {
+        type: DataTypes.STRING,
+      },
+      is_active: {
+        type: DataTypes.BOOLEAN,
+      },
+    },
+    {
+      // options
+      underscored: true,
+      tableName: 'team',
+    },
+  );
+}
