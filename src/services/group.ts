@@ -1,5 +1,5 @@
 import Container, { Service, Inject } from 'typedi';
-import { GroupStatic, UserGroupStatic } from '../interfaces/IGroup';
+import { GroupStatic, UserGroupStatic, IGroup } from '../interfaces/IGroup';
 import { UserStatic } from '../interfaces/IUser';
 import { Logger } from 'winston';
 import UtilsService from './utils';
@@ -20,6 +20,15 @@ export default class FolderService {
       return groupsRecord;
     } catch (error) {
       this.logger.error(`🔴 getGroups error: %o`, error);
+      throw error;
+    }
+  }
+  public async createGroup(groupDTO: IGroup): Promise<any> {
+    try {
+      await this.groupModel.create({ ...groupDTO });
+      return 'group created successfully';
+    } catch (error) {
+      this.logger.error(`🔴 createGroup error: %o`, error);
       throw error;
     }
   }

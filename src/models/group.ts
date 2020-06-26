@@ -13,6 +13,7 @@ export default function UserFactory(sequelize: Sequelize): GroupStatic {
       },
       name: {
         type: DataTypes.STRING,
+        unique: true,
       },
       description: {
         type: DataTypes.STRING,

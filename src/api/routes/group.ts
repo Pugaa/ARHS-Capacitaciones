@@ -25,6 +25,22 @@ export default (app: Router) => {
     }
   });
   /**
+   * CREATE GROUP
+   */
+  route.post('/', validate.createGroup(), passport.authenticate('jwt', { session: false }), async (req, res, next) => {
+    const logger: Logger = Container.get('logger');
+    logger.debug('🔵 Calling /api/groups/ endpoint with POST Method');
+    try {
+      const groupDTO = req.body;
+      const groupServiceInstance = Container.get(GroupService);
+      const resMessage = await groupServiceInstance.createGroup(groupDTO);
+      res.status(200).json({ message: resMessage });
+    } catch (error) {
+      logger.error(`🔴 Error: %o`, error);
+      return next(error);
+    }
+  });
+  /**
    * ASSING USERS TO GROUP
    */
   route.post(

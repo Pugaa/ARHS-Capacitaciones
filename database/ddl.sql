@@ -71,7 +71,7 @@ CREATE TABLE team (
   id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
   name VARCHAR(128) NOT NULL,
   description VARCHAR(300),
-  thumbnail VARCHAR(300),
+  thumbnail VARCHAR(600),
   is_active BOOLEAN,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   created_by INT,
