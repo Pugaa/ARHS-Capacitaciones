@@ -32,6 +32,85 @@ export default class FolderService {
       throw error;
     }
   }
+  public async getUsersByGroup({
+    groupId,
+    justIds,
+    paginated,
+  }: {
+    groupId: number;
+    justIds: boolean;
+    paginated: { status: boolean; page: number | null | undefined; limit: number | null | undefined };
+  }): Promise<any> {
+    try {
+      if (justIds) {
+        let usersId = await this.userGroupModel.findAll({ where: { team_id: groupId }, attributes: ['user_id'] });
+        usersId = usersId.map((el: any) => el.user_id);
+        return usersId;
+      }
+      // const rrr = await this.userModel.findAll({
+      //   include: [
+      //     {
+      //       association: 'group',
+      //     },
+      //   ],
+      // });
+      // return rrr;
+
+      const { count: usersCount } = await this.userGroupModel.findAndCountAll({
+        where: { team_id: groupId },
+      });
+
+      if (paginated.status) {
+        const payloadPagination = {
+          model: this.groupModel,
+          page: paginated.page as number,
+          limit: paginated.limit as number,
+          totalItems: usersCount as number,
+          findAttributes: {},
+          justMeta: true,
+        };
+        const paginationMeta = await this.utilsServiceInstance.paginatedResults(payloadPagination);
+
+        const usersPaginatedRecord = await this.groupModel.findOne({
+          where: { id: groupId },
+          include: [
+            {
+              association: 'members',
+              attributes: ['id', 'first_name', 'last_name', 'job_title', 'photo'],
+              through: {
+                attributes: [],
+              },
+            },
+          ],
+          group: ['members.id'],
+        });
+
+        return {
+          ...paginationMeta,
+          members: usersPaginatedRecord.dataValues.members.slice(paginationMeta.meta.start, paginationMeta.meta.end),
+        };
+      }
+
+      const usersRecord = await this.groupModel.findOne({
+        where: { id: groupId },
+        include: [
+          {
+            association: 'members',
+            attributes: ['id', 'first_name', 'last_name', 'job_title', 'photo'],
+            through: {
+              attributes: [],
+            },
+          },
+        ],
+        group: ['members.id'],
+      });
+
+      return usersRecord;
+    } catch (error) {
+      this.logger.error(`🔴 getUsersByGroup error: %o`, error);
+      throw error;
+    }
+  }
   public async assignUsersToGroup(group_id: number, users_id: Array<number>): Promise<any> {
     try {
       const groupUsersRecord = await this.userGroupModel.findAll({

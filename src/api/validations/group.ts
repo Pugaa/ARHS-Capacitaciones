@@ -17,4 +17,13 @@ export default {
         is_active: Joi.boolean(),
       }),
     }),
+  getGroupUsers: () =>
+    celebrate({
+      [Segments.QUERY]: Joi.object().keys({
+        group_id: Joi.number().integer().required(),
+        just_ids: Joi.boolean().allow(null),
+        page: Joi.number().allow(null),
+        limit: Joi.number().allow(null),
+      }),
+    }),
 };

@@ -25,6 +25,36 @@ export default (app: Router) => {
     }
   });
   /**
+   * GET USERS BY GROUP
+   */
+  route.get(
+    '/users',
+    validate.getGroupUsers(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/groups/users endpoint with GET Method');
+      try {
+        const { group_id, just_ids, page, limit } = req.query;
+        const groupServiceInstance = Container.get(GroupService);
+        const users = await groupServiceInstance.getUsersByGroup({
+          groupId: parseInt(group_id as string),
+          justIds: Boolean(just_ids),
+          paginated: {
+            status: page && limit ? true : false,
+            page: parseInt(page as string),
+            limit: parseInt(limit as string),
+          },
+        });
+
+        res.status(200).json(users);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * CREATE GROUP
    */
   route.post('/', validate.createGroup(), passport.authenticate('jwt', { session: false }), async (req, res, next) => {
