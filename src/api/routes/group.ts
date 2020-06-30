@@ -73,6 +73,27 @@ export default (app: Router) => {
     }
   });
   /**
+   * GET GROUP
+   */
+  route.get(
+    '/group/:id',
+    validate.getGroup(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/groups/group endpoint with GET Method');
+      try {
+        const { id: groupId } = req.params;
+        const groupServiceInstance = Container.get(GroupService);
+        const groupData = await groupServiceInstance.getGroup(parseInt(groupId));
+        res.status(200).json({ data: groupData });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * ASSING USERS TO GROUP
    */
   route.post(

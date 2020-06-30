@@ -101,6 +101,20 @@ export default class FolderService {
       throw error;
     }
   }
+  public async getGroup(groupID: number): Promise<any> {
+    try {
+      const groupsRecord = await this.groupModel.findOne({
+        where: { id: groupID },
+      });
+      if (!groupsRecord) {
+        throw new Error('group not found');
+      }
+      return groupsRecord;
+    } catch (error) {
+      this.logger.error(`🔴 getGroup error: %o`, error);
+      throw error;
+    }
+  }
   public async assignUsersToGroup(group_id: number, users_id: Array<number>): Promise<any> {
     try {
       const groupUsersRecord = await this.userGroupModel.findAll({

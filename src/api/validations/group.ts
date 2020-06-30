@@ -28,4 +28,10 @@ export default {
         order_by: Joi.string(),
       }),
     }),
+  getGroup: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        id: Joi.string(),
+      }),
+    }),
 };
