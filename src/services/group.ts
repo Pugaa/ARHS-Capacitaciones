@@ -124,6 +124,15 @@ export default class FolderService {
       throw error;
     }
   }
+  public async deleteGroup(id: number): Promise<any> {
+    try {
+      await this.groupModel.destroy({ where: { id } });
+      return 'group deleted successfully';
+    } catch (error) {
+      this.logger.error(`🔴 deleteGroup error: %o`, error);
+      throw error;
+    }
+  }
   public async assignUsersToGroup(group_id: number, users_id: Array<number>): Promise<any> {
     try {
       const groupUsersRecord = await this.userGroupModel.findAll({

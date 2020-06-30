@@ -116,6 +116,27 @@ export default (app: Router) => {
     },
   );
   /**
+   * DELETE GROUP
+   */
+  route.delete(
+    '/group/:id',
+    validate.getGroup(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/groups/group endpoint with PUT Method');
+      try {
+        const { id: groupId } = req.params;
+        const groupServiceInstance = Container.get(GroupService);
+        const serviceMessage = await groupServiceInstance.deleteGroup(parseInt(groupId));
+        res.status(200).json({ message: serviceMessage });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * ASSING USERS TO GROUP
    */
   route.post(

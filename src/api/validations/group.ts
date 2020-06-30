@@ -46,4 +46,10 @@ export default {
         is_active: Joi.boolean(),
       }),
     }),
+  deleteGroup: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        id: Joi.string(),
+      }),
+    }),
 };
