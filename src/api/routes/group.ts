@@ -94,6 +94,28 @@ export default (app: Router) => {
     },
   );
   /**
+   * UPDATE GROUP
+   */
+  route.put(
+    '/group/:id',
+    validate.getGroup(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/groups/group endpoint with PUT Method');
+      try {
+        const { id: groupId } = req.params;
+        const groupDTO = req.body;
+        const groupServiceInstance = Container.get(GroupService);
+        const serviceMessage = await groupServiceInstance.updateGroup(parseInt(groupId), groupDTO);
+        res.status(200).json({ message: serviceMessage });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * ASSING USERS TO GROUP
    */
   route.post(

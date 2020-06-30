@@ -115,6 +115,15 @@ export default class FolderService {
       throw error;
     }
   }
+  public async updateGroup(id: number, group: IGroup): Promise<any> {
+    try {
+      await this.groupModel.update({ ...group }, { where: { id } });
+      return 'group updated successfully';
+    } catch (error) {
+      this.logger.error(`🔴 updateGroup error: %o`, error);
+      throw error;
+    }
+  }
   public async assignUsersToGroup(group_id: number, users_id: Array<number>): Promise<any> {
     try {
       const groupUsersRecord = await this.userGroupModel.findAll({

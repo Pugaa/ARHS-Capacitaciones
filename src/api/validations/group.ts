@@ -11,10 +11,10 @@ export default {
   createGroup: () =>
     celebrate({
       [Segments.BODY]: Joi.object().keys({
-        name: Joi.string(),
+        name: Joi.string().required(),
         description: Joi.string(),
         thumbnail: Joi.string(),
-        is_active: Joi.boolean(),
+        is_active: Joi.boolean().required(),
       }),
     }),
   getGroupUsers: () =>
@@ -32,6 +32,18 @@ export default {
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
         id: Joi.string(),
+      }),
+    }),
+  updateGroup: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        id: Joi.string(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        name: Joi.string(),
+        description: Joi.string(),
+        thumbnail: Joi.string(),
+        is_active: Joi.boolean(),
       }),
     }),
 };
