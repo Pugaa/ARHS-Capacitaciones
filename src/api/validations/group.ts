@@ -24,6 +24,8 @@ export default {
         just_ids: Joi.boolean().allow(null),
         page: Joi.number().allow(null),
         limit: Joi.number().allow(null),
+        order: Joi.string().pattern(new RegExp(/^(?:asc|desc)$/i)),
+        order_by: Joi.string(),
       }),
     }),
 };

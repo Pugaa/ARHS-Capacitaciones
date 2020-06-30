@@ -35,11 +35,13 @@ export default (app: Router) => {
       const logger: Logger = Container.get('logger');
       logger.debug('🔵 Calling /api/groups/users endpoint with GET Method');
       try {
-        const { group_id, just_ids, page, limit } = req.query;
+        const { group_id, just_ids, page, limit, order, order_by } = req.query;
         const groupServiceInstance = Container.get(GroupService);
         const users = await groupServiceInstance.getUsersByGroup({
           groupId: parseInt(group_id as string),
           justIds: Boolean(just_ids),
+          order: order as string,
+          orderBy: order_by as string,
           paginated: {
             status: page && limit ? true : false,
             page: parseInt(page as string),

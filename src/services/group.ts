@@ -1,5 +1,5 @@
 import Container, { Service, Inject } from 'typedi';
-import { GroupStatic, UserGroupStatic, IGroup } from '../interfaces/IGroup';
+import { GroupStatic, UserGroupStatic, IGroup, IGroupModel } from '../interfaces/IGroup';
 import { UserStatic } from '../interfaces/IUser';
 import { Logger } from 'winston';
 import UtilsService from './utils';
@@ -36,10 +36,14 @@ export default class FolderService {
     groupId,
     justIds,
     paginated,
+    order,
+    orderBy,
   }: {
     groupId: number;
     justIds: boolean;
     paginated: { status: boolean; page: number | null | undefined; limit: number | null | undefined };
+    order: string | null | undefined;
+    orderBy: string | null | undefined;
   }): Promise<any> {
     try {
       if (justIds) {
@@ -47,18 +51,28 @@ export default class FolderService {
         usersId = usersId.map((el: any) => el.user_id);
         return usersId;
       }
-      // const rrr = await this.userModel.findAll({
-      //   include: [
-      //     {
-      //       association: 'group',
-      //     },
-      //   ],
-      // });
-      // return rrr;
 
       const { count: usersCount } = await this.userGroupModel.findAndCountAll({
         where: { team_id: groupId },
       });
+
+      const groupWithUsersPayload: any = {
+        where: { id: groupId },
+        include: [
+          {
+            association: 'members',
+            attributes: ['id', 'first_name', 'last_name', 'job_title', 'photo'],
+            through: {
+              attributes: [],
+            },
+          },
+        ],
+        // group: ['members.id'],
+      };
+
+      if (order && orderBy) {
+        groupWithUsersPayload.order = [['members', orderBy as string, order.toUpperCase()]];
+      }
 
       if (paginated.status) {
         const payloadPagination = {
@@ -71,19 +85,7 @@ export default class FolderService {
         };
         const paginationMeta = await this.utilsServiceInstance.paginatedResults(payloadPagination);
 
-        const usersPaginatedRecord = await this.groupModel.findOne({
-          where: { id: groupId },
-          include: [
-            {
-              association: 'members',
-              attributes: ['id', 'first_name', 'last_name', 'job_title', 'photo'],
-              through: {
-                attributes: [],
-              },
-            },
-          ],
-          group: ['members.id'],
-        });
+        const usersPaginatedRecord = await this.groupModel.findOne(groupWithUsersPayload);
 
         return {
           ...paginationMeta,
@@ -91,19 +93,7 @@ export default class FolderService {
         };
       }
 
-      const usersRecord = await this.groupModel.findOne({
-        where: { id: groupId },
-        include: [
-          {
-            association: 'members',
-            attributes: ['id', 'first_name', 'last_name', 'job_title', 'photo'],
-            through: {
-              attributes: [],
-            },
-          },
-        ],
-        group: ['members.id'],
-      });
+      const usersRecord = await this.groupModel.findOne(groupWithUsersPayload);
 
       return usersRecord;
     } catch (error) {
