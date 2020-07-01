@@ -206,4 +206,19 @@ export default class FolderService {
       throw error;
     }
   }
+  public async deleteUserFromGroup(groupId: number, usersId: Array<number>): Promise<any> {
+    try {
+      for (const userId of usersId) {
+        await this.userGroupModel.destroy({
+          where: {
+            [Op.and]: [{ team_id: groupId }, { user_id: userId }],
+          },
+        });
+      }
+      return 'user from group deleted successfully';
+    } catch (error) {
+      this.logger.error(`🔴 deleteUserFromGroup error: %o`, error);
+      throw error;
+    }
+  }
 }

@@ -63,4 +63,13 @@ export default {
           .required(),
       }),
     }),
+  deleteUsersFromGroup: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        id: Joi.string().required(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        users_id: Joi.array().items(Joi.number().integer()).required(),
+      }),
+    }),
 };
