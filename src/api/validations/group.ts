@@ -52,4 +52,15 @@ export default {
         id: Joi.string(),
       }),
     }),
+  searchUserFromGroup: () =>
+    celebrate({
+      [Segments.QUERY]: Joi.object().keys({
+        group_id: Joi.string().required(),
+        q: Joi.string().required(),
+        search_limit: Joi.number().integer().required(),
+        search_by: Joi.string()
+          .pattern(new RegExp(/^\w+(?:,\w+)*$/i))
+          .required(),
+      }),
+    }),
 };

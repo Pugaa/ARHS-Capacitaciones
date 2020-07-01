@@ -8,6 +8,8 @@ export default ({ dbConnection, models }: { dbConnection: Sequelize; models: { n
       Container.set(model.name, model.model(dbConnection));
     });
 
+    Container.set('pool', dbConnection);
+
     Container.set('logger', LoggerInstance);
   } catch (e) {
     LoggerInstance.error('🔴 Error on dependency injector loader: %o', e);

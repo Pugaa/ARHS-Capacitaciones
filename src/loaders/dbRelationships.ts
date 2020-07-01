@@ -10,7 +10,7 @@ export default async () => {
     const GroupModel: GroupStatic = Container.get('groupModel');
     const UserGroupModel: UserGroupStatic = Container.get('userGroupModel');
 
-    UserModel.belongsToMany(GroupModel, { through: UserGroupModel, foreignKey: 'user_id', as: 'group' });
+    UserModel.belongsToMany(GroupModel, { through: UserGroupModel, foreignKey: 'user_id', as: 'crew' });
     GroupModel.belongsToMany(UserModel, { through: UserGroupModel, foreignKey: 'team_id', as: 'members' });
   } catch (e) {
     LoggerInstance.error('🔴 Error on db Relationships loader: %o', e);

@@ -137,6 +137,33 @@ export default (app: Router) => {
     },
   );
   /**
+   * SEARCH USER FROM GROUP
+   */
+  route.get(
+    '/users/search',
+    validate.searchUserFromGroup(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/groups/users endpoint with GET Method');
+      try {
+        const { group_id, q, search_limit, search_by } = req.query;
+        const searchBy: Array<string> = (search_by as string).split(',');
+        const groupServiceInstance = Container.get(GroupService);
+        const message = await groupServiceInstance.searchUserFromGroup(
+          parseInt(group_id as string),
+          q as string,
+          parseInt(search_limit as string),
+          searchBy,
+        );
+        res.status(200).json({ message });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * ASSING USERS TO GROUP
    */
   route.post(

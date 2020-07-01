@@ -3,11 +3,12 @@ import { GroupStatic, UserGroupStatic, IGroup, IGroupModel } from '../interfaces
 import { UserStatic } from '../interfaces/IUser';
 import { Logger } from 'winston';
 import UtilsService from './utils';
-
+import { Sequelize, Op } from 'sequelize';
 @Service()
 export default class FolderService {
   constructor(
     @Inject('userModel') private userModel: UserStatic,
+    @Inject('pool') private pool: Sequelize,
     @Inject('groupModel') private groupModel: GroupStatic,
     @Inject('userGroupModel') private userGroupModel: UserGroupStatic,
     @Inject('logger') private logger: Logger,
@@ -16,8 +17,21 @@ export default class FolderService {
 
   public async getGroups(): Promise<any> {
     try {
-      const groupsRecord = await this.groupModel.findAll();
-      return groupsRecord;
+      const [record] = await this.pool.query(`
+        SELECT
+          team.id AS id,
+          team.name AS name,
+          team.description AS description,
+          team.thumbnail AS thumbnail,
+          team.is_active AS is_active,
+          COUNT(user.id) AS total_users
+        FROM team
+        LEFT JOIN user_team ON user_team.team_id = team.id
+        LEFT JOIN user ON user_team.user_id = user.id
+        WHERE team.deleted_at IS NULL
+        GROUP BY team.id
+      `);
+      return record;
     } catch (error) {
       this.logger.error(`🔴 getGroups error: %o`, error);
       throw error;
@@ -103,13 +117,11 @@ export default class FolderService {
   }
   public async getGroup(groupID: number): Promise<any> {
     try {
+      const { count: totalMembers } = await this.userGroupModel.findAndCountAll({ where: { team_id: groupID } });
       const groupsRecord = await this.groupModel.findOne({
         where: { id: groupID },
       });
-      if (!groupsRecord) {
-        throw new Error('group not found');
-      }
-      return groupsRecord;
+      return { ...groupsRecord.dataValues, total_members: totalMembers };
     } catch (error) {
       this.logger.error(`🔴 getGroup error: %o`, error);
       throw error;
@@ -152,6 +164,45 @@ export default class FolderService {
       return 'users assigned in the group';
     } catch (error) {
       this.logger.error(`🔴 getGroupUsers error: %o`, error);
+      throw error;
+    }
+  }
+  public async searchUserFromGroup(
+    groupId: number,
+    query: string,
+    searchLimit: number,
+    searchBy: Array<string>,
+  ): Promise<any> {
+    try {
+      const record = await this.userModel.findAll({
+        attributes: ['id', 'first_name', 'last_name', 'job_title', 'photo'],
+        include: [
+          {
+            association: 'crew',
+            attributes: [],
+            where: {
+              id: groupId,
+            },
+          },
+        ],
+        where: {
+          [Op.and]: [
+            {
+              [Op.or]: searchBy.map((el: any) => {
+                return {
+                  [el]: {
+                    [Op.like]: `%${query}%`,
+                  },
+                };
+              }),
+            },
+          ],
+        },
+        limit: searchLimit,
+      });
+      return record;
+    } catch (error) {
+      this.logger.error(`🔴 searchUserFromGroup error: %o`, error);
       throw error;
     }
   }
