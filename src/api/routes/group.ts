@@ -150,13 +150,13 @@ export default (app: Router) => {
         const { group_id, q, search_limit, search_by } = req.query;
         const searchBy: Array<string> = (search_by as string).split(',');
         const groupServiceInstance = Container.get(GroupService);
-        const message = await groupServiceInstance.searchUserFromGroup(
+        const groups = await groupServiceInstance.searchUserFromGroup(
           parseInt(group_id as string),
           q as string,
           parseInt(search_limit as string),
           searchBy,
         );
-        res.status(200).json({ message });
+        res.status(200).json({ data: groups });
       } catch (error) {
         logger.error(`🔴 Error: %o`, error);
         return next(error);
