@@ -1,14 +1,19 @@
 import { IUserInputDTO, UserStatic, IUser } from '../interfaces/IUser';
-import { Service, Inject } from 'typedi';
+import Container, { Service, Inject } from 'typedi';
 import { Logger } from 'winston';
 import jsonwebtoken from 'jsonwebtoken';
 import config from '../config';
 import bcrypt from 'bcrypt';
 import { ILoger } from '../types/apiRest';
+import RolePermissionService from './rolePermission';
 
 @Service()
 export default class AuthService {
-  constructor(@Inject('userModel') private userModel: UserStatic, @Inject('logger') private logger: Logger) {}
+  constructor(
+    @Inject('userModel') private userModel: UserStatic,
+    @Inject('logger') private logger: Logger,
+    private rolePermissionInstance = Container.get(RolePermissionService),
+  ) {}
 
   public async SignUp(userInputDTO: IUserInputDTO): Promise<{ user: IUser & ILoger; token: string; expires: string }> {
     try {
@@ -37,7 +42,7 @@ export default class AuthService {
       throw e;
     }
   }
-  public async SignIn(username: string, password: string): Promise<{ token: string; expires: string }> {
+  public async SignIn(username: string, password: string): Promise<{ token: string; expires: string; role: any }> {
     const isEmail = username.match(/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/);
     let userRecord: any;
 
@@ -72,6 +77,11 @@ export default class AuthService {
         throw new Error('password incorrect');
       }
 
+      /**
+       * Searching the role and permisses information
+       */
+      const roleAndPermissionOfUser = await this.rolePermissionInstance.getRoleAndPermissions(role_id);
+
       const newToken = this.generateToken({
         id: id,
         name: `${first_name} ${last_name}`,
@@ -80,6 +90,7 @@ export default class AuthService {
 
       return {
         ...newToken,
+        role: roleAndPermissionOfUser,
       };
     } catch (error) {
       this.logger.error(error);
