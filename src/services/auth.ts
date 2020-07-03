@@ -42,7 +42,10 @@ export default class AuthService {
       throw e;
     }
   }
-  public async SignIn(username: string, password: string): Promise<{ token: string; expires: string; role: any }> {
+  public async SignIn(
+    username: string,
+    password: string,
+  ): Promise<{ token: string; expires: string; current_user: any }> {
     const isEmail = username.match(/^([a-zA-Z0-9_\-.]+)@([a-zA-Z0-9_\-.]+)\.([a-zA-Z]{2,5})$/);
     let userRecord: any;
 
@@ -51,13 +54,9 @@ export default class AuthService {
      */
     try {
       if (isEmail) {
-        userRecord = await this.userModel.findOne({
-          where: { email: username },
-        });
+        userRecord = await this.userModel.findOne({ where: { email: username } });
       } else {
-        userRecord = await this.userModel.findOne({
-          where: { username: username },
-        });
+        userRecord = await this.userModel.findOne({ where: { username: username } });
       }
       if (userRecord === null || userRecord === undefined) {
         throw new Error('email or username are not valid');
@@ -66,7 +65,7 @@ export default class AuthService {
       /**
        * Getting the data of the serched user
        */
-      const { id, first_name, last_name, role_id, password: hash } = userRecord;
+      const { id: userId, first_name, last_name, role_id, password: hash } = userRecord;
 
       const isPasswordCorrect = await bcrypt.compare(password, hash);
       /**
@@ -80,17 +79,18 @@ export default class AuthService {
       /**
        * Searching the role and permisses information
        */
-      const roleAndPermissionOfUser = await this.rolePermissionInstance.getRoleAndPermissions(role_id);
+      // const roleAndPermissionOfUser = await this.rolePermissionInstance.getRoleAndPermissions(role_id);
+      const currentUser = await this.getCurrentUser(userId);
 
       const newToken = this.generateToken({
-        id: id,
+        id: userId,
         name: `${first_name} ${last_name}`,
         role: role_id,
       });
 
       return {
         ...newToken,
-        role: roleAndPermissionOfUser,
+        current_user: currentUser,
       };
     } catch (error) {
       this.logger.error(error);
@@ -116,6 +116,33 @@ export default class AuthService {
       token: 'Bearer ' + signedToken,
       expires: expiresIn,
     };
+  }
+  private async getCurrentUser(userId: number) {
+    try {
+      const userRecord = await this.userModel.findOne({
+        where: { id: userId },
+        attributes: ['id', 'first_name', 'last_name', 'email', 'username', 'is_active', 'photo'],
+        include: [
+          {
+            association: 'Role',
+            attributes: ['id', 'name'],
+            include: [
+              {
+                association: 'permissions',
+                attributes: ['id', 'name'],
+                through: {
+                  attributes: [],
+                },
+              },
+            ],
+          },
+        ],
+      });
+      return userRecord;
+    } catch (error) {
+      this.logger.error(error);
+      throw error;
+    }
   }
   public checkPrivate() {
     return { message: 'access allowed' };

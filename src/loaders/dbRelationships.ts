@@ -7,23 +7,21 @@ import { RoleStatic, PermissionStatic, RolePermissionStatic } from '../interface
 
 export default async () => {
   try {
-    /**
-     * USER MODEL N:M RELATIONSHIP
-     */
     const UserModel: UserStatic = Container.get('userModel');
     const GroupModel: GroupStatic = Container.get('groupModel');
     const UserGroupModel: UserGroupStatic = Container.get('userGroupModel');
-
-    UserModel.belongsToMany(GroupModel, { through: UserGroupModel, foreignKey: 'user_id', as: 'crew' });
-    GroupModel.belongsToMany(UserModel, { through: UserGroupModel, foreignKey: 'team_id', as: 'members' });
-
-    /**
-     * ROLE PERMISSION N:M RELATIONSHIP
-     */
     const RoleModel: RoleStatic = Container.get('roleModel');
     const PermissionModel: PermissionStatic = Container.get('permissionModel');
     const RolePermissionModel: RolePermissionStatic = Container.get('rolePermissionModel');
 
+    /**
+     * N:M | User Group
+     */
+    UserModel.belongsToMany(GroupModel, { through: UserGroupModel, foreignKey: 'user_id', as: 'crew' });
+    GroupModel.belongsToMany(UserModel, { through: UserGroupModel, foreignKey: 'team_id', as: 'members' });
+    /**
+     * N:M | Role Permission
+     */
     RoleModel.belongsToMany(PermissionModel, {
       through: RolePermissionModel,
       foreignKey: 'role_id',
@@ -34,6 +32,11 @@ export default async () => {
       foreignKey: 'permission_id',
       as: 'roles',
     });
+    /**
+     *  1:M | Role User
+     */
+    RoleModel.hasMany(UserModel, { foreignKey: 'role_id' });
+    UserModel.belongsTo(RoleModel);
   } catch (e) {
     LoggerInstance.error('🔴 Error on db Relationships loader: %o', e);
     throw e;

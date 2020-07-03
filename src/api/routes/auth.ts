@@ -40,11 +40,11 @@ export default (app: Router) => {
     logger.debug('🔵 Calling /api/auth/signin endpoint, with body: %o', req.body);
     try {
       const authServiceInstance = Container.get(AuthService);
-      const { token, expires, role } = await authServiceInstance.SignIn(
+      const { token, expires, current_user } = await authServiceInstance.SignIn(
         req.body.username as string,
         req.body.password as string,
       );
-      res.json({ token, expires, role });
+      res.json({ token, expires, current_user });
     } catch (error) {
       logger.error(`🔴 Error: ${error}`);
       return next(error);
