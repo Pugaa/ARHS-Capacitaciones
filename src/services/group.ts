@@ -1,9 +1,10 @@
 import Container, { Service, Inject } from 'typedi';
-import { GroupStatic, UserGroupStatic, IGroup, IGroupModel } from '../interfaces/IGroup';
+import { GroupStatic, UserGroupStatic, IGroup, IGroupModel, IGroupDTO } from '../interfaces/IGroup';
 import { UserStatic } from '../interfaces/IUser';
 import { Logger } from 'winston';
 import UtilsService from './utils';
 import { Sequelize, Op } from 'sequelize';
+import { IPaginationOrder } from '../types/apiRest';
 @Service()
 export default class FolderService {
   constructor(
@@ -15,6 +16,9 @@ export default class FolderService {
     private utilsServiceInstance = Container.get(UtilsService),
   ) {}
 
+  /**
+   * Get groups
+   */
   public async getGroups(): Promise<any> {
     try {
       const [record] = await this.pool.query(`
@@ -37,87 +41,85 @@ export default class FolderService {
       throw error;
     }
   }
+  /**
+   * Create Group
+   */
   public async createGroup(groupDTO: IGroup): Promise<any> {
     try {
-      await this.groupModel.create({ ...groupDTO });
-      return 'group created successfully';
+      const createdGroup = await this.groupModel.create({ ...groupDTO });
+      return { data: createdGroup, message: 'group created successfully' };
     } catch (error) {
       this.logger.error(`🔴 createGroup error: %o`, error);
       throw error;
     }
   }
-  public async getUsersByGroup({
-    groupId,
-    justIds,
-    paginated,
-    order,
-    orderBy,
-  }: {
-    groupId: number;
-    justIds: boolean;
-    paginated: { status: boolean; page: number | null | undefined; limit: number | null | undefined };
-    order: string | null | undefined;
-    orderBy: string | null | undefined;
-  }): Promise<any> {
+  /**
+   * Get group users
+   */
+  public async getUsersByGroup(groupId: number, options: IPaginationOrder & { just_ids?: boolean }): Promise<any> {
     try {
-      if (justIds) {
-        let usersId = await this.userGroupModel.findAll({ where: { team_id: groupId }, attributes: ['user_id'] });
-        usersId = usersId.map((el: any) => el.user_id);
-        return usersId;
+      /**
+       * If just need the ids, handle it
+       */
+      if (options.just_ids) {
+        let userIds = await this.userGroupModel.findAll({ where: { team_id: groupId }, attributes: ['user_id'] });
+        userIds = userIds.map((el: any) => el.user_id);
+        return userIds;
       }
 
-      const { count: usersCount } = await this.userGroupModel.findAndCountAll({
-        where: { team_id: groupId },
-      });
+      /*
+        SELECT user.id, user.first_name FROM user
+        INNER JOIN user_team ON user.id = user_team.user_id
+        WHERE user_team.team_id = 3
+      */
 
-      const groupWithUsersPayload: any = {
-        where: { id: groupId },
+      let petitionPayload: any = {
+        attributes: ['id', 'first_name', 'last_name', 'job_title', 'photo'],
         include: [
           {
-            association: 'members',
-            attributes: ['id', 'first_name', 'last_name', 'job_title', 'photo'],
+            association: 'crew',
+            attributes: [],
+            where: { id: groupId },
             through: {
               attributes: [],
             },
           },
         ],
-        // group: ['members.id'],
       };
 
-      if (order && orderBy) {
-        groupWithUsersPayload.order = [['members', orderBy as string, order.toUpperCase()]];
-      }
-
-      if (paginated.status) {
-        const payloadPagination = {
-          model: this.groupModel,
-          page: paginated.page as number,
-          limit: paginated.limit as number,
-          totalItems: usersCount as number,
-          findAttributes: {},
-          justMeta: true,
-        };
-        const paginationMeta = await this.utilsServiceInstance.paginatedResults(payloadPagination);
-
-        const usersPaginatedRecord = await this.groupModel.findOne(groupWithUsersPayload);
-
-        return {
-          ...paginationMeta,
-          members: usersPaginatedRecord.dataValues.members.slice(paginationMeta.meta.start, paginationMeta.meta.end),
+      if (options?.order && options?.order_by) {
+        petitionPayload = {
+          ...petitionPayload,
+          order: [[options.order_by, options.order.toUpperCase()]],
         };
       }
 
-      const usersRecord = await this.groupModel.findOne(groupWithUsersPayload);
+      /**
+       * Adding pagination properties
+       */
+      if (options?.page && options?.limit) {
+        const paginationRecord = await this.utilsServiceInstance.paginatedResults({
+          model: this.userModel,
+          page: options.page,
+          limit: options.limit,
+          findAttributes: petitionPayload,
+        });
+        return paginationRecord;
+      }
 
-      return usersRecord;
+      const groupUsersRecord = await this.userModel.findAll(petitionPayload);
+      return groupUsersRecord;
     } catch (error) {
       this.logger.error(`🔴 getUsersByGroup error: %o`, error);
       throw error;
     }
   }
+  /**
+   * Get group
+   */
   public async getGroup(groupID: number): Promise<any> {
     try {
-      const { count: totalMembers } = await this.userGroupModel.findAndCountAll({ where: { team_id: groupID } });
+      const totalMembers = await this.userGroupModel.count({ where: { team_id: groupID } });
       const groupsRecord = await this.groupModel.findOne({
         where: { id: groupID },
       });
@@ -127,46 +129,55 @@ export default class FolderService {
       throw error;
     }
   }
-  public async updateGroup(id: number, group: IGroup): Promise<any> {
+  /**
+   * Update group
+   */
+  public async updateGroup(groupId: number, group: IGroupDTO): Promise<any> {
     try {
-      await this.groupModel.update({ ...group }, { where: { id } });
+      await this.groupModel.update({ ...group }, { where: { id: groupId } });
       return 'group updated successfully';
     } catch (error) {
       this.logger.error(`🔴 updateGroup error: %o`, error);
       throw error;
     }
   }
-  public async deleteGroup(id: number): Promise<any> {
+  /**
+   * Delete Group
+   */
+  public async deleteGroup(groupId: number): Promise<any> {
     try {
-      await this.groupModel.destroy({ where: { id } });
-      return 'group deleted successfully';
+      await this.groupModel.destroy({ where: { id: groupId } });
+      return { message: 'group deleted successfully' };
     } catch (error) {
       this.logger.error(`🔴 deleteGroup error: %o`, error);
       throw error;
     }
   }
-  public async assignUsersToGroup(group_id: number, users_id: Array<number>): Promise<any> {
+  public async assignUsersToGroup(groupId: number, usersId: Array<number>): Promise<any> {
     try {
       const groupUsersRecord = await this.userGroupModel.findAll({
         attributes: ['user_id'],
-        where: { team_id: group_id },
+        where: { team_id: groupId },
       });
 
       const usersGroupId = groupUsersRecord.map((el: any) => el.user_id);
 
-      for (const el of users_id) {
+      for (const el of usersId) {
         const isUserAlreadyUp = usersGroupId.includes(el);
         if (!isUserAlreadyUp) {
-          await this.userGroupModel.create({ user_id: el, team_id: group_id });
+          await this.userGroupModel.create({ user_id: el, team_id: groupId });
         }
       }
 
-      return 'users assigned in the group';
+      return { message: 'users assigned in the group' };
     } catch (error) {
       this.logger.error(`🔴 getGroupUsers error: %o`, error);
       throw error;
     }
   }
+  /**
+   *Search group user
+   */
   public async searchUserFromGroup(
     groupId: number,
     query: string,
@@ -200,22 +211,41 @@ export default class FolderService {
         },
         limit: searchLimit,
       });
-      return record;
+      return { data: record };
     } catch (error) {
       this.logger.error(`🔴 searchUserFromGroup error: %o`, error);
       throw error;
     }
   }
-  public async deleteUserFromGroup(groupId: number, usersId: Array<number>): Promise<any> {
+  /**
+   * Delete Group user
+   */
+  public async deleteUserFromGroup(groupId: number, userId: number): Promise<any> {
     try {
-      for (const userId of usersId) {
+      await this.userGroupModel.destroy({
+        where: {
+          [Op.and]: [{ team_id: groupId }, { user_id: userId }],
+        },
+      });
+      return 'user from group deleted successfully';
+    } catch (error) {
+      this.logger.error(`🔴 deleteUserFromGroup error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * Delete Group users
+   */
+  public async deleteUsersFromGroup(groupId: number, usersIds: Array<number>): Promise<any> {
+    try {
+      for (const userId of usersIds) {
         await this.userGroupModel.destroy({
           where: {
             [Op.and]: [{ team_id: groupId }, { user_id: userId }],
           },
         });
       }
-      return 'user from group deleted successfully';
+      return { message: 'users from group deleted successfully' };
     } catch (error) {
       this.logger.error(`🔴 deleteUserFromGroup error: %o`, error);
       throw error;

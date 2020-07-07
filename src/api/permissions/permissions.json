@@ -1,0 +1,40 @@
+{
+  "permissions": [
+    {
+      "over": "Users",
+      "GET": [
+        "GET_ANY_USER_INFORMATION",
+        "GET_JUST_MY_PERSONAL_INFORMATION",
+        "GET_ANY_GROUP_USER_INFORMATION"
+      ],
+      "UPDATE": [
+        "UPDATE_ANY_USER_INFORMATION",
+        "UPDATE_JUST_MY_PERSONAL_INFORMATION",
+        "UPDATE_ANY_GROUP_USER_INFORMATION"
+      ],
+      "DELETE": [
+        "DELETE_ANY_USER_INFORMATION"
+      ],
+      "CREATE": [
+        "CREATE_ANY_USER_INFORMATION"
+      ]
+    },
+    {
+      "over": "groups",
+      "GET": [
+        "GET_ANY_GROUP_INFORMATION",
+        "GET_JUST_MY_GROUPS_INFORMATION"
+      ],
+      "UPDATE": [
+        "UPDATE_ANY_GROUP_INFORMATION",
+        "UPDATE_JUST_MY_RELATED_GROUPS_INFORMATION"
+      ],
+      "DELETE": [
+        "DELETE_ANY_GROUP"
+      ],
+      "CREATE": [
+        "CREATE_ANY_GROUP"
+      ]
+    }
+  ]
+}

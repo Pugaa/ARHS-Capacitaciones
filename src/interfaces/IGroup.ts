@@ -10,6 +10,13 @@ export interface IGroup {
   thumbnail?: string;
   is_active: boolean;
 }
+export interface IGroupDTO {
+  id?: number;
+  name: string;
+  description?: number;
+  thumbnail?: string;
+  is_active: boolean;
+}
 
 export interface IGroupModel extends Model<IGroup & ILoger>, IGroup, ILoger {}
 export type GroupStatic = typeof Model & {

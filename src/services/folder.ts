@@ -1,7 +1,11 @@
-import { FolderStatic } from '../interfaces/IFolder';
+import { FolderStatic, IFolderDTO } from '../interfaces/IFolder';
 import { UserStatic } from '../interfaces/IUser';
-import { Service, Inject } from 'typedi';
+import Container, { Service, Inject } from 'typedi';
 import { Logger } from 'winston';
+import { IPaginationOrder } from '../types/apiRest';
+import { Op } from 'sequelize';
+import UtilsService from './utils';
+import folder from '../api/validations/folder';
 
 @Service()
 export default class FolderService {
@@ -9,6 +13,7 @@ export default class FolderService {
     @Inject('userModel') private userModel: UserStatic,
     @Inject('folderModel') private folderModel: FolderStatic,
     @Inject('logger') private logger: Logger,
+    private utilsServiceInstance = Container.get(UtilsService),
   ) {}
   /**
    * GET FOLDERS
@@ -84,10 +89,10 @@ export default class FolderService {
   /**
    * GET FOLDER
    */
-  public async getFolder(folder_id: number | string) {
+  public async getFolder(folderId: number | string) {
     try {
-      const folder = await this.folderModel.findByPk(folder_id);
-      const childrenFolder = await this.folderModel.findAll({ where: { parent_id: folder_id } });
+      const folder = await this.folderModel.findByPk(folderId);
+      const childrenFolder = await this.folderModel.findAll({ where: { parent_id: folderId } });
       return { folder, children: childrenFolder };
     } catch (error) {
       this.logger.error(`🔴 getFolder error: %o`, error);
@@ -97,20 +102,17 @@ export default class FolderService {
   /**
    * CREATE FOLDER
    */
-  public async createFolder(parent_id: number, name: string) {
+  public async createFolder(folderDTO: IFolderDTO) {
     try {
       const existedFolders = await this.getFolders(false);
 
       existedFolders.forEach((folder: any) => {
-        if (folder.name === name && folder.parent_id === parent_id) {
-          name = `${name} copy`;
+        if (folder.name === folderDTO.name && folder.parent_id === folderDTO.parent_id) {
+          folderDTO.name = `${folderDTO.name} copy`;
         }
       });
 
-      const newFolder = await this.folderModel.create({
-        parent_id,
-        name,
-      });
+      const newFolder = await this.folderModel.create({ ...folderDTO });
 
       return newFolder;
     } catch (error) {
@@ -121,21 +123,21 @@ export default class FolderService {
   /**
    * UPDATE FOLDER
    */
-  public async updateFolder(folder_id: number, data: any) {
+  public async updateFolder(folderId: number, folderDTO: IFolderDTO) {
     try {
       const existedFolders = await this.getFolders(false);
 
-      const folderToEdit: any = await this.getFolder(folder_id);
+      const folderToEdit: any = await this.getFolder(folderId);
 
-      if (data.name) {
+      if (folderDTO.name) {
         existedFolders.forEach((folder: any) => {
-          if (folder.name === data.name && folder.parent_id === folderToEdit.parent_id) {
+          if (folder.name === folderDTO.name && folder.parent_id === folderToEdit.parent_id) {
             throw new Error(`folder name already exists in this level`);
           }
         });
       }
 
-      await this.folderModel.update({ ...data }, { where: { id: folder_id } });
+      await this.folderModel.update({ ...folderDTO }, { where: { id: folderId } });
 
       return 'folder updated';
     } catch (error) {
@@ -146,22 +148,139 @@ export default class FolderService {
   /**
    * DELETE FOLDER
    */
-  public async deleteFolder(folder_id: number) {
+  public async deleteFolder(folderId: number) {
     try {
-      const { count: thereIsUsersInside } = await this.userModel.findAndCountAll({ where: { folder_id } });
+      const { count: thereIsUsersInside } = await this.userModel.findAndCountAll({ where: { folderId } });
       const { count: thereIsFoldersInside } = await this.folderModel.findAndCountAll({
-        where: { parent_id: folder_id },
+        where: { parent_id: folderId },
       });
 
       if (thereIsUsersInside > 0 || thereIsFoldersInside) {
         throw new Error('You can not delete this folder with users or folders linked to itself');
       }
 
-      await this.folderModel.destroy({ where: { id: folder_id } });
+      await this.folderModel.destroy({ where: { id: folderId } });
 
       return 'user deleted successfully';
     } catch (error) {
       this.logger.error(`🔴 deleteFolder error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * GET FOLDER USERS
+   */
+  public async getFolderUsers(folderId: number, options?: IPaginationOrder) {
+    try {
+      /*
+      SELECT user.first_name, folder.id FROM user
+      INNER JOIN folder ON user.folder_id = folder.id
+        AND folder.id = 1
+        AND folder.id NOT IN (SELECT parent_id FROM folder WHERE parent_id = 1)
+      */
+      const folderChildrenRecord = await this.folderModel.findAll({
+        attributes: ['id'],
+        where: { parent_id: folderId },
+      });
+      const folderChildrenIds = folderChildrenRecord.map((el: any) => el.id);
+      let petitionPayload: any = {
+        attributes: ['first_name'],
+        where: {
+          [Op.and]: [{ folder_id: folderId }, { folder_id: { [Op.notIn]: [...folderChildrenIds] } }],
+        },
+      };
+
+      /**
+       * If folderId equals 1 means is the root folder, so service returns all the users
+       */
+      if (folderId === 1 && options?.page && options?.limit) {
+        const paginationRecord = await this.utilsServiceInstance.paginatedResults({
+          model: this.userModel,
+          page: options.page,
+          limit: options.limit,
+          findAttributes: {},
+        });
+        return paginationRecord;
+      }
+
+      /**
+       * Adding order properties
+       */
+      if (options?.order && options?.order_by) {
+        petitionPayload = {
+          ...petitionPayload,
+          order: [[options.order_by, options.order.toUpperCase()]],
+        };
+      }
+
+      /**
+       * Adding pagination properties
+       */
+      if (options?.page && options?.limit) {
+        const paginationRecord = await this.utilsServiceInstance.paginatedResults({
+          model: this.userModel,
+          page: options.page,
+          limit: options.limit,
+          findAttributes: petitionPayload,
+        });
+        return paginationRecord;
+      }
+
+      /**
+       * Return all users if there is not options
+       */
+      const folderUsersRecord = await this.userModel.findAll();
+      return folderUsersRecord;
+    } catch (error) {
+      this.logger.error(`🔴 getFolderUsers error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * SEARCH USER IN FOLDER
+   */
+  public async searchUserInFolder(folderId: number, query: string, searchBy: Array<string>, searchLimit: number) {
+    try {
+      /**
+       * Look if folderId apears as parent_id in any other folder
+       * If it does, the search have to be in its children
+       */
+      const folderChildrenRecord = await this.folderModel.findAll({
+        attributes: ['id'],
+        where: { parent_id: folderId },
+      });
+      const folderChildrenIds = folderChildrenRecord.map((el: any) => el.id);
+      const petitionPayload: any = {
+        where: {
+          [Op.and]: [
+            {
+              [Op.or]: searchBy.map((el: any) => {
+                return {
+                  [el]: {
+                    [Op.like]: `%${query}%`,
+                  },
+                };
+              }),
+            },
+          ],
+        },
+        limit: searchLimit,
+      };
+
+      if (folderId === 1) {
+        petitionPayload.where[Op.and].push({ folder_id: folderId });
+        const searchRes = await this.userModel.findAll(petitionPayload);
+        return searchRes;
+      }
+
+      if (folderChildrenIds.length !== 0) {
+        petitionPayload.where[Op.and].push({ folder_id: { [Op.in]: [...folderChildrenIds] } });
+      }
+      const searchRes = await this.userModel.findAll(petitionPayload);
+
+      return searchRes;
+    } catch (error) {
+      this.logger.error(`🔴 searchUserInFolder error: %o`, error);
       throw error;
     }
   }

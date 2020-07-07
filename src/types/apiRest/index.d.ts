@@ -10,3 +10,9 @@ export interface ILoger {
   deleted_at: Date;
   deleted_by: number;
 }
+export interface IPaginationOrder {
+  page?: number;
+  limit?: number;
+  order?: string;
+  order_by?: string;
+}

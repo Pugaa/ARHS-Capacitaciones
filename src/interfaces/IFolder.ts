@@ -2,8 +2,13 @@ import { Model, BuildOptions } from 'sequelize/types';
 import { ILoger } from '../types/apiRest';
 export interface IFolder {
   id?: number;
-  first_name: string;
+  name: string;
   parent_id: number;
+}
+export interface IFolderDTO {
+  id?: number;
+  name: string;
+  parent_id?: number;
 }
 
 export interface IFolderModel extends Model<IFolder & ILoger>, IFolder, ILoger {}

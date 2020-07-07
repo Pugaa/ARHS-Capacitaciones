@@ -3,8 +3,10 @@ import { celebrate, Joi, Segments } from 'celebrate';
 export default {
   assignUserToGroup: () =>
     celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        group_id: Joi.string(),
+      }),
       [Segments.BODY]: Joi.object().keys({
-        group_id: Joi.number().integer().required(),
         users_id: Joi.array().items(Joi.number().integer()).required(),
       }),
     }),
@@ -19,8 +21,10 @@ export default {
     }),
   getGroupUsers: () =>
     celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        group_id: Joi.string(),
+      }),
       [Segments.QUERY]: Joi.object().keys({
-        group_id: Joi.number().integer().required(),
         just_ids: Joi.boolean().allow(null),
         page: Joi.number().allow(null),
         limit: Joi.number().allow(null),
@@ -31,13 +35,13 @@ export default {
   getGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
-        id: Joi.string(),
+        group_id: Joi.string(),
       }),
     }),
   updateGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
-        id: Joi.string(),
+        group_id: Joi.string(),
       }),
       [Segments.BODY]: Joi.object().keys({
         name: Joi.string(),
@@ -49,13 +53,15 @@ export default {
   deleteGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
-        id: Joi.string(),
+        group_id: Joi.string(),
       }),
     }),
   searchUserFromGroup: () =>
     celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        group_id: Joi.string(),
+      }),
       [Segments.QUERY]: Joi.object().keys({
-        group_id: Joi.string().required(),
         q: Joi.string().required(),
         search_limit: Joi.number().integer().required(),
         search_by: Joi.string()
@@ -63,13 +69,20 @@ export default {
           .required(),
       }),
     }),
+  deleteUserFromGroup: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        group_id: Joi.string(),
+        user_id: Joi.string(),
+      }),
+    }),
   deleteUsersFromGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
-        id: Joi.string().required(),
+        group_id: Joi.string(),
       }),
       [Segments.BODY]: Joi.object().keys({
-        users_id: Joi.array().items(Joi.number().integer()).required(),
+        data: Joi.array().items(Joi.number().integer()).required(),
       }),
     }),
 };

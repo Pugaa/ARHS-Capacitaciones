@@ -10,13 +10,13 @@ import passport from 'passport';
 const route = Router();
 
 export default (app: Router) => {
-  app.use('/auth', route);
+  app.use('/user-managment/auth', route);
 
   /**
    *  SIGN UP
    */
   route.post(
-    '/signup',
+    '/sign-up',
     validateReqOf.signUp(),
     middleware.checkNewUserIsUnique,
     async (req: Request, res: Response, next: NextFunction) => {
@@ -35,7 +35,7 @@ export default (app: Router) => {
   /**
    * SIGN IN
    */
-  route.post('/signin', validateReqOf.signIn(), async (req: Request, res: Response, next: NextFunction) => {
+  route.post('/sign-in', validateReqOf.signIn(), async (req: Request, res: Response, next: NextFunction) => {
     const logger: Logger = Container.get('logger');
     logger.debug('🔵 Calling /api/auth/signin endpoint, with body: %o', req.body);
     try {

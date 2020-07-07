@@ -4,21 +4,23 @@ import { Logger } from 'winston';
 import GroupService from '../../services/group';
 import validate from '../validations/group';
 import passport from 'passport';
+import { parse } from 'path';
 const route = Router();
 
 export default (app: Router) => {
-  app.use('/groups', route);
+  app.use('/user-managment/groups', route);
   /**
    * GET GROUPS
    */
-  route.get('/', passport.authenticate('jwt', { session: false }), async (req, res, next) => {
+  route.get('', passport.authenticate('jwt', { session: false }), async (req, res, next) => {
     const logger: Logger = Container.get('logger');
-    logger.debug('🔵 Calling /api/groups/ endpoint with GET Method');
+    logger.debug('🔵 Calling /api/user-managment/groups endpoint with GET Method');
     try {
       const groupServiceInstance = Container.get(GroupService);
-      const users = await groupServiceInstance.getGroups();
 
-      res.status(200).json(users);
+      const groups = await groupServiceInstance.getGroups();
+
+      res.status(200).json(groups);
     } catch (error) {
       logger.error(`🔴 Error: %o`, error);
       return next(error);
@@ -28,25 +30,22 @@ export default (app: Router) => {
    * GET USERS BY GROUP
    */
   route.get(
-    '/users',
+    '/:group_id/users',
     validate.getGroupUsers(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
       const logger: Logger = Container.get('logger');
-      logger.debug('🔵 Calling /api/groups/users endpoint with GET Method');
+      logger.debug('🔵 Calling /api/user-managment/groups/users endpoint with GET Method');
       try {
-        const { group_id, just_ids, page, limit, order, order_by } = req.query;
+        const { just_ids, page, limit, order, order_by } = req.query;
+        const { group_id } = req.params;
         const groupServiceInstance = Container.get(GroupService);
-        const users = await groupServiceInstance.getUsersByGroup({
-          groupId: parseInt(group_id as string),
-          justIds: Boolean(just_ids),
+        const users = await groupServiceInstance.getUsersByGroup(parseInt(group_id), {
+          page: parseInt(page as string),
+          limit: parseInt(limit as string),
           order: order as string,
-          orderBy: order_by as string,
-          paginated: {
-            status: page && limit ? true : false,
-            page: parseInt(page as string),
-            limit: parseInt(limit as string),
-          },
+          order_by: order_by as string,
+          just_ids: Boolean(just_ids),
         });
 
         res.status(200).json(users);
@@ -59,14 +58,14 @@ export default (app: Router) => {
   /**
    * CREATE GROUP
    */
-  route.post('/', validate.createGroup(), passport.authenticate('jwt', { session: false }), async (req, res, next) => {
+  route.post('', validate.createGroup(), passport.authenticate('jwt', { session: false }), async (req, res, next) => {
     const logger: Logger = Container.get('logger');
     logger.debug('🔵 Calling /api/groups/ endpoint with POST Method');
     try {
       const groupDTO = req.body;
       const groupServiceInstance = Container.get(GroupService);
-      const resMessage = await groupServiceInstance.createGroup(groupDTO);
-      res.status(200).json({ message: resMessage });
+      const createGroupResponse = await groupServiceInstance.createGroup(groupDTO);
+      res.status(200).json(createGroupResponse);
     } catch (error) {
       logger.error(`🔴 Error: %o`, error);
       return next(error);
@@ -76,14 +75,14 @@ export default (app: Router) => {
    * GET GROUP
    */
   route.get(
-    '/group/:id',
+    '/:group_id',
     validate.getGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
       const logger: Logger = Container.get('logger');
-      logger.debug('🔵 Calling /api/groups/group endpoint with GET Method');
+      logger.debug('🔵 Calling /api/user-managment/groups/group endpoint with GET Method');
       try {
-        const { id: groupId } = req.params;
+        const { group_id: groupId } = req.params;
         const groupServiceInstance = Container.get(GroupService);
         const groupData = await groupServiceInstance.getGroup(parseInt(groupId));
         res.status(200).json({ data: groupData });
@@ -97,14 +96,14 @@ export default (app: Router) => {
    * UPDATE GROUP
    */
   route.put(
-    '/group/:id',
-    validate.getGroup(),
+    '/:group_id',
+    validate.updateGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
       const logger: Logger = Container.get('logger');
-      logger.debug('🔵 Calling /api/groups/group endpoint with PUT Method');
+      logger.debug('🔵 Calling /api/user-managment/groups/{id} endpoint with PUT Method');
       try {
-        const { id: groupId } = req.params;
+        const { group_id: groupId } = req.params;
         const groupDTO = req.body;
         const groupServiceInstance = Container.get(GroupService);
         const serviceMessage = await groupServiceInstance.updateGroup(parseInt(groupId), groupDTO);
@@ -119,17 +118,17 @@ export default (app: Router) => {
    * DELETE GROUP
    */
   route.delete(
-    '/group/:id',
-    validate.getGroup(),
+    '/:group_id',
+    validate.deleteGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
       const logger: Logger = Container.get('logger');
-      logger.debug('🔵 Calling /api/groups/group endpoint with PUT Method');
+      logger.debug('🔵 Calling /api/user-managment/groups/{id} endpoint with PUT Method');
       try {
-        const { id: groupId } = req.params;
+        const { group_id: groupId } = req.params;
         const groupServiceInstance = Container.get(GroupService);
-        const serviceMessage = await groupServiceInstance.deleteGroup(parseInt(groupId));
-        res.status(200).json({ message: serviceMessage });
+        const serviceResponse = await groupServiceInstance.deleteGroup(parseInt(groupId));
+        res.status(200).json(serviceResponse);
       } catch (error) {
         logger.error(`🔴 Error: %o`, error);
         return next(error);
@@ -140,18 +139,39 @@ export default (app: Router) => {
    * DELETE USER FROM GROUP
    */
   route.delete(
-    '/users/:id',
+    '/:group_id/users/:user_id',
+    validate.deleteUserFromGroup(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/groups/users/ endpoint with DELETE Method');
+      try {
+        const { group_id: groupId, user_id: userId } = req.params;
+        const groupServiceInstance = Container.get(GroupService);
+        const serviceMessage = await groupServiceInstance.deleteUserFromGroup(parseInt(groupId), parseInt(userId));
+        res.status(200).json({ message: serviceMessage });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * DELETE USERS FROM GROUP
+   */
+  route.post(
+    '/:group_id/users/delete-requests',
     validate.deleteUsersFromGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
       const logger: Logger = Container.get('logger');
       logger.debug('🔵 Calling /api/groups/users/ endpoint with DELETE Method');
       try {
-        const { id: groupId } = req.params;
-        const { users_id } = req.body;
+        const { group_id: groupId } = req.params;
+        const { data: userIds } = req.body;
         const groupServiceInstance = Container.get(GroupService);
-        const serviceMessage = await groupServiceInstance.deleteUserFromGroup(parseInt(groupId), users_id);
-        res.status(200).json({ message: serviceMessage });
+        const serviceRes = await groupServiceInstance.deleteUsersFromGroup(parseInt(groupId), userIds);
+        res.status(200).json(serviceRes);
       } catch (error) {
         logger.error(`🔴 Error: %o`, error);
         return next(error);
@@ -162,23 +182,24 @@ export default (app: Router) => {
    * SEARCH USER FROM GROUP
    */
   route.get(
-    '/users/search',
+    '/:group_id/users/search',
     validate.searchUserFromGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
       const logger: Logger = Container.get('logger');
       logger.debug('🔵 Calling /api/groups/users endpoint with GET Method');
       try {
-        const { group_id, q, search_limit, search_by } = req.query;
+        const { q, search_limit, search_by } = req.query;
+        const { group_id } = req.params;
         const searchBy: Array<string> = (search_by as string).split(',');
         const groupServiceInstance = Container.get(GroupService);
-        const groups = await groupServiceInstance.searchUserFromGroup(
+        const searchResult = await groupServiceInstance.searchUserFromGroup(
           parseInt(group_id as string),
           q as string,
           parseInt(search_limit as string),
           searchBy,
         );
-        res.status(200).json({ data: groups });
+        res.status(200).json(searchResult);
       } catch (error) {
         logger.error(`🔴 Error: %o`, error);
         return next(error);
@@ -189,17 +210,18 @@ export default (app: Router) => {
    * ASSING USERS TO GROUP
    */
   route.post(
-    '/users',
+    '/:group_id/users',
     validate.assignUserToGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
       const logger: Logger = Container.get('logger');
       logger.debug('🔵 Calling /api/groups/users endpoint with POST Method');
       try {
-        const { group_id, users_id } = req.body;
+        const { group_id } = req.params;
+        const { users_id } = req.body;
         const groupServiceInstance = Container.get(GroupService);
-        const message = await groupServiceInstance.assignUsersToGroup(group_id, users_id);
-        res.status(200).json({ message });
+        const searchResult = await groupServiceInstance.assignUsersToGroup(parseInt(group_id), users_id);
+        res.status(200).json(searchResult);
       } catch (error) {
         logger.error(`🔴 Error: %o`, error);
         return next(error);
