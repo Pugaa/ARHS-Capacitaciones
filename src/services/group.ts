@@ -104,11 +104,11 @@ export default class FolderService {
           limit: options.limit,
           findAttributes: petitionPayload,
         });
-        return paginationRecord;
+        return { data: paginationRecord };
       }
 
       const groupUsersRecord = await this.userModel.findAll(petitionPayload);
-      return groupUsersRecord;
+      return { data: groupUsersRecord };
     } catch (error) {
       this.logger.error(`🔴 getUsersByGroup error: %o`, error);
       throw error;

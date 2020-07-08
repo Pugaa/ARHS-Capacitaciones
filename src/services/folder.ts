@@ -191,19 +191,6 @@ export default class FolderService {
       };
 
       /**
-       * If folderId equals 1 means is the root folder, so service returns all the users
-       */
-      if (folderId === 1 && options?.page && options?.limit) {
-        const paginationRecord = await this.utilsServiceInstance.paginatedResults({
-          model: this.userModel,
-          page: options.page,
-          limit: options.limit,
-          findAttributes: {},
-        });
-        return paginationRecord;
-      }
-
-      /**
        * Adding order properties
        */
       if (options?.order && options?.order_by) {
@@ -211,6 +198,23 @@ export default class FolderService {
           ...petitionPayload,
           order: [[options.order_by, options.order.toUpperCase()]],
         };
+      }
+
+      /**
+       * If folderId equals 1 means is the root folder, so service returns all the users
+       */
+      if (folderId === 1 && options?.page && options?.limit) {
+        const paginatedPayload = {
+          model: this.userModel,
+          page: options.page,
+          limit: options.limit,
+          findAttributes: {},
+        };
+        if (options?.order && options?.order_by) {
+          paginatedPayload.findAttributes = { order: [[options.order_by, options.order.toUpperCase()]] };
+        }
+        const paginationRecord = await this.utilsServiceInstance.paginatedResults(paginatedPayload);
+        return paginationRecord;
       }
 
       /**
