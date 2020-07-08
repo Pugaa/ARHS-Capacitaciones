@@ -179,7 +179,7 @@ export default class FolderService {
         AND folder.id NOT IN (SELECT parent_id FROM folder WHERE parent_id = 1)
       */
       const folderChildrenRecord = await this.folderModel.findAll({
-        attributes: ['id'],
+        // attributes: ['id'],
         where: { parent_id: folderId },
       });
       const folderChildrenIds = folderChildrenRecord.map((el: any) => el.id);
