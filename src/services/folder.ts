@@ -270,7 +270,7 @@ export default class FolderService {
       if (folderId === 1) {
         petitionPayload.where[Op.and].push({ folder_id: folderId });
         const searchRes = await this.userModel.findAll(petitionPayload);
-        return searchRes;
+        return { data: searchRes };
       }
 
       if (folderChildrenIds.length !== 0) {

@@ -171,7 +171,7 @@ export default (app: Router) => {
           searchBy,
           parseInt(search_limit as string),
         );
-        res.status(200).json({ message: serviceResponse });
+        res.status(200).json(serviceResponse);
       } catch (error) {
         logger.error(`🔴 Error: %o`, error);
         return next(error);
