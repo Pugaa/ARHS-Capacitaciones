@@ -268,13 +268,24 @@ export default class FolderService {
       };
 
       if (folderId === 1) {
-        petitionPayload.where[Op.and].push({ folder_id: folderId });
+        // petitionPayload.where[Op.and].push({ folder_id: folderId });
         const searchRes = await this.userModel.findAll(petitionPayload);
         return { data: searchRes };
       }
 
       if (folderChildrenIds.length !== 0) {
-        petitionPayload.where[Op.and].push({ folder_id: { [Op.in]: [...folderChildrenIds] } });
+        petitionPayload.where[Op.and].push({
+          [Op.or]: [{ folder_id: { [Op.in]: [...folderChildrenIds] } }, { folder_id: folderId }],
+        });
+        // const whereInstance: any = folderChildrenIds.map((el: any) => {
+        //   return { folder_id: el.id };
+        // });
+        // petitionPayload.where[Op.and].push({ [Op.or]: [...whereInstance] });
+      } else {
+        petitionPayload.where = {
+          ...petitionPayload.where,
+          folder_id: folderId,
+        };
       }
       const searchRes = await this.userModel.findAll(petitionPayload);
 
