@@ -42,10 +42,28 @@ export default async ({ expressApp }: { expressApp: express.Application }) => {
     name: 'rolePermissionModel',
     model: require('../models/rolePermission').default,
   };
+  const instructorModel = {
+    name: 'instructorModel',
+    model: require('../models/instructor').default,
+  };
+  const skillModel = {
+    name: 'skillModel',
+    model: require('../models/skill').default,
+  };
 
   await dependencyInjectorLoader({
     dbConnection: DBconnection,
-    models: [userModel, folderModel, groupModel, userGroupModel, roleModel, permissionModel, rolePermissionModel],
+    models: [
+      userModel,
+      folderModel,
+      groupModel,
+      userGroupModel,
+      roleModel,
+      permissionModel,
+      rolePermissionModel,
+      instructorModel,
+      skillModel,
+    ],
   });
   Logger.info('🟢 dependency injector loaded');
 

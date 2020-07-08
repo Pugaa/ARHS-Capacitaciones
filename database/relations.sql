@@ -67,3 +67,20 @@ ALTER TABLE user_team
 ADD FOREIGN KEY (team_id) REFERENCES team(id);
 
 
+-- Instructor
+ALTER TABLE instructor
+ADD FOREIGN KEY (user_id) REFERENCES user(id);
+
+ALTER TABLE instructor
+ADD FOREIGN KEY (created_by) REFERENCES user(id);
+ALTER TABLE instructor
+ADD FOREIGN KEY (updated_by) REFERENCES user(id);
+ALTER TABLE instructor
+ADD FOREIGN KEY (deleted_by) REFERENCES user(id);
+
+
+-- Skill
+ALTER TABLE skill
+ADD FOREIGN KEY (instructor_id) REFERENCES instructor(id);
+
+

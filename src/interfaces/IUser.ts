@@ -21,15 +21,6 @@ export interface IUser {
   folder_id: string;
 }
 
-// export interface ILoger {
-//   created_at: Date;
-//   created_by: number;
-//   updated_at: Date;
-//   updated_by: number;
-//   deleted_at: Date;
-//   deleted_by: number;
-// }
-
 export interface IUserInputDTO {
   id?: number;
   role_id: number;
@@ -56,4 +47,44 @@ export class User extends Model<IUserModel & IUser> {}
 
 export type UserStatic = typeof Model & {
   new (values?: any, options?: BuildOptions): IUserModel;
+};
+
+export interface IInstructor {
+  id?: number;
+  user_id?: number;
+  description: string;
+}
+
+export interface IInstructorDTO {
+  id?: number;
+  user_id: number;
+  description: string;
+}
+
+export interface IInstructorModel extends Model<IInstructor & ILoger>, IInstructor, ILoger {}
+
+export class Instructor extends Model<IInstructorModel & IInstructor> {}
+
+export type InstructorStatic = typeof Model & {
+  new (values?: any, options?: BuildOptions): IInstructorModel;
+};
+
+export interface ISkill {
+  id?: number;
+  instructor_id?: number;
+  title: string;
+}
+
+export interface ISkillDTO {
+  id?: number;
+  instructor_id: number;
+  title: string;
+}
+
+export interface ISkillModel extends Model<ISkill>, ISkill {}
+
+export class Skill extends Model<ISkillModel & ISkill> {}
+
+export type SkillStatic = typeof Model & {
+  new (values?: any, options?: BuildOptions): ISkillModel;
 };

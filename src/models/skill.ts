@@ -11,7 +11,7 @@ export default function UserFactory(sequelize: Sequelize): SkillStatic {
         primaryKey: true,
         unique: true,
       },
-      user_id: {
+      instructor_id: {
         type: DataTypes.INTEGER,
       },
       description: {
@@ -22,7 +22,8 @@ export default function UserFactory(sequelize: Sequelize): SkillStatic {
       // options
       underscored: true,
       paranoid: true,
-      tableName: 'instructor',
+      tableName: 'skill',
+      timestamps: false,
     },
   );
 }

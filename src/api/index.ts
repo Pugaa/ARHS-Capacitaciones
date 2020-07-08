@@ -3,6 +3,7 @@ import auth from './routes/auth';
 import user from './routes/user';
 import folder from './routes/folder';
 import group from './routes/group';
+import instructor from './routes/instructor';
 
 // guaranteed to get dependencies
 export default () => {
@@ -11,6 +12,7 @@ export default () => {
   user(app);
   folder(app);
   group(app);
+  instructor(app);
 
   return app;
 };

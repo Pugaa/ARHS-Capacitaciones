@@ -86,3 +86,22 @@ CREATE TABLE user_team (
   user_id INT(8) NOT NULL,
   team_id INT(8) NOT NULL
 );
+
+CREATE TABLE instructor (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  user_id INT(8) NOT NULL,
+  description VARCHAR(300),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  created_by INT,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  updated_by INT,
+  deleted_at DATETIME,
+  deleted_by INT
+);
+
+
+CREATE TABLE skill (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  instructor_id INT(8) NOT NULL,
+  title VARCHAR(300)
+);
