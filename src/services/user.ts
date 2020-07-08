@@ -53,7 +53,12 @@ export default class UserService {
    */
   public async getUser(userId: number): Promise<{ data: any }> {
     try {
-      const userRecord = await this.userModel.findOne({ where: { id: userId } });
+      const userRecord = await this.userModel.findOne({
+        attributes: {
+          exclude: ['createdAt', 'updatedAt', 'deletedAt', 'RoleId', 'FolderId'],
+        },
+        where: { id: userId },
+      });
 
       return userRecord;
     } catch (error) {
