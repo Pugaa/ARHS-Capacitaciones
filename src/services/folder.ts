@@ -184,7 +184,7 @@ export default class FolderService {
       });
       const folderChildrenIds = folderChildrenRecord.map((el: any) => el.id);
       let petitionPayload: any = {
-        attributes: ['first_name'],
+        // attributes: ['first_name'],
         where: {
           [Op.and]: [{ folder_id: folderId }, { folder_id: { [Op.notIn]: [...folderChildrenIds] } }],
         },
