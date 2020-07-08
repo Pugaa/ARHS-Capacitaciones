@@ -278,7 +278,7 @@ export default class FolderService {
       }
       const searchRes = await this.userModel.findAll(petitionPayload);
 
-      return searchRes;
+      return { data: searchRes };
     } catch (error) {
       this.logger.error(`🔴 searchUserInFolder error: %o`, error);
       throw error;
