@@ -150,7 +150,7 @@ export default class FolderService {
    */
   public async deleteFolder(folderId: number) {
     try {
-      const { count: thereIsUsersInside } = await this.userModel.findAndCountAll({ where: { folderId } });
+      const { count: thereIsUsersInside } = await this.userModel.findAndCountAll({ where: { folder_id: folderId } });
       const { count: thereIsFoldersInside } = await this.folderModel.findAndCountAll({
         where: { parent_id: folderId },
       });
