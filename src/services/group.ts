@@ -119,7 +119,12 @@ export default class FolderService {
    */
   public async getGroup(groupID: number): Promise<any> {
     try {
-      const totalMembers = await this.userGroupModel.count({ where: { team_id: groupID } });
+      const totalMembers = await this.userGroupModel.count({
+        attributes: {
+          exclude: ['createdAt', 'updatedAt', 'deletedAt', 'RoleId', 'FolderId'],
+        },
+        where: { team_id: groupID },
+      });
       const groupsRecord = await this.groupModel.findOne({
         where: { id: groupID },
       });
