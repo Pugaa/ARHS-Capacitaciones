@@ -19,7 +19,19 @@ export default class InstructorService {
    */
   public async getInstructors(): Promise<any> {
     try {
-      const instructorsRecord = await this.instructorModel.findAll();
+      const instructorsRecord = await this.instructorModel.findAll({
+        attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'userId'] },
+        include: [
+          {
+            association: 'user',
+            attributes: ['first_name', 'last_name', 'job_title', 'email'],
+          },
+          {
+            association: 'skills',
+            attributes: { exclude: ['InstructorId', 'instructor_id'] },
+          },
+        ],
+      });
       return { data: instructorsRecord };
     } catch (error) {
       this.logger.error(`🔴 getInstructors error: %o`, error);
@@ -32,7 +44,7 @@ export default class InstructorService {
   public async getInstructor(instructorId: number): Promise<any> {
     try {
       const instructorRecord = await this.instructorModel.findOne({
-        attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'UserId'] },
+        attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'userId'] },
         include: [
           {
             association: 'user',
@@ -40,6 +52,7 @@ export default class InstructorService {
           },
           {
             association: 'skills',
+            attributes: { exclude: ['InstructorId'] },
           },
         ],
         where: { id: instructorId },
