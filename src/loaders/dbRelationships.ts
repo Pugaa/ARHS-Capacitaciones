@@ -49,7 +49,7 @@ export default async () => {
     /**
      *  1:M | Instructor Skill
      */
-    InstructorModel.hasMany(SkillModel, { foreignKey: 'instructor_id' });
+    InstructorModel.hasMany(SkillModel, { foreignKey: 'instructor_id', onDelete: 'cascade' });
     SkillModel.belongsTo(InstructorModel);
     /**
      *  1:1 | Instructor User

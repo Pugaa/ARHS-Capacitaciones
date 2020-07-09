@@ -73,9 +73,9 @@ export default ({ app }: { app: express.Application }) => {
       res: Response,
       next: NextFunction,
     ) => {
-      res.status(status || 500);
+      res.status(status || 400);
       res.json({
-        status: status || 500,
+        status: status || 400,
         message: message,
         details: details,
       });
