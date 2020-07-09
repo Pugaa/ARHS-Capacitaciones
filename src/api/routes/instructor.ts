@@ -112,4 +112,27 @@ export default (app: Router) => {
       }
     },
   );
+  /**
+   * CREATE SKILL
+   */
+  route.post(
+    '/:instructor_id/skills',
+    validate.createSkill(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/instructor endpoint with POST Method');
+      try {
+        const { instructor_id } = req.params;
+        const { title } = req.body;
+
+        const instructorServiceInstance = Container.get(InstructorService);
+        const instructor = await instructorServiceInstance.createSkill(parseInt(instructor_id), title);
+        res.status(200).json(instructor);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
 };

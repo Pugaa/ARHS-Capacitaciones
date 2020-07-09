@@ -99,4 +99,16 @@ export default class InstructorService {
       throw error;
     }
   }
+  /**
+   * CREATE SKILL
+   */
+  public async createSkill(instructorId: number, title: string): Promise<any> {
+    try {
+      await this.skillModel.create({ instructor_id: instructorId, title: title });
+      return { message: 'skill created successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 deleteInstructor error: %o`, error);
+      throw error;
+    }
+  }
 }

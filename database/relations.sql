@@ -81,6 +81,6 @@ ADD FOREIGN KEY (deleted_by) REFERENCES user(id);
 
 -- Skill
 ALTER TABLE skill
-ADD FOREIGN KEY (instructor_id) REFERENCES instructor(id);
+ADD FOREIGN KEY (instructor_id) REFERENCES instructor(id) ON DELETE CASCADE;
 
 

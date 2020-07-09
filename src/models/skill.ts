@@ -14,7 +14,7 @@ export default function UserFactory(sequelize: Sequelize): SkillStatic {
       instructor_id: {
         type: DataTypes.INTEGER,
       },
-      description: {
+      title: {
         type: DataTypes.STRING,
       },
     },

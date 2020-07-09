@@ -32,4 +32,13 @@ export default {
         instructor_id: Joi.string(),
       }),
     }),
+  createSkill: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        instructor_id: Joi.string(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        title: Joi.string().required(),
+      }),
+    }),
 };
