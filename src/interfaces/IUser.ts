@@ -58,7 +58,7 @@ export interface IInstructor {
 export interface IInstructorDTO {
   id?: number;
   user_id: number;
-  description: string;
+  description?: string;
 }
 
 export interface IInstructorModel extends Model<IInstructor & ILoger>, IInstructor, ILoger {}

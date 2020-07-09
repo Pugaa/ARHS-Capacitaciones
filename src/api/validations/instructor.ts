@@ -12,7 +12,7 @@ export default {
     celebrate({
       [Segments.BODY]: Joi.object().keys({
         user_id: Joi.number().integer().required(),
-        description: Joi.string().required(),
+        description: Joi.string(),
       }),
     }),
   editInstructor: () =>
