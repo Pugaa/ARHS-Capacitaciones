@@ -1,4 +1,4 @@
-import { UserStatic, InstructorStatic, SkillStatic, IInstructorDTO } from '../interfaces/IUser';
+import { UserStatic, InstructorStatic, SkillStatic, IInstructorDTO, ISkillDTO } from '../interfaces/IUser';
 import Container, { Service, Inject } from 'typedi';
 import { Logger } from 'winston';
 import { IPaginationOrder } from '../types/apiRest';
@@ -35,8 +35,11 @@ export default class InstructorService {
         attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'UserId'] },
         include: [
           {
-            association: 'User',
+            association: 'user',
             attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'RoleId', 'FolderId'] },
+          },
+          {
+            association: 'skills',
           },
         ],
         where: { id: instructorId },
@@ -100,14 +103,54 @@ export default class InstructorService {
     }
   }
   /**
-   * CREATE SKILL
+   * CREATE SKILLS
    */
-  public async createSkill(instructorId: number, title: string): Promise<any> {
+  public async createSkills(instructorId: number, skills: Array<string>): Promise<any> {
     try {
-      await this.skillModel.create({ instructor_id: instructorId, title: title });
-      return { message: 'skill created successfully' };
+      for (const skill of skills) {
+        await this.skillModel.create({ instructor_id: instructorId, title: skill });
+      }
+      return { message: 'skills created successfully' };
     } catch (error) {
-      this.logger.error(`🔴 deleteInstructor error: %o`, error);
+      this.logger.error(`🔴 createSkill error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * EDIT SKILL
+   */
+  public async editSkill(skillId: number, skillDTO: ISkillDTO): Promise<any> {
+    try {
+      await this.skillModel.update({ ...skillDTO }, { where: { id: skillId } });
+      return { message: 'skill updated successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 editSkill error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * DELETE SKILL
+   */
+  public async deleteSkill(skillId: number): Promise<any> {
+    try {
+      await this.skillModel.destroy({ where: { id: skillId } });
+      return { message: 'skill deleted successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 deleteSkill error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * DELETE SKILLS
+   */
+  public async deleteSkills(skillIds: Array<number>): Promise<any> {
+    try {
+      for (const skillId of skillIds) {
+        await this.skillModel.destroy({ where: { id: skillId } });
+      }
+      return { message: 'skills deleted successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 deleteSkills error: %o`, error);
       throw error;
     }
   }

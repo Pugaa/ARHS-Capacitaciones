@@ -113,22 +113,89 @@ export default (app: Router) => {
     },
   );
   /**
-   * CREATE SKILL
+   * CREATE SKILLS
    */
   route.post(
-    '/:instructor_id/skills',
+    '/:instructor_id/skills/create-requests',
     validate.createSkill(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
       const logger: Logger = Container.get('logger');
-      logger.debug('🔵 Calling /api/user-managment/instructor endpoint with POST Method');
+      logger.debug('🔵 Calling /api/user-managment/instructors/{id}/skills endpoint with POST Method');
       try {
         const { instructor_id } = req.params;
-        const { title } = req.body;
+        const { skills } = req.body;
 
         const instructorServiceInstance = Container.get(InstructorService);
-        const instructor = await instructorServiceInstance.createSkill(parseInt(instructor_id), title);
-        res.status(200).json(instructor);
+        const skillResponse = await instructorServiceInstance.createSkills(parseInt(instructor_id), skills);
+        res.status(200).json(skillResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * UPDATE SKILL
+   */
+  route.put(
+    '/:instructor_id/skills/:skill_id',
+    validate.updateSkill(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/instructors/skills/{id} endpoint with PUT Method');
+      try {
+        const { skill_id } = req.params;
+        const skillDTO = req.body;
+
+        const instructorServiceInstance = Container.get(InstructorService);
+        const updateSkillResponse = await instructorServiceInstance.editSkill(parseInt(skill_id), skillDTO);
+        res.status(200).json(updateSkillResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * DELETE SKILL
+   */
+  route.delete(
+    '/:instructor_id/skills/:skill_id',
+    validate.deleteSkill(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/instructors/skills/{id} endpoint with DELETE Method');
+      try {
+        const { skill_id } = req.params;
+
+        const instructorServiceInstance = Container.get(InstructorService);
+        const deleteSkillResponse = await instructorServiceInstance.deleteSkill(parseInt(skill_id));
+        res.status(200).json(deleteSkillResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * DELETE SKILLS
+   */
+  route.post(
+    '/:instructor_id/skills/delete-requests',
+    validate.deleteSkills(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/instructors/skills/delete-requests endpoint with POST Method');
+      try {
+        const { skill_ids } = req.body;
+
+        const instructorServiceInstance = Container.get(InstructorService);
+        const deleteSkillsResponse = await instructorServiceInstance.deleteSkills(skill_ids);
+        res.status(200).json(deleteSkillsResponse);
       } catch (error) {
         logger.error(`🔴 Error: %o`, error);
         return next(error);

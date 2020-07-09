@@ -49,13 +49,13 @@ export default async () => {
     /**
      *  1:M | Instructor Skill
      */
-    InstructorModel.hasMany(SkillModel, { foreignKey: 'instructor_id', onDelete: 'cascade' });
+    InstructorModel.hasMany(SkillModel, { foreignKey: 'instructor_id', onDelete: 'cascade', as: 'skills' });
     SkillModel.belongsTo(InstructorModel);
     /**
      *  1:1 | Instructor User
      */
     UserModel.hasOne(InstructorModel, { foreignKey: 'user_id' });
-    InstructorModel.belongsTo(UserModel);
+    InstructorModel.belongsTo(UserModel, { as: 'user' });
   } catch (e) {
     LoggerInstance.error('🔴 Error on db Relationships loader: %o', e);
     throw e;

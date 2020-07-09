@@ -13,17 +13,16 @@ export default {
       [Segments.BODY]: Joi.object().keys({
         user_id: Joi.number().integer().required(),
         description: Joi.string().required(),
-        // skills: Joi.array().items(Joi.string()).required(),
       }),
     }),
   editInstructor: () =>
     celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        instructor_id: Joi.string(),
+      }),
       [Segments.BODY]: Joi.object().keys({
         user_id: Joi.number().integer(),
         description: Joi.string(),
-      }),
-      [Segments.PARAMS]: Joi.object().keys({
-        instructor_id: Joi.string(),
       }),
     }),
   deleteInstructor: () =>
@@ -38,7 +37,34 @@ export default {
         instructor_id: Joi.string(),
       }),
       [Segments.BODY]: Joi.object().keys({
-        title: Joi.string().required(),
+        skills: Joi.array().items(Joi.string()).required(),
+      }),
+    }),
+  updateSkill: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        instructor_id: Joi.string(),
+        skill_id: Joi.string(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        instructor_id: Joi.string(),
+        title: Joi.string(),
+      }),
+    }),
+  deleteSkill: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        instructor_id: Joi.string(),
+        skill_id: Joi.string(),
+      }),
+    }),
+  deleteSkills: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        instructor_id: Joi.string(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        skill_ids: Joi.array().items(Joi.number()).required(),
       }),
     }),
 };
