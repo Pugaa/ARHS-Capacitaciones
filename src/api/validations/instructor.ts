@@ -33,6 +33,16 @@ export default {
         description: Joi.string(),
       }),
     }),
+  searchInstructor: () =>
+    celebrate({
+      [Segments.QUERY]: Joi.object().keys({
+        q: Joi.string().required(),
+        search_limit: Joi.number().integer().required(),
+        search_by: Joi.string()
+          .pattern(new RegExp(/^\w+(?:,\w+)*$/i))
+          .required(),
+      }),
+    }),
   deleteInstructor: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({

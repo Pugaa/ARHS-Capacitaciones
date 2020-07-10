@@ -9,6 +9,33 @@ const route = Router();
 
 export default (app: Router) => {
   app.use('/user-managment/instructors', route);
+
+  /**
+   * SEARCH INSTRUCTOR
+   */
+  route.get(
+    '/search',
+    validate.searchInstructor(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/instructor/search endpoint with GET Method');
+      try {
+        const { q, search_limit, search_by } = req.query;
+        const searchBy: Array<string> = (search_by as string).split(',');
+        const instructorServiceInstance = Container.get(InstructorService);
+        const instructor = await instructorServiceInstance.searchInstructor(
+          q as string,
+          parseInt(search_limit as string),
+          searchBy,
+        );
+        res.status(200).json(instructor);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
   /**
    * GET INSTRUCTORS
    */

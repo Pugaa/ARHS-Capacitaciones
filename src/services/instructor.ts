@@ -85,6 +85,46 @@ export default class InstructorService {
     }
   }
   /**
+   * SEARCH INSTRUCTOR
+   */
+  public async searchInstructor(query: string, searchLimit: number, searchBy: Array<string>): Promise<any> {
+    try {
+      console.log('🦄', searchBy);
+
+      const record = await this.instructorModel.findAll({
+        attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt'] },
+        include: [
+          {
+            association: 'user',
+            attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'RoleId', 'FolderId'] },
+            where: {
+              [Op.and]: [
+                {
+                  [Op.or]: searchBy.map((el: any) => {
+                    return {
+                      [`${el}`]: {
+                        [Op.like]: `%${query}%`,
+                      },
+                    };
+                  }),
+                },
+              ],
+            },
+          },
+          {
+            association: 'skills',
+            attributes: { exclude: ['InstructorId'] },
+          },
+        ],
+        limit: searchLimit,
+      });
+      return { data: record };
+    } catch (error) {
+      this.logger.error(`🔴 searchInstructor error: %o`, error);
+      throw error;
+    }
+  }
+  /**
    * CREATE INSTRUCTOR
    */
   public async createInstructor(instructorDTO: IInstructorDTO): Promise<any> {
