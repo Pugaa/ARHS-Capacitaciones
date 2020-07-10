@@ -36,7 +36,7 @@ export default class InstructorService {
        * Adding order params
        */
       if (options.order && options.order_by) {
-        petitionPayload.order = [[options.order_by, options.order.toUpperCase()]];
+        petitionPayload.order = [['user', options.order_by, options.order.toUpperCase()]];
       }
       /**
        * Adding pagination params
