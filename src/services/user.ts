@@ -89,12 +89,22 @@ export default class UserService {
       const salt = await bcrypt.genSalt();
       const hashedPassword = await bcrypt.hash(userInputDTO.password, salt);
 
-      const userRecord = await this.userModel.create({
+      await this.userModel.create({
         ...userInputDTO,
         password: hashedPassword,
       });
 
-      return { user: userRecord, message: 'user created successfully' };
+      /**
+       * getting user created
+       */
+      const userCreatedRecord = await this.userModel.findOne({
+        attributes: {
+          exclude: ['createdAt', 'deletedAt', 'updatedAt', 'RoleId', 'FolderId'],
+        },
+        where: { [Op.and]: [{ username: userInputDTO.username }, { email: userInputDTO.email }] },
+      });
+
+      return { user: userCreatedRecord, message: 'user created successfully' };
     } catch (e) {
       this.logger.error(`🔴 createUser error: ${e}`);
       throw e;

@@ -1,7 +1,15 @@
 import { celebrate, Joi, Segments } from 'celebrate';
 
 export default {
-  getInstructors: () => celebrate({}),
+  getInstructors: () =>
+    celebrate({
+      [Segments.BODY]: Joi.object().keys({
+        page: Joi.number().integer(),
+        limit: Joi.number().integer(),
+        order: Joi.string().pattern(new RegExp(/^(?:asc|desc)$/i)),
+        order_by: Joi.string(),
+      }),
+    }),
   getInstructor: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({

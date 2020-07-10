@@ -17,9 +17,9 @@ export default class InstructorService {
   /**
    * GET INSTRUCTORS
    */
-  public async getInstructors(): Promise<any> {
+  public async getInstructors(options: IPaginationOrder): Promise<any> {
     try {
-      const instructorsRecord = await this.instructorModel.findAll({
+      const petitionPayload: any = {
         attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'userId'] },
         include: [
           {
@@ -31,8 +31,29 @@ export default class InstructorService {
             attributes: { exclude: ['InstructorId', 'instructor_id'] },
           },
         ],
-      });
-      return { data: instructorsRecord };
+      };
+      /**
+       * Adding order params
+       */
+      if (options.order && options.order_by) {
+        petitionPayload.order = [[options.order_by, options.order.toUpperCase()]];
+      }
+      /**
+       * Adding pagination params
+       */
+      if (options.page && options.limit) {
+        const paginatedResults = await this.utilsServiceInstance.paginatedResults({
+          model: this.instructorModel,
+          page: options.page,
+          limit: options.limit,
+          findAttributes: petitionPayload,
+        });
+        return paginatedResults;
+      }
+
+      const instructorRecord = await this.instructorModel.findAll(petitionPayload);
+
+      return { data: instructorRecord };
     } catch (error) {
       this.logger.error(`🔴 getInstructors error: %o`, error);
       throw error;
@@ -82,10 +103,34 @@ export default class InstructorService {
       if (instructorExist) {
         throw new Error(`user with id "${instructorDTO.user_id}" is already instructor`);
       }
+      /**
+       * Check if user has been deleted, so will be restored
+       */
+      const instructorDeleted = await this.instructorModel.findOne({
+        attributes: ['id', 'user_id', 'description'],
+        where: { user_id: instructorDTO.user_id },
+        paranoid: false,
+      });
+      if (instructorDeleted) {
+        await this.instructorModel.restore({ where: { id: instructorDeleted.id } });
+        /**
+         * Updating the info
+         */
+        await this.editInstructor(instructorDeleted.id, instructorDTO);
+        return { instructor_id: instructorDeleted.id, message: 'instructor restored successfully' };
+      }
 
       await this.instructorModel.create({ ...instructorDTO });
 
-      return { message: 'instructor created successfully' };
+      /**
+       * Getting instructor created
+       */
+      const instructorCreatedRecord = await this.instructorModel.findOne({
+        attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'userId'] },
+        where: { user_id: instructorDTO.user_id },
+      });
+
+      return { instructor: instructorCreatedRecord, message: 'instructor created successfully' };
     } catch (error) {
       this.logger.error(`🔴 createInstructor error: %o`, error);
       throw error;

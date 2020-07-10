@@ -4,6 +4,7 @@ import { Logger } from 'winston';
 import InstructorService from '../../services/instructor';
 import validate from '../validations/instructor';
 import passport from 'passport';
+import paginatedResults from '../middlewares/paginatedResults';
 const route = Router();
 
 export default (app: Router) => {
@@ -15,8 +16,14 @@ export default (app: Router) => {
     const logger: Logger = Container.get('logger');
     logger.debug('🔵 Calling /api/user-managment/instructors endpoint with GET Method');
     try {
+      const { page, limit, order, order_by } = req.query;
       const instructorServiceInstance = Container.get(InstructorService);
-      const instructors = await instructorServiceInstance.getInstructors();
+      const instructors = await instructorServiceInstance.getInstructors({
+        page: parseInt(page as string),
+        limit: parseInt(limit as string),
+        order: order as string,
+        order_by: order_by as string,
+      });
       res.status(200).json(instructors);
     } catch (error) {
       logger.error(`🔴 Error: %o`, error);
