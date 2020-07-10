@@ -96,7 +96,8 @@ export default class InstructorService {
         include: [
           {
             association: 'user',
-            attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'RoleId', 'FolderId'] },
+            // attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'RoleId', 'FolderId'] },
+            attributes: ['id', 'first_name', 'last_name', 'email'],
             where: {
               [Op.and]: [
                 {
