@@ -53,12 +53,16 @@ export interface IInstructor {
   id?: number;
   user_id?: number;
   description: string;
+  certificate?: string;
+  is_intern: boolean;
 }
 
 export interface IInstructorDTO {
   id?: number;
   user_id: number;
+  is_intern: boolean;
   description?: string;
+  certificate?: string;
 }
 
 export interface IInstructorModel extends Model<IInstructor & ILoger>, IInstructor, ILoger {}

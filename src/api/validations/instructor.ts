@@ -20,7 +20,9 @@ export default {
     celebrate({
       [Segments.BODY]: Joi.object().keys({
         user_id: Joi.number().integer().required(),
+        is_intern: Joi.boolean().required(),
         description: Joi.string(),
+        certificate: Joi.string(),
       }),
     }),
   editInstructor: () =>
@@ -30,7 +32,9 @@ export default {
       }),
       [Segments.BODY]: Joi.object().keys({
         user_id: Joi.number().integer(),
+        is_intern: Joi.boolean(),
         description: Joi.string(),
+        certificate: Joi.string(),
       }),
     }),
   searchInstructor: () =>

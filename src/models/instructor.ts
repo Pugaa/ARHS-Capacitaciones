@@ -17,6 +17,12 @@ export default function UserFactory(sequelize: Sequelize): InstructorStatic {
       description: {
         type: DataTypes.STRING,
       },
+      certificate: {
+        type: DataTypes.STRING,
+      },
+      is_intern: {
+        type: DataTypes.BOOLEAN,
+      },
     },
     {
       // options
