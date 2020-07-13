@@ -1,7 +1,7 @@
 import { Container } from 'typedi';
 import LoggerInstance from './logger';
 import { Sequelize } from 'sequelize/types';
-import { UserStatic, InstructorStatic, SkillStatic, User } from '../interfaces/IUser';
+import { UserStatic, InstructorStatic, SkillStatic, User, InstructorRequestStatic } from '../interfaces/IUser';
 import { GroupStatic, UserGroupStatic } from '../interfaces/IGroup';
 import { RoleStatic, PermissionStatic, RolePermissionStatic } from '../interfaces/IRolePermission';
 import { FolderStatic } from '../interfaces/IFolder';
@@ -17,6 +17,7 @@ export default async () => {
     const FolderModel: FolderStatic = Container.get('folderModel');
     const InstructorModel: InstructorStatic = Container.get('instructorModel');
     const SkillModel: SkillStatic = Container.get('skillModel');
+    const InstructorRequestModel: InstructorRequestStatic = Container.get('instructorRequestModel');
 
     /**
      * N:M | User Group
@@ -56,6 +57,11 @@ export default async () => {
      */
     UserModel.hasOne(InstructorModel, { foreignKey: 'user_id' });
     InstructorModel.belongsTo(UserModel, { as: 'user' });
+    /**
+     *  1:M | InstructorRequest User
+     */
+    UserModel.hasMany(InstructorRequestModel, { foreignKey: 'user_id', as: 'instructor_requests' });
+    InstructorRequestModel.belongsTo(UserModel, { as: 'user' });
   } catch (e) {
     LoggerInstance.error('🔴 Error on db Relationships loader: %o', e);
     throw e;

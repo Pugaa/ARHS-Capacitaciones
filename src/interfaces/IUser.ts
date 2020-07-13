@@ -92,3 +92,25 @@ export class Skill extends Model<ISkillModel & ISkill> {}
 export type SkillStatic = typeof Model & {
   new (values?: any, options?: BuildOptions): ISkillModel;
 };
+
+export interface IInstructorRequest {
+  id?: number;
+  user_id?: number;
+  message: string;
+  was_seen: boolean;
+}
+
+export interface IInstructorRequestDTO {
+  id?: number;
+  user_id: number;
+  message?: string;
+  was_seen?: boolean;
+}
+
+export interface IInstructorRequestModel extends Model<IInstructorRequest & ILoger>, IInstructorRequest, ILoger {}
+
+export class InstructorRequest extends Model<IInstructorRequestModel & IInstructorRequest> {}
+
+export type InstructorRequestStatic = typeof Model & {
+  new (values?: any, options?: BuildOptions): IInstructorRequestModel;
+};

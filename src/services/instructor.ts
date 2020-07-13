@@ -1,4 +1,12 @@
-import { UserStatic, InstructorStatic, SkillStatic, IInstructorDTO, ISkillDTO } from '../interfaces/IUser';
+import {
+  UserStatic,
+  InstructorStatic,
+  SkillStatic,
+  IInstructorDTO,
+  ISkillDTO,
+  InstructorRequestStatic,
+  IInstructorRequestDTO,
+} from '../interfaces/IUser';
 import Container, { Service, Inject } from 'typedi';
 import { Logger } from 'winston';
 import { IPaginationOrder } from '../types/apiRest';
@@ -11,6 +19,7 @@ export default class InstructorService {
     @Inject('userModel') private userModel: UserStatic,
     @Inject('instructorModel') private instructorModel: InstructorStatic,
     @Inject('skillModel') private skillModel: SkillStatic,
+    @Inject('instructorRequestModel') private instructorRequestModel: InstructorRequestStatic,
     @Inject('logger') private logger: Logger,
     private utilsServiceInstance = Container.get(UtilsService),
   ) {}
@@ -250,6 +259,102 @@ export default class InstructorService {
       return { message: 'skills deleted successfully' };
     } catch (error) {
       this.logger.error(`🔴 deleteSkills error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * SEND INSTRUCTOR REQUEST
+   */
+  public async sendInstructorRequest(instructorReqDTO: IInstructorRequestDTO): Promise<any> {
+    try {
+      await this.instructorRequestModel.create({ ...instructorReqDTO });
+      return { message: 'request sent' };
+    } catch (error) {
+      this.logger.error(`🔴 sendInstructorRequest error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * GET INSTRUCTOR REQUESTS
+   */
+  public async getInstructorRequests(options: { order?: string; order_by?: string }): Promise<any> {
+    try {
+      let petitionPayload: any = {
+        attributes: ['id', 'user_id', 'message', 'was_seen', 'created_at'],
+        include: [
+          {
+            association: 'user',
+            attributes: ['id', 'first_name', 'last_name', 'email'],
+          },
+        ],
+      };
+      if (options?.order && options?.order_by) {
+        petitionPayload = {
+          ...petitionPayload,
+          order: [[options.order_by, options.order.toUpperCase()]],
+        };
+      }
+
+      const requestsRecord = await this.instructorRequestModel.findAll(petitionPayload);
+      return { data: requestsRecord };
+    } catch (error) {
+      this.logger.error(`🔴 sendInstructorRequest error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * GET INSTRUCTOR REQUEST
+   */
+  public async getInstructorRequest(requestId: number): Promise<any> {
+    try {
+      const requestsRecord = await this.instructorRequestModel.findByPk(requestId, {
+        attributes: ['id', 'user_id', 'message', 'was_seen', 'created_at'],
+        include: [
+          {
+            association: 'user',
+            attributes: ['id', 'first_name', 'last_name', 'email'],
+          },
+        ],
+      });
+      return { data: requestsRecord };
+    } catch (error) {
+      this.logger.error(`🔴 getInstructorRequest error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * CHECK INSTRUCTOR REQUEST AS SEEN
+   */
+  public async checkInstructorRequestAsSeen(requestId: number): Promise<any> {
+    try {
+      await this.instructorRequestModel.update({ was_seen: true }, { where: { id: requestId } });
+      return { message: 'request toggled' };
+    } catch (error) {
+      this.logger.error(`🔴 checkInstructorRequestAsSeen error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * RESPONSE INSTRUCTOR REQUEST
+   */
+  public async respondeInstructorRequest(requestId: number, isAllowed: boolean, message: string): Promise<any> {
+    try {
+      /**
+       * If true: the user was allowed as instructor, otherwise it was rejected
+       */
+      if (isAllowed) {
+        /**
+         * @TODO SEND User notification that was allowed as instructor
+         */
+      } else {
+        /**
+         * @TODO SEND User notification that was not allowed as instructor
+         */
+      }
+      await this.instructorRequestModel.destroy({ where: { id: requestId } });
+      return { message: 'response sent' };
+    } catch (error) {
+      this.logger.error(`🔴 checkInstructorRequestAsSeen error: %o`, error);
       throw error;
     }
   }

@@ -4,12 +4,123 @@ import { Logger } from 'winston';
 import InstructorService from '../../services/instructor';
 import validate from '../validations/instructor';
 import passport from 'passport';
-import paginatedResults from '../middlewares/paginatedResults';
+
 const route = Router();
 
 export default (app: Router) => {
   app.use('/user-managment/instructors', route);
 
+  /**
+   * SEND INSTRUCTOR REQUEST
+   */
+  route.post(
+    '/requests/send-request',
+    validate.sendInstructorReq(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/instructors/requests/send-request endpoint with POST Method');
+      try {
+        const instructorRequestDTO = req.body;
+
+        const instructorServiceInstance = Container.get(InstructorService);
+
+        const serviceResponse = await instructorServiceInstance.sendInstructorRequest(instructorRequestDTO);
+
+        res.status(200).json(serviceResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * RESPONDE INSTRUCTOR REQUEST
+   */
+  route.post(
+    '/requests/:instructor_request_id/responde-request',
+    validate.respondeInstructorReq(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug(
+        '🔵 Calling /api/user-managment/instructors/requests/:instructor_request_id/responde-request endpoint with POST Method',
+      );
+      try {
+        const { instructor_request_id } = req.params;
+        const { is_allowed, message } = req.body;
+
+        const instructorServiceInstance = Container.get(InstructorService);
+
+        const serviceResponse = await instructorServiceInstance.respondeInstructorRequest(
+          parseInt(instructor_request_id),
+          is_allowed as boolean,
+          message as string,
+        );
+
+        res.status(200).json(serviceResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * GET INSTRUCTOR REQUESTS
+   */
+  route.get(
+    '/requests',
+    validate.getInstructorReqs(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/instructors/requests endpoint with GET Method');
+      try {
+        const { order, order_by } = req.query;
+
+        const instructorServiceInstance = Container.get(InstructorService);
+
+        const serviceResponse = await instructorServiceInstance.getInstructorRequests({
+          order: order as string,
+          order_by: order_by as string,
+        });
+
+        res.status(200).json(serviceResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * GET INSTRUCTOR REQUEST
+   */
+  route.get(
+    '/requests/:instructor_request_id',
+    validate.getInstructorReqs(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/instructors/requests/{id} endpoint with GET Method');
+      try {
+        const { instructor_request_id } = req.params;
+
+        const instructorServiceInstance = Container.get(InstructorService);
+
+        const serviceResponse = await instructorServiceInstance.getInstructorRequest(parseInt(instructor_request_id));
+
+        /**
+         * Check request as seen
+         */
+        await instructorServiceInstance.checkInstructorRequestAsSeen(parseInt(instructor_request_id));
+
+        res.status(200).json(serviceResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
   /**
    * SEARCH INSTRUCTOR
    */

@@ -84,3 +84,13 @@ ALTER TABLE skill
 ADD FOREIGN KEY (instructor_id) REFERENCES instructor(id) ON DELETE CASCADE;
 
 
+-- Instructor_request
+ALTER TABLE instructor_request
+ADD FOREIGN KEY (user_id) REFERENCES user(id);
+
+ALTER TABLE instructor_request
+ADD FOREIGN KEY (created_by) REFERENCES user(id);
+ALTER TABLE instructor_request
+ADD FOREIGN KEY (updated_by) REFERENCES user(id);
+ALTER TABLE instructor_request
+ADD FOREIGN KEY (deleted_by) REFERENCES user(id);

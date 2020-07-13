@@ -107,3 +107,17 @@ CREATE TABLE skill (
   instructor_id INT(8) NOT NULL,
   title VARCHAR(300)
 );
+
+
+CREATE TABLE instructor_request (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  user_id INT(8) NOT NULL,
+  message VARCHAR(300),
+  was_seen BOOLEAN DEFAULT FALSE,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  created_by INT,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  updated_by INT,
+  deleted_at DATETIME,
+  deleted_by INT
+);

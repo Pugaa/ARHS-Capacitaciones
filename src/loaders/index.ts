@@ -50,6 +50,10 @@ export default async ({ expressApp }: { expressApp: express.Application }) => {
     name: 'skillModel',
     model: require('../models/skill').default,
   };
+  const instructorRequestModel = {
+    name: 'instructorRequestModel',
+    model: require('../models/instructorRequest').default,
+  };
 
   await dependencyInjectorLoader({
     dbConnection: DBconnection,
@@ -63,6 +67,7 @@ export default async ({ expressApp }: { expressApp: express.Application }) => {
       rolePermissionModel,
       instructorModel,
       skillModel,
+      instructorRequestModel,
     ],
   });
   Logger.info('🟢 dependency injector loaded');

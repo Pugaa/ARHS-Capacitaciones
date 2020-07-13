@@ -3,7 +3,7 @@ import { celebrate, Joi, Segments } from 'celebrate';
 export default {
   getInstructors: () =>
     celebrate({
-      [Segments.BODY]: Joi.object().keys({
+      [Segments.QUERY]: Joi.object().keys({
         page: Joi.number().integer(),
         limit: Joi.number().integer(),
         order: Joi.string().pattern(new RegExp(/^(?:asc|desc)$/i)),
@@ -87,6 +87,36 @@ export default {
       }),
       [Segments.BODY]: Joi.object().keys({
         skill_ids: Joi.array().items(Joi.number()).required(),
+      }),
+    }),
+  sendInstructorReq: () =>
+    celebrate({
+      [Segments.BODY]: Joi.object().keys({
+        user_id: Joi.number().integer().required(),
+        message: Joi.string(),
+      }),
+    }),
+  getInstructorReqs: () =>
+    celebrate({
+      [Segments.QUERY]: Joi.object().keys({
+        order: Joi.string().pattern(new RegExp(/^(?:asc|desc)$/i)),
+        order_by: Joi.string(),
+      }),
+    }),
+  getInstructorReq: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        instructor_request_id: Joi.number().integer(),
+      }),
+    }),
+  respondeInstructorReq: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        instructor_request_id: Joi.number().integer(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        is_allowed: Joi.boolean().required(),
+        message: Joi.string().required(),
       }),
     }),
 };
