@@ -303,7 +303,7 @@ export default class InstructorService {
         include: [
           {
             association: 'user',
-            attributes: ['id', 'first_name', 'last_name', 'email'],
+            attributes: ['id', 'first_name', 'last_name', 'email', 'phone', 'job_title', 'department'],
           },
         ],
       };
@@ -331,7 +331,7 @@ export default class InstructorService {
         include: [
           {
             association: 'user',
-            attributes: ['id', 'first_name', 'last_name', 'email'],
+            attributes: ['id', 'first_name', 'last_name', 'email', 'phone', 'job_title', 'department'],
           },
         ],
       });
