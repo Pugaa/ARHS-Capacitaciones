@@ -12,11 +12,13 @@ import { Logger } from 'winston';
 import { IPaginationOrder } from '../types/apiRest';
 import { Op } from 'sequelize';
 import UtilsService from './utils';
+import { RoleStatic } from '../interfaces/IRolePermission';
 
 @Service()
 export default class InstructorService {
   constructor(
     @Inject('userModel') private userModel: UserStatic,
+    @Inject('roleModel') private roleModel: RoleStatic,
     @Inject('instructorModel') private instructorModel: InstructorStatic,
     @Inject('skillModel') private skillModel: SkillStatic,
     @Inject('instructorRequestModel') private instructorRequestModel: InstructorRequestStatic,
@@ -267,6 +269,23 @@ export default class InstructorService {
    */
   public async sendInstructorRequest(instructorReqDTO: IInstructorRequestDTO): Promise<any> {
     try {
+      /**
+       * Check if user is student
+       */
+      const { name: userRole } = await this.roleModel.findOne({
+        attributes: ['name'],
+        include: [
+          {
+            association: 'user',
+            where: { id: instructorReqDTO.user_id },
+            attributes: [],
+          },
+        ],
+      });
+      if (userRole !== 'STUDENT') {
+        throw new Error('you cannot send an instructor request');
+      }
+
       await this.instructorRequestModel.create({ ...instructorReqDTO });
       return { message: 'request sent' };
     } catch (error) {

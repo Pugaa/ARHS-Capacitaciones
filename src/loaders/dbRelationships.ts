@@ -40,8 +40,8 @@ export default async () => {
     /**
      *  1:M | Role User
      */
-    RoleModel.hasMany(UserModel, { foreignKey: 'role_id' });
-    UserModel.belongsTo(RoleModel);
+    RoleModel.hasMany(UserModel, { foreignKey: 'role_id', as: 'user' });
+    UserModel.belongsTo(RoleModel, { as: 'role' });
     /**
      *  1:M | Folder User
      */
