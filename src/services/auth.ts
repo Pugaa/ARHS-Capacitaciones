@@ -6,6 +6,7 @@ import config from '../config';
 import bcrypt from 'bcrypt';
 import { ILoger } from '../types/apiRest';
 import RolePermissionService from './rolePermission';
+import { Op } from 'sequelize';
 
 @Service()
 export default class AuthService {
@@ -20,9 +21,14 @@ export default class AuthService {
       const salt = await bcrypt.genSalt();
       const hashedPassword = await bcrypt.hash(userInputDTO.password, salt);
 
-      const userRecord = await this.userModel.create({
+      await this.userModel.create({
         ...userInputDTO,
         password: hashedPassword,
+      });
+
+      const userCreatedRecord = await this.userModel.findOne({
+        attributes: ['id', 'first_name', 'last_name', 'role_id'],
+        where: { [Op.and]: [{ email: userInputDTO.email }, { username: userInputDTO.username }] },
       });
 
       /**
@@ -31,12 +37,12 @@ export default class AuthService {
        */
 
       const newToken = this.generateToken({
-        id: userRecord.id as number,
-        name: `${userRecord.first_name} ${userRecord.last_name}`,
-        role: userRecord.role_id,
+        id: userCreatedRecord.id as number,
+        name: `${userCreatedRecord.first_name} ${userCreatedRecord.last_name}`,
+        role: userCreatedRecord.role_id,
       });
 
-      return { user: userRecord, ...newToken };
+      return { user: userCreatedRecord, ...newToken };
     } catch (e) {
       this.logger.error(`🔴 Sign Up error: ${e}`);
       throw e;
@@ -61,12 +67,10 @@ export default class AuthService {
       if (userRecord === null || userRecord === undefined) {
         throw new Error('email or username are not valid');
       }
-
       /**
        * Getting the data of the serched user
        */
       const { id: userId, first_name, last_name, role_id, password: hash } = userRecord;
-
       const isPasswordCorrect = await bcrypt.compare(password, hash);
       /**
        * Check if the password is correct.
@@ -75,19 +79,16 @@ export default class AuthService {
       if (!isPasswordCorrect) {
         throw new Error('password incorrect');
       }
-
       /**
        * Searching the role and permisses information
        */
       // const roleAndPermissionOfUser = await this.rolePermissionInstance.getRoleAndPermissions(role_id);
       const currentUser = await this.getCurrentUser(userId);
-
       const newToken = this.generateToken({
         id: userId,
         name: `${first_name} ${last_name}`,
         role: role_id,
       });
-
       return {
         ...newToken,
         current_user: currentUser,
@@ -124,7 +125,7 @@ export default class AuthService {
         attributes: ['id', 'first_name', 'last_name', 'email', 'username', 'is_active', 'photo'],
         include: [
           {
-            association: 'Role',
+            association: 'role',
             attributes: ['id', 'name'],
             include: [
               {
