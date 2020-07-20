@@ -94,3 +94,41 @@ ALTER TABLE instructor_request
 ADD FOREIGN KEY (updated_by) REFERENCES user(id);
 ALTER TABLE instructor_request
 ADD FOREIGN KEY (deleted_by) REFERENCES user(id);
+
+
+-- Course
+ALTER TABLE course
+ADD FOREIGN KEY (instructor_id) REFERENCES instructor(id);
+
+ALTER TABLE course
+ADD FOREIGN KEY (created_by) REFERENCES user(id);
+ALTER TABLE course
+ADD FOREIGN KEY (updated_by) REFERENCES user(id);
+ALTER TABLE course
+ADD FOREIGN KEY (deleted_by) REFERENCES user(id);
+
+
+-- Learning goal
+ALTER TABLE learning_goal
+ADD FOREIGN KEY (course_id) REFERENCES course(id);
+
+
+-- Required skill
+ALTER TABLE required_skill
+ADD FOREIGN KEY (course_id) REFERENCES course(id);
+
+
+-- category
+ALTER TABLE category
+ADD FOREIGN KEY (created_by) REFERENCES user(id);
+ALTER TABLE category
+ADD FOREIGN KEY (updated_by) REFERENCES user(id);
+ALTER TABLE category
+ADD FOREIGN KEY (deleted_by) REFERENCES user(id);
+
+
+-- Course Category
+ALTER TABLE course_category
+ADD FOREIGN KEY (course_id) REFERENCES course(id);
+ALTER TABLE course_category
+ADD FOREIGN KEY (category_id) REFERENCES category(id);

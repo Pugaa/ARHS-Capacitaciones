@@ -121,3 +121,54 @@ CREATE TABLE instructor_request (
   deleted_at DATETIME,
   deleted_by INT
 );
+
+
+CREATE TABLE course (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  instructor_id INT(8) NOT NULL,
+  title VARCHAR(128),
+  description VARCHAR(300),
+  thumbnail VARCHAR(300),
+  is_public BOOLEAN,
+  validated BOOLEAN DEFAULT FALSE,
+  type ENUM('face_to_face', 'public_online', 'private_online'),
+  reward_points  MEDIUMINT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  created_by INT,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  updated_by INT,
+  deleted_at DATETIME,
+  deleted_by INT
+);
+
+
+CREATE TABLE learning_goal (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  course_id INT(8) NOT NULL,
+  goal VARCHAR(300)
+);
+
+
+CREATE TABLE required_skill (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  course_id INT(8) NOT NULL,
+  requirement VARCHAR(300)
+);
+
+
+CREATE TABLE category (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  category VARCHAR(128),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  created_by INT,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  updated_by INT,
+  deleted_at DATETIME,
+  deleted_by INT
+);
+
+
+CREATE TABLE course_category (
+  course_id INT(8) NOT NULL,
+  category_id INT(8) NOT NULL
+);
