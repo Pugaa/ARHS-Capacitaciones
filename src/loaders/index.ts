@@ -14,6 +14,9 @@ export default async ({ expressApp }: { expressApp: express.Application }) => {
   await expressLoader({ app: expressApp });
   Logger.info('🟢 Express loaded');
 
+  /**
+   * DB Models
+   */
   const userModel = {
     name: 'userModel',
     model: require('../models/user').default,
@@ -54,6 +57,26 @@ export default async ({ expressApp }: { expressApp: express.Application }) => {
     name: 'instructorRequestModel',
     model: require('../models/instructorRequest').default,
   };
+  const courseModel = {
+    name: 'courseModel',
+    model: require('../models/course').default,
+  };
+  const learningGoalModel = {
+    name: 'learningGoalModel',
+    model: require('../models/learningGoal').default,
+  };
+  const requiredSkillModel = {
+    name: 'requiredSkillModel',
+    model: require('../models/requiredSkill').default,
+  };
+  const categoryModel = {
+    name: 'categoryModel',
+    model: require('../models/category').default,
+  };
+  const courseCategoryModel = {
+    name: 'courseCategoryModel',
+    model: require('../models/courseCategory').default,
+  };
 
   await dependencyInjectorLoader({
     dbConnection: DBconnection,
@@ -68,6 +91,11 @@ export default async ({ expressApp }: { expressApp: express.Application }) => {
       instructorModel,
       skillModel,
       instructorRequestModel,
+      courseModel,
+      learningGoalModel,
+      requiredSkillModel,
+      categoryModel,
+      courseCategoryModel,
     ],
   });
   Logger.info('🟢 dependency injector loaded');

@@ -5,6 +5,13 @@ import { UserStatic, InstructorStatic, SkillStatic, User, InstructorRequestStati
 import { GroupStatic, UserGroupStatic } from '../interfaces/IGroup';
 import { RoleStatic, PermissionStatic, RolePermissionStatic } from '../interfaces/IRolePermission';
 import { FolderStatic } from '../interfaces/IFolder';
+import {
+  CourseStatic,
+  LearningGoalStatic,
+  RequiredSkillStatic,
+  CategoryStatic,
+  CourseCategoryStatic,
+} from '../interfaces/ICourse';
 
 export default async () => {
   try {
@@ -18,6 +25,11 @@ export default async () => {
     const InstructorModel: InstructorStatic = Container.get('instructorModel');
     const SkillModel: SkillStatic = Container.get('skillModel');
     const InstructorRequestModel: InstructorRequestStatic = Container.get('instructorRequestModel');
+    const CourseModel: CourseStatic = Container.get('courseModel');
+    const LearningGoalModel: LearningGoalStatic = Container.get('learningGoalModel');
+    const RequiredSkillModel: RequiredSkillStatic = Container.get('requiredSkillModel');
+    const CategoryModel: CategoryStatic = Container.get('categoryModel');
+    const CourseCategoryModel: CourseCategoryStatic = Container.get('courseCategoryModel');
 
     /**
      * N:M | User Group
@@ -62,6 +74,30 @@ export default async () => {
      */
     UserModel.hasMany(InstructorRequestModel, { foreignKey: 'user_id', as: 'instructor_requests' });
     InstructorRequestModel.belongsTo(UserModel, { as: 'user' });
+    /**
+     *  1:M | Instructor Course
+     */
+    InstructorModel.hasMany(CourseModel, { foreignKey: 'instructor_id', as: 'courses' });
+    CourseModel.belongsTo(InstructorModel, { as: 'instructor' });
+    /**
+     *  1:M | Course LearningGoal
+     */
+    CourseModel.hasMany(LearningGoalModel, { foreignKey: 'course_id', as: 'learning_goals' });
+    LearningGoalModel.belongsTo(CourseModel, { as: 'course' });
+    /**
+     *  1:M | Course RequiredSkill
+     */
+    CourseModel.hasMany(RequiredSkillModel, { foreignKey: 'course_id', as: 'required_skills' });
+    RequiredSkillModel.belongsTo(CourseModel, { as: 'course' });
+    /**
+     * N:M | Course Category
+     */
+    CourseModel.belongsToMany(CategoryModel, {
+      through: CourseCategoryModel,
+      foreignKey: 'course_id',
+      as: 'categories',
+    });
+    CategoryModel.belongsToMany(CourseModel, { through: UserGroupModel, foreignKey: 'category_id', as: 'courses' });
   } catch (e) {
     LoggerInstance.error('🔴 Error on db Relationships loader: %o', e);
     throw e;
