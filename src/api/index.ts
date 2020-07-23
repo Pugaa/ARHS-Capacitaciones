@@ -4,6 +4,7 @@ import user from './routes/user';
 import folder from './routes/folder';
 import group from './routes/group';
 import instructor from './routes/instructor';
+import course from './routes/course';
 
 // guaranteed to get dependencies
 export default () => {
@@ -13,6 +14,7 @@ export default () => {
   folder(app);
   group(app);
   instructor(app);
+  course(app);
 
   return app;
 };

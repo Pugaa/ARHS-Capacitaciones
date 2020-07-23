@@ -97,7 +97,11 @@ export default async () => {
       foreignKey: 'course_id',
       as: 'categories',
     });
-    CategoryModel.belongsToMany(CourseModel, { through: UserGroupModel, foreignKey: 'category_id', as: 'courses' });
+    CategoryModel.belongsToMany(CourseModel, {
+      through: CourseCategoryModel,
+      foreignKey: 'category_id',
+      as: 'courses',
+    });
   } catch (e) {
     LoggerInstance.error('🔴 Error on db Relationships loader: %o', e);
     throw e;

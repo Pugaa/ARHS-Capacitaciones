@@ -13,12 +13,12 @@ export interface ICourse {
   reward_points: number;
 }
 export interface ICourseDTO {
-  id?: number;
+  // id?: number;
   title: string;
   description: string;
-  thumbnail: string;
-  is_public: boolean;
-  validated: boolean;
+  thumbnail?: string;
+  is_public?: boolean;
+  validated?: boolean;
   type: number;
   reward_points: number;
 }
@@ -34,8 +34,8 @@ export interface ILearningGoal {
   goal: string;
 }
 export interface ILearningGoalDTO {
-  id?: number;
-  course_id: number;
+  // id?: number;
+  // course_id?: number;
   goal: string;
 }
 export interface ILearningGoalModel extends Model<ILearningGoal>, ILearningGoal {}
@@ -50,8 +50,8 @@ export interface IRequiredSkill {
   goal: string;
 }
 export interface IRequiredSkillDTO {
-  id?: number;
-  course_id: number;
+  // id?: number;
+  // course_id: number;
   requirement: string;
 }
 export interface IRequiredSkillModel extends Model<IRequiredSkill>, IRequiredSkill {}
@@ -88,3 +88,11 @@ export interface ICourseCategoryModel extends Model<ICourseCategory>, ICourseCat
 export type CourseCategoryStatic = typeof Model & {
   new (values?: any, options?: BuildOptions): ICourseCategoryModel;
 };
+
+// export interface ICreateCourse {
+//   instructor_id: number;
+//   course: ICourseDTO;
+//   learning_goals?: Array<ILearningGoalDTO>;
+//   required_skills?: Array<IRequiredSkillDTO>;
+//   categories?: Array<number>;
+// }

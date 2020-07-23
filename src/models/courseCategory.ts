@@ -6,6 +6,12 @@ export default function UserFactory(sequelize: Sequelize): CourseCategoryStatic 
     'CourseCategory',
     {
       // attributes
+      id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+        unique: true,
+      },
       course_id: {
         type: DataTypes.INTEGER,
       },
@@ -15,7 +21,7 @@ export default function UserFactory(sequelize: Sequelize): CourseCategoryStatic 
     },
     {
       // options
-      timestamps: true,
+      timestamps: false,
       underscored: true,
       tableName: 'course_category',
     },

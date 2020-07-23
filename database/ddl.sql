@@ -169,6 +169,7 @@ CREATE TABLE category (
 
 
 CREATE TABLE course_category (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
   course_id INT(8) NOT NULL,
   category_id INT(8) NOT NULL
 );

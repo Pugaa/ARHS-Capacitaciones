@@ -9,6 +9,7 @@ export default function UserFactory(sequelize: Sequelize): CourseStatic {
       id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
+        autoIncrement: true,
         unique: true,
       },
       instructor_id: {
@@ -25,9 +26,11 @@ export default function UserFactory(sequelize: Sequelize): CourseStatic {
       },
       is_public: {
         type: DataTypes.BOOLEAN,
+        defaultValue: false,
       },
       validated: {
         type: DataTypes.BOOLEAN,
+        defaultValue: false,
       },
       type: {
         type: DataTypes.ENUM('face_to_face', 'public_online', 'private_online'),
