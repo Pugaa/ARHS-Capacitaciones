@@ -27,6 +27,34 @@ export default class CourseService {
     try {
       const coursesRecord = await this.courseModel.findAll({
         attributes: {
+          exclude: ['createdAt', 'updatedAt', 'deletedAt', 'instructorId', 'instructor_id'],
+        },
+        include: [
+          {
+            association: 'instructor',
+            attributes: ['id'],
+            include: [
+              {
+                association: 'user',
+                attributes: ['id', 'first_name', 'last_name'],
+              },
+            ],
+          },
+        ],
+      });
+      return { data: coursesRecord };
+    } catch (error) {
+      this.logger.error(`🔴 getCourses error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * GET COURSE
+   */
+  public async getCourse(): Promise<any> {
+    try {
+      const coursesRecord = await this.courseModel.findOne({
+        attributes: {
           exclude: ['createdAt', 'updatedAt', 'deletedAt', 'instructorId'],
         },
         include: [
@@ -58,17 +86,6 @@ export default class CourseService {
         ],
       });
       return { data: coursesRecord };
-    } catch (error) {
-      this.logger.error(`🔴 getCourses error: %o`, error);
-      throw error;
-    }
-  }
-  /**
-   * GET COURSE
-   */
-  public async getCourse(): Promise<any> {
-    try {
-      return { message: 'TO DO' };
     } catch (error) {
       this.logger.error(`🔴 getCourse error: %o`, error);
       throw error;
