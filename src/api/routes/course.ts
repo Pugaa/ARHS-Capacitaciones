@@ -4,7 +4,8 @@ import { Logger } from 'winston';
 import CourseService from '../../services/course';
 import validate from '../validations/course';
 import passport from 'passport';
-import { ICourseDTO } from '../../interfaces/ICourse';
+import middleware from '../middlewares';
+import config from '../../config';
 
 const route = Router();
 
@@ -12,7 +13,7 @@ export default (app: Router) => {
   app.use('/course-managment/courses', route);
 
   /**
-   * SEND INSTRUCTOR REQUEST
+   * CREATE COURSE BASIC INFORMATION
    */
   route.post('', validate.createCourse(), passport.authenticate('jwt', { session: false }), async (req, res, next) => {
     const logger: Logger = Container.get('logger');
@@ -50,4 +51,26 @@ export default (app: Router) => {
       return next(error);
     }
   });
+  /**
+   * UPLOAD COURSE THUMBNAIL
+   */
+  route.post(
+    '/upload-thumbnail',
+    passport.authenticate('jwt', { session: false }),
+    middleware.uploadFile.CourseThumbnail,
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      try {
+        const localFilePath: string = req.file.path;
+        const path = localFilePath.match(/(\/public.*)/i);
+        if (path) {
+          const filePath = config.hostName + ':' + config.port + path[0];
+          res.status(200).json({ path: filePath, message: 'image uploaded successfully' });
+        }
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
 };

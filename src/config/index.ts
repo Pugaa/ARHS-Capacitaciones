@@ -13,6 +13,7 @@ if (envFound.error) {
 
 export default {
   port: parseInt(process.env.PORT || '3000'),
+  hostName: process.env.HOST_NAME || 'http://localhost',
   /**
    * Logs configs
    */
