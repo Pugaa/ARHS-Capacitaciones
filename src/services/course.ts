@@ -51,9 +51,10 @@ export default class CourseService {
   /**
    * GET COURSE
    */
-  public async getCourse(): Promise<any> {
+  public async getCourse(courseId: number): Promise<any> {
     try {
       const coursesRecord = await this.courseModel.findOne({
+        where: { id: courseId },
         attributes: {
           exclude: ['createdAt', 'updatedAt', 'deletedAt', 'instructorId'],
         },

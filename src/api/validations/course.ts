@@ -23,6 +23,8 @@ export default {
     }),
   getCourse: () =>
     celebrate({
-      [Segments.BODY]: Joi.object().keys({}),
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
+      }),
     }),
 };
