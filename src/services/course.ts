@@ -25,7 +25,39 @@ export default class CourseService {
    */
   public async getCourses(): Promise<any> {
     try {
-      return { message: 'TO DO' };
+      const coursesRecord = await this.courseModel.findAll({
+        attributes: {
+          exclude: ['createdAt', 'updatedAt', 'deletedAt', 'instructorId'],
+        },
+        include: [
+          {
+            association: 'instructor',
+            attributes: ['id'],
+            include: [
+              {
+                association: 'user',
+                attributes: ['id', 'first_name', 'last_name'],
+              },
+            ],
+          },
+          {
+            association: 'learning_goals',
+            attributes: ['id', 'goal'],
+          },
+          {
+            association: 'required_skills',
+            attributes: ['id', 'requirement'],
+          },
+          {
+            association: 'categories',
+            attributes: ['id', 'category'],
+            through: {
+              attributes: [],
+            },
+          },
+        ],
+      });
+      return { data: coursesRecord };
     } catch (error) {
       this.logger.error(`🔴 getCourses error: %o`, error);
       throw error;

@@ -73,4 +73,21 @@ export default (app: Router) => {
       }
     },
   );
+  /**
+   * GET COURSES
+   */
+  route.get('', validate.createCourse(), passport.authenticate('jwt', { session: false }), async (req, res, next) => {
+    const logger: Logger = Container.get('logger');
+    logger.debug('🔵 Calling /api/course-managment/courses endpoint with GET Method');
+    try {
+      const courseServiceInstance = Container.get(CourseService);
+
+      const coursesRecord = await courseServiceInstance.getCourses();
+
+      res.status(200).json(coursesRecord);
+    } catch (error) {
+      logger.error(`🔴 Error: %o`, error);
+      return next(error);
+    }
+  });
 };
