@@ -80,9 +80,16 @@ export default (app: Router) => {
     const logger: Logger = Container.get('logger');
     logger.debug('🔵 Calling /api/course-managment/courses endpoint with GET Method');
     try {
+      const { order, order_by, page, limit } = req.query;
+
       const courseServiceInstance = Container.get(CourseService);
 
-      const coursesRecord = await courseServiceInstance.getCourses();
+      const coursesRecord = await courseServiceInstance.getCourses({
+        order: order as string,
+        order_by: order_by as string,
+        page: parseInt(page as string),
+        limit: parseInt(limit as string),
+      });
 
       res.status(200).json(coursesRecord);
     } catch (error) {

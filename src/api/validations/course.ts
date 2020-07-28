@@ -19,7 +19,12 @@ export default {
     }),
   getCourses: () =>
     celebrate({
-      [Segments.BODY]: Joi.object().keys({}),
+      [Segments.QUERY]: {
+        page: Joi.number().integer(),
+        limit: Joi.number().integer(),
+        order: Joi.string().pattern(new RegExp(/^(?:asc|desc)$/i)),
+        order_by: Joi.string(),
+      },
     }),
   getCourse: () =>
     celebrate({
