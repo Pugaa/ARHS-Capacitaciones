@@ -2,6 +2,8 @@
 # dependencies
 /node_modules
 
+/src/public/course/-thumbnails
+
 # misc
 .DS_Store
 .env

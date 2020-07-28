@@ -129,6 +129,7 @@ CREATE TABLE course (
   title VARCHAR(128),
   description VARCHAR(300),
   thumbnail VARCHAR(300),
+  cost DOUBLE,
   is_public BOOLEAN,
   validated BOOLEAN DEFAULT FALSE,
   type ENUM('face_to_face', 'public_online', 'private_online'),

@@ -8,6 +8,7 @@ export default {
           title: Joi.string().required(),
           description: Joi.string(),
           thumbnail: Joi.string(),
+          cost: Joi.number(),
           type: Joi.string().required(),
           instructor_id: Joi.number().integer().required(),
           reward_points: Joi.number().integer().required(),

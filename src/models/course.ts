@@ -24,6 +24,9 @@ export default function UserFactory(sequelize: Sequelize): CourseStatic {
       thumbnail: {
         type: DataTypes.STRING,
       },
+      cost: {
+        type: DataTypes.DOUBLE,
+      },
       is_public: {
         type: DataTypes.BOOLEAN,
         defaultValue: false,

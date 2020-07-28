@@ -7,6 +7,7 @@ export interface ICourse {
   title: string;
   description: string;
   thumbnail: string;
+  cost?: number;
   is_public: boolean;
   validated: boolean;
   type: number;
@@ -19,6 +20,7 @@ export interface ICourseDTO {
   thumbnail?: string;
   is_public?: boolean;
   validated?: boolean;
+  cost?: number;
   type: number;
   reward_points: number;
 }
