@@ -33,6 +33,18 @@ export default {
         course_id: Joi.string(),
       }),
     }),
+  searchCourse: () =>
+    celebrate({
+      [Segments.QUERY]: {
+        q: Joi.string()
+          .pattern(new RegExp(/[a-zA-Z0-9\sÁ-ú]/i))
+          .required(),
+        search_limit: Joi.number().integer().required(),
+        search_by: Joi.string()
+          .pattern(new RegExp(/^\w+(?:,\w+)*$/i))
+          .required(),
+      },
+    }),
   createCategory: () =>
     celebrate({
       [Segments.BODY]: Joi.object().keys({

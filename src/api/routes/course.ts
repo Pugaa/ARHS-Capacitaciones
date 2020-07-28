@@ -209,6 +209,35 @@ export default (app: Router) => {
     }
   });
   /**
+   * SEARCH COURSE
+   */
+  route.get(
+    '/search',
+    validate.searchCourse(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/course-managment/courses/search endpoint with GET Method');
+      try {
+        const { q, search_limit, search_by } = req.query;
+        const searchBy: Array<string> = (search_by as string).split(',');
+
+        const courseServiceInstance = Container.get(CourseService);
+
+        const searchResult = await courseServiceInstance.searchCourse(
+          q as string,
+          parseInt(search_limit as string),
+          searchBy,
+        );
+
+        res.status(200).json(searchResult);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * GET COURSE
    */
   route.get(

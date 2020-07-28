@@ -11,6 +11,7 @@ import {
   CategoryStatic,
   ICategoryDTO,
 } from '../interfaces/ICourse';
+import { Op } from 'sequelize';
 
 @Service()
 export default class CourseService {
@@ -167,6 +168,47 @@ export default class CourseService {
       return { newCourseId: id, message: 'course created successfully' };
     } catch (error) {
       this.logger.error(`🔴 createCourse error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * SEARCH COURSE
+   */
+  public async searchCourse(query: string, searchLimit: number, searchBy: Array<string>): Promise<any> {
+    try {
+      const searchResultsRecord = await this.courseModel.findAll({
+        attributes: {
+          exclude: ['createdAt', 'updatedAt', 'deletedAt', 'instructorId', 'instructor_id'],
+        },
+        include: [
+          {
+            association: 'instructor',
+            attributes: ['id'],
+            include: [
+              {
+                association: 'user',
+                attributes: ['id', 'first_name', 'last_name'],
+              },
+            ],
+          },
+        ],
+        where: {
+          [Op.and]: [
+            {
+              [Op.or]: searchBy.map((el: any) => {
+                return {
+                  [`${el}`]: {
+                    [Op.like]: `%${query}%`,
+                  },
+                };
+              }),
+            },
+          ],
+        },
+      });
+      return { data: searchResultsRecord };
+    } catch (error) {
+      this.logger.error(`🔴 searchCourse error: %o`, error);
       throw error;
     }
   }
