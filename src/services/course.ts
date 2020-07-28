@@ -203,7 +203,7 @@ export default class CourseService {
    */
   public async createCategory(categoryDTO: ICategoryDTO): Promise<any> {
     try {
-      const newCategoryRecord = await this.categoryModel.create({ ...categoryDTO });
+      const newCategoryRecord = await this.categoryModel.create({ ...categoryDTO }, { isNewRecord: true });
       return { newCategory: newCategoryRecord, message: 'category created successfully' };
     } catch (error) {
       this.logger.error(`🔴 createCategory error: %o`, error);
@@ -227,7 +227,7 @@ export default class CourseService {
    */
   public async getCategories(): Promise<any> {
     try {
-      const categoriesRecord = await this.categoryModel.findAll();
+      const categoriesRecord = await this.categoryModel.findAll({ attributes: ['id', 'category'] });
       return { data: categoriesRecord };
     } catch (error) {
       this.logger.error(`🔴 getCategories error: %o`, error);

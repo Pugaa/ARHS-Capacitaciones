@@ -13,8 +13,8 @@ export default function UserFactory(sequelize: Sequelize): CategoryStatic {
         autoIncrement: true,
       },
       category: {
-        type: DataTypes.STRING,
         unique: true,
+        type: DataTypes.STRING,
       },
     },
     {

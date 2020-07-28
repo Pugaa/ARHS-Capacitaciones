@@ -60,4 +60,5 @@ export default {
         category_id: Joi.string(),
       }),
     }),
+  // getCategories: () => celebrate({}),
 };
