@@ -121,4 +121,115 @@ export default (app: Router) => {
       }
     },
   );
+  /**
+   * CREATE CATEGORY
+   */
+  route.post(
+    '/categories',
+    validate.createCategory(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/course-managment/courses/categories endpoint with POST Method');
+      try {
+        const categoryDTO = req.body;
+
+        const courseServiceInstance = Container.get(CourseService);
+
+        const serviceResponse = await courseServiceInstance.createCategory(categoryDTO);
+
+        res.status(200).json(serviceResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * UPDATE CATEGORY
+   */
+  route.put(
+    '/categories/:category_id',
+    validate.updateCategory(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/course-managment/courses/categories/:id endpoint with PUT Method');
+      try {
+        const { category_id } = req.params;
+        const categoryDTO = req.body;
+        const courseServiceInstance = Container.get(CourseService);
+
+        const serviceResponse = await courseServiceInstance.updateCategory(parseInt(category_id), categoryDTO);
+
+        res.status(200).json(serviceResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * DELETE CATEGORY
+   */
+  route.delete(
+    '/categories/:category_id',
+    validate.deleteCategory(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/course-managment/courses/categories/:id endpoint with DELETE Method');
+      try {
+        const { category_id } = req.params;
+        const courseServiceInstance = Container.get(CourseService);
+
+        const serviceResponse = await courseServiceInstance.deleteCategory(parseInt(category_id));
+
+        res.status(200).json(serviceResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * GET CATEGORIES
+   */
+  route.get('/categories', passport.authenticate('jwt', { session: false }), async (req, res, next) => {
+    const logger: Logger = Container.get('logger');
+    logger.debug('🔵 Calling /api/course-managment/courses/categories endpoint with GET Method');
+    try {
+      const courseServiceInstance = Container.get(CourseService);
+
+      const serviceResponse = await courseServiceInstance.getCategories();
+
+      res.status(200).json(serviceResponse);
+    } catch (error) {
+      logger.error(`🔴 Error: %o`, error);
+      return next(error);
+    }
+  });
+  /**
+   * GET CATEGORY
+   */
+  route.get(
+    '/categories/:category_id',
+    validate.getCategory(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/course-managment/courses/categories/:id endpoint with GET Method');
+      try {
+        const { category_id } = req.params;
+        const courseServiceInstance = Container.get(CourseService);
+
+        const serviceResponse = await courseServiceInstance.getCategory(parseInt(category_id));
+
+        res.status(200).json(serviceResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
 };

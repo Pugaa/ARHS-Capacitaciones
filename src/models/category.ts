@@ -10,9 +10,11 @@ export default function UserFactory(sequelize: Sequelize): CategoryStatic {
         type: DataTypes.INTEGER,
         primaryKey: true,
         unique: true,
+        autoIncrement: true,
       },
       category: {
         type: DataTypes.STRING,
+        unique: true,
       },
     },
     {

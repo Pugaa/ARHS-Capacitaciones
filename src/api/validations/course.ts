@@ -33,4 +33,31 @@ export default {
         course_id: Joi.string(),
       }),
     }),
+  createCategory: () =>
+    celebrate({
+      [Segments.BODY]: Joi.object().keys({
+        category: Joi.string().required(),
+      }),
+    }),
+  updateCategory: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        category_id: Joi.string(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        category: Joi.string(),
+      }),
+    }),
+  deleteCategory: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        category_id: Joi.string(),
+      }),
+    }),
+  getCategory: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        category_id: Joi.string(),
+      }),
+    }),
 };

@@ -8,6 +8,8 @@ import {
   LearningGoalStatic,
   RequiredSkillStatic,
   CourseCategoryStatic,
+  CategoryStatic,
+  ICategoryDTO,
 } from '../interfaces/ICourse';
 
 @Service()
@@ -16,6 +18,7 @@ export default class CourseService {
     @Inject('courseModel') private courseModel: CourseStatic,
     @Inject('learningGoalModel') private learningGoalModel: LearningGoalStatic,
     @Inject('requiredSkillModel') private requiredSkillModel: RequiredSkillStatic,
+    @Inject('categoryModel') private categoryModel: CategoryStatic,
     @Inject('courseCategoryModel') private courseCategoryModel: CourseCategoryStatic,
     @Inject('logger') private logger: Logger,
     private utilsServiceInstance = Container.get(UtilsService),
@@ -192,6 +195,66 @@ export default class CourseService {
       return { message: 'required skills created successfully' };
     } catch (error) {
       this.logger.error(`🔴 createRequiredSkills error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * CREATE CATEGORY
+   */
+  public async createCategory(categoryDTO: ICategoryDTO): Promise<any> {
+    try {
+      const newCategoryRecord = await this.categoryModel.create({ ...categoryDTO });
+      return { newCategory: newCategoryRecord, message: 'category created successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 createCategory error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * UPDATE CATEGORY
+   */
+  public async updateCategory(categoryId: number, categoryDTO: ICategoryDTO): Promise<any> {
+    try {
+      const updatedCategoryRecord = await this.categoryModel.update({ ...categoryDTO }, { where: { id: categoryId } });
+      return { updatedCategory: updatedCategoryRecord, message: 'category updated successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 updateCategory error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * GET CATEGORIES
+   */
+  public async getCategories(): Promise<any> {
+    try {
+      const categoriesRecord = await this.categoryModel.findAll();
+      return { data: categoriesRecord };
+    } catch (error) {
+      this.logger.error(`🔴 getCategories error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * GET CATEGORY
+   */
+  public async getCategory(categoryId: number): Promise<any> {
+    try {
+      const categoryRecord = await this.categoryModel.findByPk(categoryId);
+      return { data: categoryRecord };
+    } catch (error) {
+      this.logger.error(`🔴 getCategories error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * DELETE CATEGORY
+   */
+  public async deleteCategory(categoryId: number): Promise<any> {
+    try {
+      await this.categoryModel.destroy({ where: { id: categoryId } });
+      return { message: 'category deleted successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 deleteCategory error: %o`, error);
       throw error;
     }
   }
