@@ -33,6 +33,69 @@ export default {
         course_id: Joi.string(),
       }),
     }),
+  updateCourse: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        title: Joi.string(),
+        description: Joi.string(),
+        thumbnail: Joi.string(),
+        cost: Joi.number(),
+        type: Joi.string(),
+        instructor_id: Joi.number().integer(),
+        reward_points: Joi.number().integer(),
+      }),
+    }),
+  createCourseLearningGoal: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        goal: Joi.string().required(),
+      }),
+    }),
+  createCourseRequiredSkill: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        requirement: Joi.string().required(),
+      }),
+    }),
+  assignCourseCategory: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        category_id: Joi.number().required(),
+      }),
+    }),
+  unassignCourseCategory: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.number(),
+        category_id: Joi.number(),
+      }),
+    }),
+  deleteCourseLearningGoal: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
+        learning_goal_id: Joi.string(),
+      }),
+    }),
+  deleteCourseRequiredSkill: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
+        required_skill_id: Joi.string(),
+      }),
+    }),
   searchCourse: () =>
     celebrate({
       [Segments.QUERY]: {

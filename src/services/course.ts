@@ -10,6 +10,7 @@ import {
   CourseCategoryStatic,
   CategoryStatic,
   ICategoryDTO,
+  ILearningGoal,
 } from '../interfaces/ICourse';
 import { Op } from 'sequelize';
 
@@ -172,6 +173,19 @@ export default class CourseService {
     }
   }
   /**
+   * UPDATE COURSE
+   */
+  public async updateCourse(courseId: number, courseDTO: ICourseDTO): Promise<any> {
+    try {
+      await this.courseModel.update({ ...courseDTO }, { where: { id: courseId } });
+
+      return { message: 'course updated successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 updateCourse error: %o`, error);
+      throw error;
+    }
+  }
+  /**
    * SEARCH COURSE
    */
   public async searchCourse(query: string, searchLimit: number, searchBy: Array<string>): Promise<any> {
@@ -213,7 +227,7 @@ export default class CourseService {
     }
   }
   /**
-   * CREATE LEARNING GOALS
+   * CREATE COURSE LEARNING GOALS
    */
   public async createLearningGoals(courseId: number, goals: Array<string>): Promise<any> {
     try {
@@ -223,6 +237,30 @@ export default class CourseService {
       return { message: 'learning goals created successfully' };
     } catch (error) {
       this.logger.error(`🔴 createLearningGoals error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * CREATE COURSE LEARNING GOAL
+   */
+  public async createLearningGoal(courseId: number, goal: string): Promise<any> {
+    try {
+      await this.learningGoalModel.create({ course_id: courseId, goal });
+      return { message: 'learning goal created successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 createLearningGoal error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * DELETE COURSE LEARNING GOAL
+   */
+  public async deleteLearningGoal(courseId: number, goalId: number): Promise<any> {
+    try {
+      await this.learningGoalModel.destroy({ where: { [Op.and]: [{ id: goalId }, { course_id: courseId }] } });
+      return { message: 'learning goal deleted successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 deleteLearningGoal error: %o`, error);
       throw error;
     }
   }
@@ -237,6 +275,64 @@ export default class CourseService {
       return { message: 'required skills created successfully' };
     } catch (error) {
       this.logger.error(`🔴 createRequiredSkills error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * CREATE REQUIRED SKILLS
+   */
+  public async createRequiredSkill(courseId: number, skill: string): Promise<any> {
+    try {
+      await this.requiredSkillModel.create({ course_id: courseId, requirement: skill });
+
+      return { message: 'required skill created successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 createRequiredSkills error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * ASSIGN COURSE CATEGORY
+   */
+  public async assignCourseCategory(courseId: number, categoryId: number): Promise<any> {
+    try {
+      const alreadyExist: Array<any> = await this.courseCategoryModel.findAll({
+        where: { [Op.and]: [{ course_id: courseId }, { category_id: categoryId }] },
+      });
+
+      if (alreadyExist.length === 0) {
+        await this.courseCategoryModel.create({ course_id: courseId, category_id: categoryId });
+        return { message: 'category assigned successfully' };
+      }
+      throw new Error('category already assigned');
+    } catch (error) {
+      this.logger.error(`🔴 assignCourseCategory error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * UNASSIGN COURSE CATEGORY
+   */
+  public async unassignCourseCategory(courseId: number, categoryId: number): Promise<any> {
+    try {
+      await this.courseCategoryModel.destroy({
+        where: { [Op.and]: [{ course_id: courseId }, { category_id: categoryId }] },
+      });
+      return { message: 'category unassigned successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 unassignCourseCategory error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * DELETE COURSE REQUIRED SKILL
+   */
+  public async deleteRequiredSkill(courseId: number, skillId: number): Promise<any> {
+    try {
+      await this.requiredSkillModel.destroy({ where: { [Op.and]: [{ id: skillId }, { course_id: courseId }] } });
+      return { message: 'required skill deleted successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 deleteRequiredSkill error: %o`, error);
       throw error;
     }
   }
