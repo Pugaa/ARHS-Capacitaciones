@@ -127,7 +127,7 @@ CREATE TABLE course (
   id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
   instructor_id INT(8) NOT NULL,
   title VARCHAR(128),
-  description VARCHAR(300),
+  description VARCHAR(1000),
   thumbnail VARCHAR(300),
   cost DOUBLE,
   is_public BOOLEAN,
