@@ -28,6 +28,7 @@ export default {
         filter: Joi.string().pattern(new RegExp(/^(?:category|instructor|date-range|status)$/i)),
         category_id: Joi.string(),
         instructor_id: Joi.string(),
+        published: Joi.boolean(),
         date_in: Joi.string(),
         date_out: Joi.string(),
       },

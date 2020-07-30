@@ -191,7 +191,18 @@ export default (app: Router) => {
     const logger: Logger = Container.get('logger');
     logger.debug('🔵 Calling /api/course-managment/courses endpoint with GET Method');
     try {
-      const { order, order_by, page, limit, filter, category_id, instructor_id, date_in, date_out } = req.query;
+      const {
+        order,
+        order_by,
+        page,
+        limit,
+        filter,
+        category_id,
+        instructor_id,
+        published,
+        date_in,
+        date_out,
+      } = req.query;
 
       const courseServiceInstance = Container.get(CourseService);
 
@@ -203,6 +214,7 @@ export default (app: Router) => {
         filter: filter as string,
         category_id: parseInt(category_id as string),
         instructor_id: parseInt(instructor_id as string),
+        published: Boolean(published),
         date_in: new Date(date_in as string),
         date_out: new Date(date_out as string),
       });

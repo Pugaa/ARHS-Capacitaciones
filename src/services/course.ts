@@ -18,6 +18,7 @@ interface ICourseFilter {
   filter?: string;
   category_id?: number;
   instructor_id?: number;
+  published?: boolean;
   date_in?: Date;
   date_out?: Date;
 }
@@ -38,7 +39,7 @@ export default class CourseService {
    */
   public async getCourses(options: IPaginationOrder & ICourseFilter): Promise<any> {
     try {
-      const petitionPayload: any = {
+      let petitionPayload: any = {
         attributes: {
           exclude: ['createdAt', 'updatedAt', 'deletedAt', 'instructorId', 'instructor_id'],
         },
@@ -75,6 +76,15 @@ export default class CourseService {
             petitionPayload.include[0] = {
               ...petitionPayload.include[0],
               where: { id: [options.instructor_id] },
+            };
+          }
+          break;
+        }
+        case 'status': {
+          if (options.published) {
+            petitionPayload = {
+              ...petitionPayload,
+              where: { is_public: [options.published] },
             };
           }
           break;
