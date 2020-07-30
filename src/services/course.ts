@@ -59,15 +59,28 @@ export default class CourseService {
       /**
        * Adding filter
        */
-      if (options.filter === 'category' && options.category_id) {
-        console.log('🦄');
-
-        petitionPayload.include.push({
-          association: 'categories',
-          attributes: [],
-          where: { id: [options.category_id] },
-        });
+      switch (options.filter) {
+        case 'category': {
+          if (options.category_id) {
+            petitionPayload.include.push({
+              association: 'categories',
+              attributes: [],
+              where: { id: [options.category_id] },
+            });
+          }
+          break;
+        }
+        case 'instructor': {
+          if (options.instructor_id) {
+            petitionPayload.include[0] = {
+              ...petitionPayload.include[0],
+              where: { id: [options.instructor_id] },
+            };
+          }
+          break;
+        }
       }
+
       /**
        * Adding order params
        */
