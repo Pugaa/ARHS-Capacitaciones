@@ -129,11 +129,11 @@ export default class CourseService {
         include: [
           {
             association: 'instructor',
-            attributes: ['id'],
+            attributes: ['id', 'description'],
             include: [
               {
                 association: 'user',
-                attributes: ['id', 'first_name', 'last_name'],
+                attributes: ['id', 'first_name', 'last_name', 'photo', 'job_title'],
               },
             ],
           },
