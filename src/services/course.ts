@@ -89,6 +89,19 @@ export default class CourseService {
           }
           break;
         }
+        case 'date-range': {
+          if (options.date_in && options.date_out) {
+            petitionPayload = {
+              ...petitionPayload,
+              where: {
+                createdAt: {
+                  [Op.between]: [options.date_in, options.date_out],
+                },
+              },
+            };
+          }
+          break;
+        }
       }
 
       /**
