@@ -14,6 +14,14 @@ import {
 } from '../interfaces/ICourse';
 import { Op } from 'sequelize';
 
+interface ICourseFilter {
+  filter?: string;
+  category_id?: number;
+  instructor_id?: number;
+  date_in?: Date;
+  date_out?: Date;
+}
+
 @Service()
 export default class CourseService {
   constructor(
@@ -28,7 +36,7 @@ export default class CourseService {
   /**
    * GET COURSES
    */
-  public async getCourses(options: IPaginationOrder): Promise<any> {
+  public async getCourses(options: IPaginationOrder & ICourseFilter): Promise<any> {
     try {
       const petitionPayload: any = {
         attributes: {
@@ -48,6 +56,18 @@ export default class CourseService {
         ],
       };
 
+      /**
+       * Adding filter
+       */
+      if (options.filter === 'category' && options.category_id) {
+        console.log('🦄');
+
+        petitionPayload.include.push({
+          association: 'categories',
+          attributes: [],
+          where: { id: [options.category_id] },
+        });
+      }
       /**
        * Adding order params
        */
@@ -70,47 +90,6 @@ export default class CourseService {
       const courseRecord = await this.courseModel.findAll(petitionPayload);
 
       return { data: courseRecord };
-
-      const coursesRecord = await this.utilsServiceInstance.paginatedResults({
-        limit: 5,
-        page: 1,
-        model: this.courseModel,
-        findAttributes: {
-          attributes: {
-            exclude: ['createdAt', 'updatedAt', 'deletedAt', 'instructorId', 'instructor_id'],
-          },
-          include: [
-            {
-              association: 'instructor',
-              attributes: ['id'],
-              include: [
-                {
-                  association: 'user',
-                  attributes: ['id', 'first_name', 'last_name'],
-                },
-              ],
-            },
-          ],
-        },
-      });
-      // const coursesRecord = await this.courseModel.findAll({
-      //   attributes: {
-      //     exclude: ['createdAt', 'updatedAt', 'deletedAt', 'instructorId', 'instructor_id'],
-      //   },
-      //   include: [
-      //     {
-      //       association: 'instructor',
-      //       attributes: ['id'],
-      //       include: [
-      //         {
-      //           association: 'user',
-      //           attributes: ['id', 'first_name', 'last_name'],
-      //         },
-      //       ],
-      //     },
-      //   ],
-      // });
-      // return { data: coursesRecord };
     } catch (error) {
       this.logger.error(`🔴 getCourses error: %o`, error);
       throw error;
