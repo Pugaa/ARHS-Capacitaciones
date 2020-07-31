@@ -81,12 +81,12 @@ export default class CourseService {
           break;
         }
         case 'status': {
-          if (options.published) {
-            petitionPayload = {
-              ...petitionPayload,
-              where: { is_public: [options.published] },
-            };
-          }
+          // if (options.published) {
+          petitionPayload = {
+            ...petitionPayload,
+            where: { is_public: [options.published] },
+          };
+          // }
           break;
         }
         case 'date-range': {
