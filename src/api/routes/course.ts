@@ -214,7 +214,7 @@ export default (app: Router) => {
         filter: filter as string,
         category_id: parseInt(category_id as string),
         instructor_id: parseInt(instructor_id as string),
-        published: Boolean(published),
+        published: parseInt(published as string),
         date_in: new Date(date_in as string),
         date_out: new Date(date_out as string),
       });

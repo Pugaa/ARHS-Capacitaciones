@@ -18,7 +18,7 @@ interface ICourseFilter {
   filter?: string;
   category_id?: number;
   instructor_id?: number;
-  published?: boolean;
+  published?: number;
   date_in?: Date;
   date_out?: Date;
 }
