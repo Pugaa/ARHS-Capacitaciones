@@ -310,6 +310,30 @@ export default (app: Router) => {
     },
   );
   /**
+   * GET COURSE LEARNING GOALS
+   */
+  route.get(
+    '/:course_id/learning-goals',
+    validate.getCourseLearningGoals(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/course-managment/courses/{id}/learning-goals endpoint with GET Method');
+      try {
+        const { course_id } = req.params;
+
+        const courseServiceInstance = Container.get(CourseService);
+
+        const serviceResponse = await courseServiceInstance.getLearningGoals(parseInt(course_id));
+
+        res.status(200).json(serviceResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * ASIGN COURSE CATEGORY
    */
   route.post(
@@ -408,6 +432,30 @@ export default (app: Router) => {
         const courseServiceInstance = Container.get(CourseService);
 
         const serviceResponse = await courseServiceInstance.createRequiredSkill(parseInt(course_id), requirement);
+
+        res.status(200).json(serviceResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * GET COURSE REQUIRED SKILLS
+   */
+  route.get(
+    '/:course_id/required-skills',
+    validate.getCourseRequiredSkills(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/course-managment/courses/{id}/required-skills endpoint with GET Method');
+      try {
+        const { course_id } = req.params;
+
+        const courseServiceInstance = Container.get(CourseService);
+
+        const serviceResponse = await courseServiceInstance.getRequiredSkills(parseInt(course_id));
 
         res.status(200).json(serviceResponse);
       } catch (error) {

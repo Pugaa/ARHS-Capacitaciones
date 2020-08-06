@@ -256,6 +256,21 @@ export default class CourseService {
     }
   }
   /**
+   * GET COURSE LEARNING GOALS
+   */
+  public async getLearningGoals(courseId: number): Promise<any> {
+    try {
+      const learningGoalsRecord = await this.learningGoalModel.findAll({
+        attributes: ['id', 'goal'],
+        where: { course_id: courseId },
+      });
+      return learningGoalsRecord;
+    } catch (error) {
+      this.logger.error(`🔴 getLearningGoals error: %o`, error);
+      throw error;
+    }
+  }
+  /**
    * CREATE COURSE LEARNING GOAL
    */
   public async createLearningGoal(courseId: number, goal: string): Promise<any> {
@@ -290,6 +305,21 @@ export default class CourseService {
       return { message: 'required skills created successfully' };
     } catch (error) {
       this.logger.error(`🔴 createRequiredSkills error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * GET REQUIRED SKILLS
+   */
+  public async getRequiredSkills(courseId: number): Promise<any> {
+    try {
+      const requiredSkillsRecord = await this.requiredSkillModel.findAll({
+        attributes: ['id', 'requirement'],
+        where: { course_id: courseId },
+      });
+      return requiredSkillsRecord;
+    } catch (error) {
+      this.logger.error(`🔴 getRequiredSkills error: %o`, error);
       throw error;
     }
   }

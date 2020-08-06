@@ -63,6 +63,12 @@ export default {
         goal: Joi.string().required(),
       }),
     }),
+  getCourseLearningGoals: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
+      }),
+    }),
   createCourseRequiredSkill: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
@@ -70,6 +76,12 @@ export default {
       }),
       [Segments.BODY]: Joi.object().keys({
         requirement: Joi.string().required(),
+      }),
+    }),
+  getCourseRequiredSkills: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
       }),
     }),
   assignCourseCategory: () =>
