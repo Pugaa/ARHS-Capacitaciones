@@ -187,7 +187,7 @@ export default (app: Router) => {
   /**
    * GET COURSES
    */
-  route.get('', validate.createCourse(), passport.authenticate('jwt', { session: false }), async (req, res, next) => {
+  route.get('', validate.getCourses(), passport.authenticate('jwt', { session: false }), async (req, res, next) => {
     const logger: Logger = Container.get('logger');
     logger.debug('🔵 Calling /api/course-managment/courses endpoint with GET Method');
     try {
@@ -225,6 +225,61 @@ export default (app: Router) => {
       return next(error);
     }
   });
+  /**
+   * GET COURSES ARCHIVED
+   */
+  route.get(
+    '/archived',
+    validate.getCoursesArchived(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/course-managment/courses/archived endpoint with GET Method');
+      try {
+        const { order, order_by, page, limit } = req.query;
+
+        const courseServiceInstance = Container.get(CourseService);
+
+        const coursesRecord = await courseServiceInstance.getCoursesArchived({
+          order: order as string,
+          order_by: order_by as string,
+          page: parseInt(page as string),
+          limit: parseInt(limit as string),
+        });
+
+        res.status(200).json(coursesRecord);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * RESTORE ARCHIVED COURSE
+   */
+  route.post(
+    '/archived/:course_id/restore-course',
+    validate.restoreArchivedCourse(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug(
+        '🔵 Calling /api/course-managment/courses/archived/:course_id/restore-course endpoint with POST Method',
+      );
+      try {
+        const { course_id } = req.params;
+
+        const courseServiceInstance = Container.get(CourseService);
+
+        const coursesRecord = await courseServiceInstance.restoreArchivedCourse(parseInt(course_id));
+
+        res.status(200).json(coursesRecord);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
   /**
    * SEARCH COURSE
    */
@@ -278,6 +333,33 @@ export default (app: Router) => {
         const updateResponse = await courseServiceInstance.updateCourse(parseInt(course_id), courseDTO);
 
         res.status(200).json(updateResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * DELETE COURSE
+   */
+  route.delete(
+    '/:course_id',
+    validate.deleteCourse(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/course-managment/courses/{id} endpoint with DELETE Method');
+      try {
+        const { course_id } = req.params;
+
+        const courseServiceInstance = Container.get(CourseService);
+
+        /**
+         * Deleting course
+         */
+        const deleteResponse = await courseServiceInstance.deleteCourse(parseInt(course_id));
+
+        res.status(200).json(deleteResponse);
       } catch (error) {
         logger.error(`🔴 Error: %o`, error);
         return next(error);

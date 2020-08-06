@@ -33,7 +33,28 @@ export default {
         date_out: Joi.string(),
       },
     }),
+  getCoursesArchived: () =>
+    celebrate({
+      [Segments.QUERY]: {
+        page: Joi.number().integer(),
+        limit: Joi.number().integer(),
+        order: Joi.string().pattern(new RegExp(/^(?:asc|desc)$/i)),
+        order_by: Joi.string(),
+      },
+    }),
+  restoreArchivedCourse: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
+      }),
+    }),
   getCourse: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        course_id: Joi.string(),
+      }),
+    }),
+  deleteCourse: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
         course_id: Joi.string(),

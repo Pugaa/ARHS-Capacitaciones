@@ -132,6 +132,92 @@ export default class CourseService {
     }
   }
   /**
+   * DELTE COURSE
+   */
+  public async deleteCourse(courseId: number): Promise<any> {
+    try {
+      const deletedSuccess = await this.courseModel.destroy({ where: { id: courseId } });
+
+      if (!deletedSuccess) {
+        throw new Error('course could not be deleted');
+      }
+      return { message: 'course deleted successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 deleteCourse error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * RESTORE COURSE ARCHIVED
+   */
+  public async restoreArchivedCourse(courseId: number): Promise<any> {
+    try {
+      const restoreSuccess = await this.courseModel.restore({ where: { id: courseId } });
+
+      if (!restoreSuccess) {
+        throw new Error('course could not be restored or it does not exist');
+      }
+      return { message: 'course restored successfully' };
+    } catch (error) {
+      this.logger.error(`🔴 restoreArchivedCourse error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * GET COURSES ARCHIVED
+   */
+  public async getCoursesArchived(options: IPaginationOrder): Promise<any> {
+    try {
+      const petitionPayload: any = {
+        attributes: ['id', 'title', 'thumbnail', 'deleted_at'],
+        include: [
+          {
+            association: 'instructor',
+            attributes: ['id'],
+            include: [
+              {
+                association: 'user',
+                attributes: ['id', 'first_name', 'last_name'],
+              },
+            ],
+          },
+        ],
+        where: {
+          deleted_at: {
+            [Op.not]: null,
+          },
+        },
+        paranoid: false,
+      };
+
+      /**
+       * Adding order params
+       */
+      if (options.order && options.order_by) {
+        petitionPayload.order = [[options.order_by, options.order.toUpperCase()]];
+      }
+      /**
+       * Adding pagination params
+       */
+      if (options.page && options.limit) {
+        const paginatedResults = await this.utilsServiceInstance.paginatedResults({
+          model: this.courseModel,
+          page: options.page,
+          limit: options.limit,
+          findAttributes: petitionPayload,
+        });
+        return paginatedResults;
+      }
+
+      const courseRecord = await this.courseModel.findAll(petitionPayload);
+
+      return { data: courseRecord };
+    } catch (error) {
+      this.logger.error(`🔴 getCourses error: %o`, error);
+      throw error;
+    }
+  }
+  /**
    * GET COURSE
    */
   public async getCourse(courseId: number): Promise<any> {
