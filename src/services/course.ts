@@ -244,10 +244,10 @@ export default class CourseService {
   /**
    * CREATE COURSE LEARNING GOALS
    */
-  public async createLearningGoals(courseId: number, goals: Array<string>): Promise<any> {
+  public async createLearningGoals(courseId: number, goals: Array<{ goal: string }>): Promise<any> {
     try {
       for (const goal of goals) {
-        await this.learningGoalModel.create({ course_id: courseId, goal: goal });
+        await this.learningGoalModel.create({ course_id: courseId, goal: goal.goal });
       }
       return { message: 'learning goals created successfully' };
     } catch (error) {
@@ -282,10 +282,10 @@ export default class CourseService {
   /**
    * CREATE REQUIRED SKILLS
    */
-  public async createRequiredSkills(courseId: number, skills: Array<string>): Promise<any> {
+  public async createRequiredSkills(courseId: number, skills: Array<{ requirement: string }>): Promise<any> {
     try {
       for (const skill of skills) {
-        await this.requiredSkillModel.create({ course_id: courseId, requirement: skill });
+        await this.requiredSkillModel.create({ course_id: courseId, requirement: skill.requirement });
       }
       return { message: 'required skills created successfully' };
     } catch (error) {
