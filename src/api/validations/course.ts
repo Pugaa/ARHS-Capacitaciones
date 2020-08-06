@@ -25,7 +25,9 @@ export default {
         limit: Joi.number().integer(),
         order: Joi.string().pattern(new RegExp(/^(?:asc|desc)$/i)),
         order_by: Joi.string(),
-        filter: Joi.string().pattern(new RegExp(/^(?:category|instructor|date-range|status)$/i)),
+        filter: Joi.string()
+          .pattern(new RegExp(/^(?:category|instructor|date-range|status)$/i))
+          .allow('', null),
         category_id: Joi.string().allow('', null),
         instructor_id: Joi.string().allow('', null),
         published: Joi.number().allow('', null),
