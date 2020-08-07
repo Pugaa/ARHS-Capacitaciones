@@ -530,10 +530,10 @@ export default class CourseService {
   /**
    * RELATE CATEGORIES WITH COURSE
    */
-  public async relateCourseCategories(courseId: number, categoryIds: Array<number>): Promise<any> {
+  public async relateCourseCategories(courseId: number, categoryIds: Array<{ id: number }>): Promise<any> {
     try {
-      for (const id of categoryIds) {
-        await this.courseCategoryModel.create({ course_id: courseId, category_id: id });
+      for (const category of categoryIds) {
+        await this.courseCategoryModel.create({ course_id: courseId, category_id: category.id });
       }
       return { message: 'categories related successfully' };
     } catch (error) {

@@ -15,7 +15,7 @@ export default {
         },
         learning_goals: Joi.array().items({ goal: Joi.string() }).required(),
         required_skills: Joi.array().items({ requirement: Joi.string() }).required(),
-        categories: Joi.array().items(Joi.number().integer()).required(),
+        categories: Joi.array().items({ id: Joi.number().integer() }).required(),
       }),
     }),
   getCourses: () =>
