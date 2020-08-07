@@ -320,13 +320,10 @@ export default (app: Router) => {
       const logger: Logger = Container.get('logger');
       logger.debug('🔵 Calling /api/course-managment/courses/{id} endpoint with PUT Method');
       try {
-        const courseData = req.body;
+        const courseDTO = req.body;
         const { course_id } = req.params;
 
         const courseServiceInstance = Container.get(CourseService);
-
-        const courseDTO = courseData.course;
-
         /**
          * Updating course basic information
          */
