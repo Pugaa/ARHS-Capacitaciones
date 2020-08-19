@@ -12,7 +12,7 @@ export interface IUser {
   phone?: string;
   is_active: boolean;
   department?: string;
-  job_title?: string;
+  job_title_id?: number;
   city?: string;
   region?: string;
   hiring_date?: string;
@@ -32,7 +32,7 @@ export interface IUserInputDTO {
   phone?: string;
   is_active: boolean;
   department?: string;
-  job_title?: string;
+  job_title_id?: number;
   city?: string;
   region?: string;
   hiring_date?: string;

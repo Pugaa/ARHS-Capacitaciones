@@ -12,7 +12,7 @@ CREATE TABLE user (
   password VARCHAR(256) NOT NULL,
   is_active BOOLEAN,
   department VARCHAR(128),
-  job_title VARCHAR(128),
+  job_title_id INT NOT NULL,
   phone VARCHAR(128),
   city VARCHAR(128),
   region VARCHAR(128),

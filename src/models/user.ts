@@ -9,6 +9,7 @@ export default function UserFactory(sequelize: Sequelize): UserStatic {
       id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
+        autoIncrement: true,
         unique: true,
       },
       role_id: {
@@ -35,23 +36,23 @@ export default function UserFactory(sequelize: Sequelize): UserStatic {
         type: DataTypes.BOOLEAN,
       },
       department: {
-        type: DataTypes.BOOLEAN,
+        type: DataTypes.STRING,
         allowNull: true,
       },
-      job_title: {
-        type: DataTypes.BOOLEAN,
+      job_title_id: {
+        type: DataTypes.INTEGER,
         allowNull: true,
       },
       phone: {
-        type: DataTypes.BOOLEAN,
+        type: DataTypes.NUMBER,
         allowNull: true,
       },
       city: {
-        type: DataTypes.BOOLEAN,
+        type: DataTypes.STRING,
         allowNull: true,
       },
       region: {
-        type: DataTypes.BOOLEAN,
+        type: DataTypes.STRING,
         allowNull: true,
       },
       hiring_date: {
