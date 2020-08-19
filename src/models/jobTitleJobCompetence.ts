@@ -16,7 +16,7 @@ export default function UserFactory(sequelize: Sequelize): JobTitleJobCompetence
     {
       // options
       underscored: true,
-      paranoid: true,
+      timestamps: false,
       tableName: 'job_title_job_competence',
     },
   );

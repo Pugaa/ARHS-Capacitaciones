@@ -121,7 +121,7 @@ export default async () => {
     });
     JobCompetenceModel.belongsToMany(JobTitleModel, {
       through: JobTitleJobCompetenceModel,
-      foreignKey: 'job_competence',
+      foreignKey: 'job_competence_id',
       as: 'job_titles',
     });
   } catch (e) {

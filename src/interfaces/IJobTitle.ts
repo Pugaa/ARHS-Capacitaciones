@@ -10,7 +10,7 @@ export interface IJobTitle {
   description?: number;
 }
 export interface IJobTitleDTO {
-  title: string;
+  title?: string;
   description?: number;
 }
 export interface IJobTitleModel extends Model<IJobTitle & ILoger>, IJobTitle, ILoger {}
@@ -24,10 +24,12 @@ export interface IJobCompetence {
   id?: number;
   title: string;
   description?: number;
+  type?: string;
 }
 export interface IJobCompetenceDTO {
-  title: string;
+  title?: string;
   description?: number;
+  type?: string;
 }
 export interface IJobCompetenceModel extends Model<IJobCompetence & ILoger>, IJobCompetence, ILoger {}
 export type JobCompetenceStatic = typeof Model & {

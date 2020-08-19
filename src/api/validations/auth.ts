@@ -15,7 +15,7 @@ export default {
         is_active: Joi.boolean().required(),
         department: Joi.string(),
         phone: Joi.string().allow(null),
-        job_title: Joi.string(),
+        job_title_id: Joi.number().allow(null),
         city: Joi.string(),
         region: Joi.string(),
         hiring_date: Joi.date(),

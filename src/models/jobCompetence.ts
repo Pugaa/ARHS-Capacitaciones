@@ -19,6 +19,9 @@ export default function UserFactory(sequelize: Sequelize): JobCompetenceStatic {
         type: DataTypes.STRING,
         allowNull: true,
       },
+      type: {
+        type: DataTypes.ENUM('soft', 'technical', 'cardinal'),
+      },
     },
     {
       // options
