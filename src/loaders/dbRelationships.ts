@@ -12,6 +12,7 @@ import {
   CategoryStatic,
   CourseCategoryStatic,
 } from '../interfaces/ICourse';
+import { JobCompetenceStatic, JobTitleStatic, JobTitleJobCompetenceStatic } from '../interfaces/IJobTitle';
 
 export default async () => {
   try {
@@ -30,6 +31,9 @@ export default async () => {
     const RequiredSkillModel: RequiredSkillStatic = Container.get('requiredSkillModel');
     const CategoryModel: CategoryStatic = Container.get('categoryModel');
     const CourseCategoryModel: CourseCategoryStatic = Container.get('courseCategoryModel');
+    const JobTitleModel: JobTitleStatic = Container.get('jobTitleModel');
+    const JobCompetenceModel: JobCompetenceStatic = Container.get('jobCompetenceModel');
+    const JobTitleJobCompetenceModel: JobTitleJobCompetenceStatic = Container.get('jobTitleJobCompetenceModel');
 
     /**
      * N:M | User Group
@@ -101,6 +105,24 @@ export default async () => {
       through: CourseCategoryModel,
       foreignKey: 'category_id',
       as: 'courses',
+    });
+    /**
+     *  1:M | JobTitle User
+     */
+    JobTitleModel.hasMany(UserModel, { foreignKey: 'job_title_id', as: 'user' });
+    UserModel.belongsTo(JobTitleModel, { as: 'job_title' });
+    /**
+     * N:M | JobTitle JobCompetence
+     */
+    JobTitleModel.belongsToMany(JobCompetenceModel, {
+      through: JobTitleJobCompetenceModel,
+      foreignKey: 'job_title_id',
+      as: 'competencies',
+    });
+    JobCompetenceModel.belongsToMany(JobTitleModel, {
+      through: JobTitleJobCompetenceModel,
+      foreignKey: 'job_competence',
+      as: 'job_titles',
     });
   } catch (e) {
     LoggerInstance.error('🔴 Error on db Relationships loader: %o', e);

@@ -61,6 +61,18 @@ const courseCategoryModel = {
   name: 'courseCategoryModel',
   model: require('../models/courseCategory').default,
 };
+const jobTitleModel = {
+  name: 'jobTitleModel',
+  model: require('../models/jobTitle').default,
+};
+const jobCompetenceModel = {
+  name: 'jobCompetenceModel',
+  model: require('../models/jobCompetence').default,
+};
+const jobTitleJobCompetenceModel = {
+  name: 'jobTitleJobCompetenceModel',
+  model: require('../models/jobTitleJobCompetence').default,
+};
 
 export default [
   userModel,
@@ -78,4 +90,7 @@ export default [
   requiredSkillModel,
   categoryModel,
   courseCategoryModel,
+  jobTitleModel,
+  jobCompetenceModel,
+  jobTitleJobCompetenceModel,
 ];

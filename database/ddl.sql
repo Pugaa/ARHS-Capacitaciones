@@ -174,3 +174,35 @@ CREATE TABLE course_category (
   course_id INT(8) NOT NULL,
   category_id INT(8) NOT NULL
 );
+
+
+CREATE TABLE job_title (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  title VARCHAR(300),
+  description VARCHAR(1000),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  created_by INT,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  updated_by INT,
+  deleted_at DATETIME,
+  deleted_by INT
+);
+
+
+CREATE TABLE job_competence (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  title VARCHAR(300),
+  description VARCHAR(1200),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  created_by INT,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  updated_by INT,
+  deleted_at DATETIME,
+  deleted_by INT
+);
+
+
+CREATE TABLE job_title_job_competence (
+  job_title_id INT(8) NOT NULL,
+  job_competence_id INT(8) NOT NULL
+);

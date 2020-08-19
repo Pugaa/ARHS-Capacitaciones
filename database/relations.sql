@@ -5,6 +5,8 @@ ALTER TABLE user
 ADD FOREIGN KEY (role_id) REFERENCES role(id);
 ALTER TABLE user
 ADD FOREIGN KEY (folder_id) REFERENCES folder(id);
+ALTER TABLE user
+ADD FOREIGN KEY (job_title_id) REFERENCES job_title(id);
 
 ALTER TABLE user
 ADD FOREIGN KEY (created_by) REFERENCES user(id);
@@ -132,3 +134,28 @@ ALTER TABLE course_category
 ADD FOREIGN KEY (course_id) REFERENCES course(id);
 ALTER TABLE course_category
 ADD FOREIGN KEY (category_id) REFERENCES category(id);
+
+
+-- Job Title
+ALTER TABLE job_title
+ADD FOREIGN KEY (created_by) REFERENCES user(id);
+ALTER TABLE job_title
+ADD FOREIGN KEY (updated_by) REFERENCES user(id);
+ALTER TABLE job_title
+ADD FOREIGN KEY (deleted_by) REFERENCES user(id);
+
+
+-- Job Competence
+ALTER TABLE job_competence
+ADD FOREIGN KEY (created_by) REFERENCES user(id);
+ALTER TABLE job_competence
+ADD FOREIGN KEY (updated_by) REFERENCES user(id);
+ALTER TABLE job_competence
+ADD FOREIGN KEY (deleted_by) REFERENCES user(id);
+
+
+-- Job Title Job Competence
+ALTER TABLE job_title_job_competence
+ADD FOREIGN KEY (job_title_id) REFERENCES job_title(id);
+ALTER TABLE job_title_job_competence
+ADD FOREIGN KEY (job_competence_id) REFERENCES job_competence(id);
