@@ -96,12 +96,41 @@ export default (app: Router) => {
 
       const jobTitleRecords = await jobPositionServiceInstance.getJobTitles();
 
-      res.status(200).json({ message: 'OK', data: jobTitleRecords });
+      res.status(200).json({ message: 'job titles gotten', data: jobTitleRecords });
     } catch (error) {
       logger.error(`🔴 Error: %o`, error);
       return next(error);
     }
   });
+  /**
+   * SEARCH JOB TITLE
+   */
+  route.get(
+    '/job-titles/search',
+    validate.searchJobTitle(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/jon-positions/job-titles/search endpoint with GET Method');
+      try {
+        const jobPositionServiceInstance = Container.get(JobPositionService);
+
+        const { q, search_limit, search_by } = req.query;
+        const searchBy: Array<string> = (search_by as string).split(',');
+
+        const jobTitleRecords = await jobPositionServiceInstance.searchJobTitles({
+          q: q as string,
+          search_limit: parseInt(search_limit as string),
+          search_by: searchBy,
+        });
+
+        res.status(200).json({ message: 'job title searched', data: jobTitleRecords });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
   /**
    * GET JOB TITLE
    */
@@ -217,6 +246,35 @@ export default (app: Router) => {
       return next(error);
     }
   });
+  /**
+   * GET JOB COMPETENCE
+   */
+  route.get(
+    '/job-competencies/search',
+    validate.searchJobTitle(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/jon-positions/job-competencies/search endpoint with GET Method');
+      try {
+        const jobPositionServiceInstance = Container.get(JobPositionService);
+
+        const { q, search_limit, search_by } = req.query;
+        const searchBy: Array<string> = (search_by as string).split(',');
+
+        const jobCompetenciesRecords = await jobPositionServiceInstance.searchJobCompetences({
+          q: q as string,
+          search_limit: parseInt(search_limit as string),
+          search_by: searchBy,
+        });
+
+        res.status(200).json({ message: 'job competence searched', data: jobCompetenciesRecords });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
   /**
    * GET JOB COMPETENCE
    */

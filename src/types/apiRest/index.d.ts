@@ -16,3 +16,8 @@ export interface IPaginationOrder {
   order?: string;
   order_by?: string;
 }
+export interface ISearchParams {
+  q: string;
+  search_limit: number;
+  search_by: Array<string>;
+}

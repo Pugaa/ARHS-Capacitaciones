@@ -1,6 +1,6 @@
 import Container, { Service, Inject } from 'typedi';
 import { Logger } from 'winston';
-import { IPaginationOrder } from '../types/apiRest';
+import { IPaginationOrder, ISearchParams } from '../types/apiRest';
 import { Op } from 'sequelize';
 import UtilsService from './utils';
 import { UserStatic } from '../interfaces/IUser';
@@ -105,6 +105,34 @@ export default class InstructorService {
     }
   }
   /**
+   * Search Job titles
+   */
+  public async searchJobTitles(payload: ISearchParams): Promise<any> {
+    try {
+      const jobTitlesRecord = await this.jobTitleModel.findAll({
+        attributes: ['id', 'title', 'description'],
+        where: {
+          [Op.and]: [
+            {
+              [Op.or]: payload.search_by.map((el: any) => {
+                return {
+                  [el]: {
+                    [Op.like]: `%${payload.q}%`,
+                  },
+                };
+              }),
+            },
+          ],
+        },
+        limit: payload.search_limit,
+      });
+      return [...jobTitlesRecord];
+    } catch (error) {
+      this.logger.error(`🔴 searchJobTitles error: %o`, error);
+      throw error;
+    }
+  }
+  /**
    * Get Job title
    */
   public async getJobTitle(jobTitleID: number): Promise<any> {
@@ -174,6 +202,20 @@ export default class InstructorService {
       return 'job competence deleted';
     } catch (error) {
       this.logger.error(`🔴 deleteJobCompetence error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * Search Job Competences
+   */
+  public async searchJobCompetences(payload: ISearchParams): Promise<any> {
+    try {
+      const jobCompetencesRecord = await this.jobCompetenceModel.findAll({
+        attributes: ['id', 'title', 'description', 'type'],
+      });
+      return [...jobCompetencesRecord];
+    } catch (error) {
+      this.logger.error(`🔴 searchJobCompetences error: %o`, error);
       throw error;
     }
   }
