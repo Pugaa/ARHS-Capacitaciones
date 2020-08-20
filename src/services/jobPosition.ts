@@ -88,15 +88,15 @@ export default class InstructorService {
     try {
       const jobTitlesRecord = await this.jobTitleModel.findAll({
         attributes: ['id', 'title', 'description'],
-        include: [
-          {
-            association: 'competencies',
-            attributes: ['id', 'title', 'description'],
-            through: {
-              attributes: [],
-            },
-          },
-        ],
+        // include: [
+        //   {
+        //     association: 'competencies',
+        //     attributes: ['id', 'title', 'description'],
+        //     through: {
+        //       attributes: [],
+        //     },
+        //   },
+        // ],
       });
       return [...jobTitlesRecord];
     } catch (error) {
