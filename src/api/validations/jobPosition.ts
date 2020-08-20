@@ -5,7 +5,7 @@ export default {
     celebrate({
       [Segments.BODY]: Joi.object().keys({
         title: Joi.string().required(),
-        description: Joi.string(),
+        description: Joi.string().allow(null, ''),
       }),
     }),
   associateJobCompetenciesToJobTitle: () =>
@@ -32,14 +32,24 @@ export default {
         job_title_id: Joi.number(),
       }),
       [Segments.BODY]: Joi.object().keys({
-        title: Joi.string(),
-        description: Joi.string(),
+        title: Joi.string().allow(null, ''),
+        description: Joi.string().allow(null, ''),
       }),
     }),
   deleteJobTitle: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
         job_title_id: Joi.number(),
+      }),
+    }),
+  searchJobTitle: () =>
+    celebrate({
+      [Segments.QUERY]: Joi.object().keys({
+        q: Joi.string().required(),
+        search_limit: Joi.number().integer().required(),
+        search_by: Joi.string()
+          .pattern(new RegExp(/^\w+(?:,\w+)*$/i))
+          .required(),
       }),
     }),
   getJobTitle: () =>
@@ -52,7 +62,7 @@ export default {
     celebrate({
       [Segments.BODY]: Joi.object().keys({
         title: Joi.string().required(),
-        description: Joi.string(),
+        description: Joi.string().allow(null, ''),
         type: Joi.string().required(),
       }),
     }),
@@ -62,9 +72,9 @@ export default {
         job_competence_id: Joi.number(),
       }),
       [Segments.BODY]: Joi.object().keys({
-        title: Joi.string(),
-        description: Joi.string(),
-        type: Joi.string(),
+        title: Joi.string().allow(null, ''),
+        description: Joi.string().allow(null, ''),
+        type: Joi.string().allow(null, ''),
       }),
     }),
   deleteJobCompetence: () =>
