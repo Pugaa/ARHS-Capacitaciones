@@ -232,22 +232,31 @@ export default (app: Router) => {
   /**
    * GET JOB COMPETENCIES
    */
-  route.get('/job-competencies', passport.authenticate('jwt', { session: false }), async (req, res, next) => {
-    const logger: Logger = Container.get('logger');
-    logger.debug('🔵 Calling /api/user-managment/jon-positions/job-competencies endpoint with GET Method');
-    try {
-      const jobPositionServiceInstance = Container.get(JobPositionService);
+  route.get(
+    '/job-competencies',
+    validate.getJobCompetencies(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/jon-positions/job-competencies endpoint with GET Method');
+      try {
+        const jobPositionServiceInstance = Container.get(JobPositionService);
 
-      const jobCompetenceRecords = await jobPositionServiceInstance.getJobCompetences();
+        const { filter_by } = req.query;
 
-      res.status(200).json({ message: 'OK', data: jobCompetenceRecords });
-    } catch (error) {
-      logger.error(`🔴 Error: %o`, error);
-      return next(error);
-    }
-  });
+        const jobCompetenceRecords = await jobPositionServiceInstance.getJobCompetences({
+          filter_by: filter_by as string,
+        });
+
+        res.status(200).json({ message: 'OK', data: jobCompetenceRecords });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
   /**
-   * GET JOB COMPETENCE
+   * SEARCH JOB COMPETENCE
    */
   route.get(
     '/job-competencies/search',

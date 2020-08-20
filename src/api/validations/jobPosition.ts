@@ -83,6 +83,12 @@ export default {
         job_competence_id: Joi.number(),
       }),
     }),
+  getJobCompetencies: () =>
+    celebrate({
+      [Segments.QUERY]: Joi.object().keys({
+        filter_by: Joi.string().pattern(new RegExp(/^(?:soft|technical|cardinal)$/i)),
+      }),
+    }),
   getJobCompetence: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({

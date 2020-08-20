@@ -222,11 +222,15 @@ export default class InstructorService {
   /**
    * Get Job Competences
    */
-  public async getJobCompetences(): Promise<any> {
+  public async getJobCompetences(options: { filter_by?: string }): Promise<any> {
     try {
-      const jobCompetencesRecord = await this.jobCompetenceModel.findAll({
+      const searchOptions: any = {
         attributes: ['id', 'title', 'description', 'type'],
-      });
+      };
+
+      if (options.filter_by) searchOptions.where = { type: options.filter_by };
+
+      const jobCompetencesRecord = await this.jobCompetenceModel.findAll(searchOptions);
       return [...jobCompetencesRecord];
     } catch (error) {
       this.logger.error(`🔴 getJobCompetences error: %o`, error);
