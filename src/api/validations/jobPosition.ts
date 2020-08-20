@@ -45,7 +45,7 @@ export default {
   getJobTitle: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
-        job_competence_id: Joi.number(),
+        job_title_id: Joi.number(),
       }),
     }),
   createJobCompetence: () =>
