@@ -59,6 +59,36 @@ export default (app: Router) => {
     },
   );
   /**
+   * UNASSOCIATE JOB COMPETENCE TO JOB TITLE
+   */
+  route.post(
+    '/job-titles/:job_title_id/unassociate-competence',
+    validate.unassociateJobCompetenceToJobTitle(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug(
+        '🔵 Calling /api/user-managment/jon-positions/job-titles/{id}/unassociate-competence endpoint with POST Method',
+      );
+      try {
+        const jobPositionServiceInstance = Container.get(JobPositionService);
+
+        const { job_title_id } = req.params;
+        const { job_competence_id } = req.body;
+
+        await jobPositionServiceInstance.unassociateCompetenceToJobTitle(
+          parseInt(job_title_id),
+          parseInt(job_competence_id),
+        );
+
+        res.status(200).json({ message: 'job competencies unassociated' });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * ASSOCIATE JOB TITLES TO JOB COMPETENCE
    */
   route.post(

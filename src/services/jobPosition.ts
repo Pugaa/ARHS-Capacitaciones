@@ -40,6 +40,12 @@ export default class InstructorService {
   public async associateCompetenciesToJobTitle(jobTitleID: number, jobCompetenceIDs: Array<number>): Promise<any> {
     try {
       for (const jobCompetenceID of jobCompetenceIDs) {
+        const isCompetenceAlreadyAttached = await this.jobTitleJobCompetenceModel.count({
+          where: { [Op.and]: [{ job_title_id: jobTitleID }, { job_competence_id: jobCompetenceID }] },
+        });
+
+        if (isCompetenceAlreadyAttached) break;
+
         await this.jobTitleJobCompetenceModel.create({
           job_title_id: jobTitleID,
           job_competence_id: jobCompetenceID,
@@ -48,6 +54,23 @@ export default class InstructorService {
       return 'job competencies assosiated';
     } catch (error) {
       this.logger.error(`🔴 associateCompetenciesToJobTitle error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * Associate competencies to Job title
+   */
+  public async unassociateCompetenceToJobTitle(jobTitleID: number, jobCompetenceID: number): Promise<any> {
+    try {
+      await this.jobTitleJobCompetenceModel.destroy({
+        where: {
+          [Op.and]: [{ job_title_id: jobTitleID }, { job_competence_id: jobCompetenceID }],
+        },
+      });
+
+      return 'job competence assosiated deleted';
+    } catch (error) {
+      this.logger.error(`🔴 unassociateCompetenceToJobTitle error: %o`, error);
       throw error;
     }
   }

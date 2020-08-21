@@ -17,6 +17,15 @@ export default {
         job_competence_ids: Joi.array().items(Joi.number()).required(),
       }),
     }),
+  unassociateJobCompetenceToJobTitle: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        job_title_id: Joi.number(),
+      }),
+      [Segments.BODY]: Joi.object().keys({
+        job_competence_id: Joi.number().integer().required(),
+      }),
+    }),
   associateJobTitlesToJobCompetence: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
