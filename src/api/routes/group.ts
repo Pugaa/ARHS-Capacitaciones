@@ -27,6 +27,34 @@ export default (app: Router) => {
     }
   });
   /**
+   * GET USERS UNATTACHED BY GROUP
+   */
+  route.get(
+    '/:group_id/users/unattached',
+    validate.getGroupUsersUnattached(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/groups/users/unattached endpoint with GET Method');
+      try {
+        const { page, limit, order, order_by } = req.query;
+        const { group_id } = req.params;
+        const groupServiceInstance = Container.get(GroupService);
+        const users = await groupServiceInstance.getUnattachedUsersByGroup(parseInt(group_id), {
+          page: parseInt(page as string),
+          limit: parseInt(limit as string),
+          order: order as string,
+          order_by: order_by as string,
+        });
+
+        res.status(200).json(users);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * GET USERS BY GROUP
    */
   route.get(

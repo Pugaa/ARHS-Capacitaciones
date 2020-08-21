@@ -74,7 +74,7 @@ export default class FolderService {
       */
 
       let petitionPayload: any = {
-        attributes: ['id', 'first_name', 'last_name', 'job_title', 'photo'],
+        attributes: ['id', 'first_name', 'last_name', 'photo'],
         include: [
           {
             association: 'crew',
@@ -83,6 +83,10 @@ export default class FolderService {
             through: {
               attributes: [],
             },
+          },
+          {
+            association: 'job_title',
+            attributes: ['title'],
           },
         ],
       };
@@ -111,6 +115,71 @@ export default class FolderService {
       return { data: groupUsersRecord };
     } catch (error) {
       this.logger.error(`🔴 getUsersByGroup error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * Get users unattached to group
+   */
+  public async getUnattachedUsersByGroup(groupId: number, options: IPaginationOrder): Promise<any> {
+    try {
+      /*
+        SELECT user.id, user.first_name FROM user
+        INNER JOIN user_team ON user.id = user_team.user_id
+        WHERE user_team.team_id = 3
+      */
+
+      let petitionPayload: any = {
+        attributes: ['id', 'first_name', 'last_name', 'photo'],
+        include: [
+          {
+            association: 'crew',
+            attributes: ['id'],
+            through: {
+              attributes: [],
+            },
+          },
+          {
+            association: 'job_title',
+            attributes: ['title'],
+          },
+        ],
+        where: Sequelize.where(Sequelize.col('crew.id'), {
+          [Op.or]: [
+            {
+              [Op.ne]: groupId,
+            },
+            {
+              [Op.is]: null,
+            },
+          ],
+        }),
+      };
+
+      if (options?.order && options?.order_by) {
+        petitionPayload = {
+          ...petitionPayload,
+          order: [[options.order_by, options.order.toUpperCase()]],
+        };
+      }
+
+      /**
+       * Adding pagination properties
+       */
+      if (options?.page && options?.limit) {
+        const paginationRecord = await this.utilsServiceInstance.paginatedResults({
+          model: this.userModel,
+          page: options.page,
+          limit: options.limit,
+          findAttributes: petitionPayload,
+        });
+        return { data: paginationRecord };
+      }
+
+      const groupUsersRecord = await this.userModel.findAll(petitionPayload);
+      return { data: groupUsersRecord };
+    } catch (error) {
+      this.logger.error(`🔴 getUnattachedUsersByGroup error: %o`, error);
       throw error;
     }
   }

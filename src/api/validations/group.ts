@@ -32,6 +32,18 @@ export default {
         order_by: Joi.string(),
       }),
     }),
+  getGroupUsersUnattached: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        group_id: Joi.string(),
+      }),
+      [Segments.QUERY]: Joi.object().keys({
+        page: Joi.number().allow(null),
+        limit: Joi.number().allow(null),
+        order: Joi.string().pattern(new RegExp(/^(?:asc|desc)$/i)),
+        order_by: Joi.string(),
+      }),
+    }),
   getGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
