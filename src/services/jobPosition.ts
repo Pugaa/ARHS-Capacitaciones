@@ -44,12 +44,12 @@ export default class InstructorService {
           where: { [Op.and]: [{ job_title_id: jobTitleID }, { job_competence_id: jobCompetenceID }] },
         });
 
-        if (isCompetenceAlreadyAttached) break;
-
-        await this.jobTitleJobCompetenceModel.create({
-          job_title_id: jobTitleID,
-          job_competence_id: jobCompetenceID,
-        });
+        if (!isCompetenceAlreadyAttached) {
+          await this.jobTitleJobCompetenceModel.create({
+            job_title_id: jobTitleID,
+            job_competence_id: jobCompetenceID,
+          });
+        }
       }
       return 'job competencies assosiated';
     } catch (error) {

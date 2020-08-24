@@ -4,7 +4,6 @@ import { Logger } from 'winston';
 import JobPositionService from '../../services/jobPosition';
 import validate from '../validations/jobPosition';
 import passport from 'passport';
-import { parse } from 'path';
 const route = Router();
 
 export default (app: Router) => {
