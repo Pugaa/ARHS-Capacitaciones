@@ -235,6 +235,20 @@ export default class InstructorService {
     try {
       const jobCompetencesRecord = await this.jobCompetenceModel.findAll({
         attributes: ['id', 'title', 'description', 'type'],
+        where: {
+          [Op.and]: [
+            {
+              [Op.or]: payload.search_by.map((el: any) => {
+                return {
+                  [el]: {
+                    [Op.like]: `%${payload.q}%`,
+                  },
+                };
+              }),
+            },
+          ],
+        },
+        limit: payload.search_limit,
       });
       return [...jobCompetencesRecord];
     } catch (error) {
