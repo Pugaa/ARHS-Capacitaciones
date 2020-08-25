@@ -74,7 +74,7 @@ export default class FolderService {
       */
 
       let petitionPayload: any = {
-        attributes: ['id', 'first_name', 'last_name', 'photo'],
+        attributes: ['id', 'first_name', 'last_name', 'photo', 'email'],
         include: [
           {
             association: 'crew',
@@ -136,7 +136,7 @@ export default class FolderService {
       */
 
       let petitionPayload: any = {
-        attributes: ['id', 'first_name', 'last_name', 'photo'],
+        attributes: ['id', 'first_name', 'last_name', 'photo', 'email'],
         include: [
           {
             association: 'crew',
