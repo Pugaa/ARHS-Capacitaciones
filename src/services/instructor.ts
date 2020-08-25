@@ -315,7 +315,13 @@ export default class InstructorService {
         include: [
           {
             association: 'user',
-            attributes: ['id', 'first_name', 'last_name', 'email', 'phone', 'job_title', 'department'],
+            attributes: ['id', 'first_name', 'last_name', 'email', 'phone', 'department'],
+            include: [
+              {
+                association: 'job_title',
+                attributes: ['title'],
+              },
+            ],
           },
         ],
       };
@@ -343,7 +349,13 @@ export default class InstructorService {
         include: [
           {
             association: 'user',
-            attributes: ['id', 'first_name', 'last_name', 'email', 'phone', 'job_title', 'department'],
+            attributes: ['id', 'first_name', 'last_name', 'email', 'phone', 'department'],
+            include: [
+              {
+                association: 'job_title',
+                attributes: ['title'],
+              },
+            ],
           },
         ],
       });
