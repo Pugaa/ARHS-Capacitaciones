@@ -124,9 +124,15 @@ export default class FolderService {
   public async getUnattachedUsersByGroup(groupId: number, options: IPaginationOrder): Promise<any> {
     try {
       /*
-        SELECT user.id, user.first_name FROM user
-        INNER JOIN user_team ON user.id = user_team.user_id
-        WHERE user_team.team_id = 3
+        SELECT `user`.id, `user`.first_name, `user_team`.team_id
+        FROM `user`
+        LEFT JOIN `user_team` ON `user_team`.user_id = `user`.id
+        WHERE `user`.id NOT IN (
+          SELECT `user`.id
+          FROM `user`
+          LEFT JOIN `user_team` ON `user_team`.user_id = `user`.id
+          WHERE team_id IN (1)
+        )
       */
 
       let petitionPayload: any = {
@@ -134,7 +140,8 @@ export default class FolderService {
         include: [
           {
             association: 'crew',
-            attributes: ['id'],
+            attributes: [],
+
             through: {
               attributes: [],
             },
@@ -144,16 +151,18 @@ export default class FolderService {
             attributes: ['title'],
           },
         ],
-        where: Sequelize.where(Sequelize.col('crew.id'), {
-          [Op.or]: [
-            {
-              [Op.ne]: groupId,
-            },
-            {
-              [Op.is]: null,
-            },
-          ],
-        }),
+        where: {
+          id: {
+            [Op.notIn]: [
+              Sequelize.literal(`
+               SELECT \`user\`.id
+                FROM \`user\`
+                LEFT JOIN \`user_team\` ON \`user_team\`.user_id = \`user\`.id
+                WHERE team_id IN (${groupId})
+            `),
+            ],
+          },
+        },
       };
 
       if (options?.order && options?.order_by) {
