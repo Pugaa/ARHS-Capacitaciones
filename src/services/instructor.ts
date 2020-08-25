@@ -35,7 +35,13 @@ export default class InstructorService {
         include: [
           {
             association: 'user',
-            attributes: ['first_name', 'last_name', 'job_title', 'email'],
+            attributes: ['first_name', 'last_name', 'email'],
+            include: [
+              {
+                association: 'job_title',
+                attributes: ['title'],
+              },
+            ],
           },
           {
             association: 'skills',
@@ -81,6 +87,12 @@ export default class InstructorService {
           {
             association: 'user',
             attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt', 'RoleId', 'FolderId'] },
+            include: [
+              {
+                association: 'job_title',
+                attributes: ['title'],
+              },
+            ],
           },
           {
             association: 'skills',
