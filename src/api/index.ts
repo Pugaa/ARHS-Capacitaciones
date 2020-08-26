@@ -6,6 +6,7 @@ import group from './routes/group';
 import instructor from './routes/instructor';
 import course from './routes/course';
 import jobPosition from './routes/jobPosition';
+import area from './routes/area';
 
 // guaranteed to get dependencies
 export default () => {
@@ -17,6 +18,7 @@ export default () => {
   instructor(app);
   course(app);
   jobPosition(app);
+  area(app);
 
   return app;
 };

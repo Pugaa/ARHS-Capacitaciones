@@ -55,6 +55,9 @@ ADD FOREIGN KEY (permission_id) REFERENCES permission(id);
 
 -- Team (group)
 ALTER TABLE team
+ADD FOREIGN KEY (area_id) REFERENCES area(id);
+
+ALTER TABLE team
 ADD FOREIGN KEY (created_by) REFERENCES user(id);
 ALTER TABLE team
 ADD FOREIGN KEY (updated_by) REFERENCES user(id);
@@ -159,3 +162,12 @@ ALTER TABLE job_title_job_competence
 ADD FOREIGN KEY (job_title_id) REFERENCES job_title(id);
 ALTER TABLE job_title_job_competence
 ADD FOREIGN KEY (job_competence_id) REFERENCES job_competence(id);
+
+
+-- Area
+ALTER TABLE area
+ADD FOREIGN KEY (created_by) REFERENCES user(id);
+ALTER TABLE area
+ADD FOREIGN KEY (updated_by) REFERENCES user(id);
+ALTER TABLE area
+ADD FOREIGN KEY (deleted_by) REFERENCES user(id);

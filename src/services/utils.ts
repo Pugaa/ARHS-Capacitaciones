@@ -72,4 +72,29 @@ export default class UtilsService {
       throw error;
     }
   }
+  public createUID(text: string, prefix = '', subfix = ''): string {
+    const wordsSplit = text.split(/\s/);
+    let UID = '';
+    if (wordsSplit.length === 1) {
+      if (!/^\w/i.test(wordsSplit[0])) throw new Error('invalid characters');
+      UID = wordsSplit[0].slice(0, 3);
+    }
+    if (wordsSplit.length === 2) {
+      const matcher1: any = wordsSplit[0].match(/([a-zA-Z0-9])[^a-zA-Z0-9]*([a-zA-Z0-9])/i);
+      UID = matcher1[1] + matcher1[2] || '';
+      const matcher2: any = wordsSplit[1].match(/([a-zA-Z])/i);
+      UID = UID + matcher2[1];
+    }
+    if (wordsSplit.length >= 3) {
+      const matcher1: any = wordsSplit[0].match(/([a-zA-Z0-9])/i);
+      const matcher2: any = wordsSplit[1].match(/([a-zA-Z0-9])/i);
+      const matcher3: any = wordsSplit[2].match(/([a-zA-Z0-9])/i);
+
+      UID = matcher1[1] || '';
+      UID = UID + matcher2[1] || '';
+      UID = UID + matcher3[1] || '';
+    }
+
+    return `${prefix}-${UID}-${subfix}`.toUpperCase();
+  }
 }

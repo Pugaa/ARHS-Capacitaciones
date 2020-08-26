@@ -73,6 +73,10 @@ const jobTitleJobCompetenceModel = {
   name: 'jobTitleJobCompetenceModel',
   model: require('../models/jobTitleJobCompetence').default,
 };
+const areaModel = {
+  name: 'areaModel',
+  model: require('../models/area').default,
+};
 
 export default [
   userModel,
@@ -93,4 +97,5 @@ export default [
   jobTitleModel,
   jobCompetenceModel,
   jobTitleJobCompetenceModel,
+  areaModel,
 ];

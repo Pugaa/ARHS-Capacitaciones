@@ -11,6 +11,9 @@ export default function UserFactory(sequelize: Sequelize): GroupStatic {
         primaryKey: true,
         unique: true,
       },
+      area_id: {
+        type: DataTypes.INTEGER,
+      },
       name: {
         type: DataTypes.STRING,
         unique: true,

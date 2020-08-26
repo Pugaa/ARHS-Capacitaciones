@@ -66,9 +66,26 @@ CREATE TABLE role_permission (
   role_id INT NOT NULL,
   permission_id INT NOT NULL
 );
+
+
+CREATE TABLE area (
+  id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  title VARCHAR(300),
+  description VARCHAR(300),
+  uid VARCHAR(16),
+  color VARCHAR(10),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  created_by INT,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  updated_by INT,
+  deleted_at DATETIME,
+  deleted_by INT
+);
+
   
 CREATE TABLE team (
   id INT(8) AUTO_INCREMENT NOT NULL PRIMARY KEY,
+  area_id INT(8) NOT NULL,
   name VARCHAR(128) NOT NULL,
   description VARCHAR(300),
   thumbnail VARCHAR(600),

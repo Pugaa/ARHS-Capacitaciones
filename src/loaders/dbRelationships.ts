@@ -13,6 +13,7 @@ import {
   CourseCategoryStatic,
 } from '../interfaces/ICourse';
 import { JobCompetenceStatic, JobTitleStatic, JobTitleJobCompetenceStatic } from '../interfaces/IJobTitle';
+import { AreaStatic } from '../interfaces/IArea';
 
 export default async () => {
   try {
@@ -30,6 +31,7 @@ export default async () => {
     const LearningGoalModel: LearningGoalStatic = Container.get('learningGoalModel');
     const RequiredSkillModel: RequiredSkillStatic = Container.get('requiredSkillModel');
     const CategoryModel: CategoryStatic = Container.get('categoryModel');
+    const AreaModel: AreaStatic = Container.get('areaModel');
     const CourseCategoryModel: CourseCategoryStatic = Container.get('courseCategoryModel');
     const JobTitleModel: JobTitleStatic = Container.get('jobTitleModel');
     const JobCompetenceModel: JobCompetenceStatic = Container.get('jobCompetenceModel');
@@ -93,6 +95,11 @@ export default async () => {
      */
     CourseModel.hasMany(RequiredSkillModel, { foreignKey: 'course_id', as: 'required_skills' });
     RequiredSkillModel.belongsTo(CourseModel, { as: 'course' });
+    /**
+     *  1:M | Area Group
+     */
+    AreaModel.hasMany(GroupModel, { foreignKey: 'area_id', as: 'groups' });
+    GroupModel.belongsTo(AreaModel, { as: 'area' });
     /**
      * N:M | Course Category
      */
