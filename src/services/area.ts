@@ -17,7 +17,7 @@ export default class AreaService {
     try {
       const { dataValues: areaRecord } = await this.areaModel.create({ ...areaDTO });
       const recordID = areaRecord.id;
-      const areaUID = this.utilsServiceInstance.createUID(areaDTO.title, 'ARE', recordID);
+      const areaUID = this.utilsServiceInstance.createUID(areaDTO.title as string, 'ARE', recordID);
       const updated = Boolean(await this.areaModel.update({ uid: areaUID }, { where: { id: recordID } }));
       if (!updated) throw new Error('cannot create area');
 
@@ -40,6 +40,57 @@ export default class AreaService {
       return [...areaRecords];
     } catch (error) {
       this.logger.error(`🔴 getAreas error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * Get area
+   */
+  public async getArea(areaID: number): Promise<any> {
+    try {
+      const areaRecords = await this.areaModel.findOne({
+        attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt'] },
+        where: { id: areaID },
+      });
+
+      if (!areaRecords) throw new Error('area not found');
+
+      return areaRecords;
+    } catch (error) {
+      this.logger.error(`🔴 getArea error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * Update area
+   */
+  public async updateArea(areaID: number, areaDTO: IAreaDTO): Promise<any> {
+    try {
+      const areaUpdated = await this.areaModel.update({ ...areaDTO }, { where: { id: areaID } });
+
+      if (!areaUpdated) throw new Error('area cannot be updated');
+      return 'area updated';
+    } catch (error) {
+      this.logger.error(`🔴 updateArea error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * Delete area
+   */
+  public async deleteArea(areaID: number): Promise<any> {
+    try {
+      const wasDeleted = Boolean(
+        await this.areaModel.destroy({
+          where: { id: areaID },
+        }),
+      );
+
+      if (!wasDeleted) throw new Error('area cannot be deleted');
+
+      return 'area deleted';
+    } catch (error) {
+      this.logger.error(`🔴 deleteArea error: %o`, error);
       throw error;
     }
   }

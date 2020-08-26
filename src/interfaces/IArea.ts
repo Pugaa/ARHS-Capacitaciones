@@ -8,7 +8,7 @@ export interface IArea {
   uid: string;
 }
 export interface IAreaDTO {
-  title: string;
+  title?: string;
   description?: string;
   color?: string;
 }

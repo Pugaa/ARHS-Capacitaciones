@@ -44,4 +44,77 @@ export default (app: Router) => {
       return next(error);
     }
   });
+  /**
+   * GET AREA
+   */
+  route.get(
+    '/:area_id',
+    validate.getArea(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/areas endpoint with GET Method');
+      try {
+        const areaServiceInstance = Container.get(AreaService);
+
+        const { area_id } = req.params;
+
+        const areaRecord = await areaServiceInstance.getArea(parseInt(area_id));
+
+        res.status(200).json({ message: 'area obtained', data: areaRecord });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * UPDATE AREA
+   */
+  route.put(
+    '/:area_id',
+    validate.updateArea(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/areas endpoint with PUT Method');
+      try {
+        const areaServiceInstance = Container.get(AreaService);
+
+        const { area_id } = req.params;
+        const areaDTO = req.body;
+
+        await areaServiceInstance.updateArea(parseInt(area_id), areaDTO);
+
+        res.status(200).json({ message: 'area updated' });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
+   * DELETE AREA
+   */
+  route.delete(
+    '/:area_id',
+    validate.deleteArea(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/areas endpoint with DELETE Method');
+      try {
+        const areaServiceInstance = Container.get(AreaService);
+
+        const { area_id } = req.params;
+
+        await areaServiceInstance.deleteArea(parseInt(area_id));
+
+        res.status(200).json({ message: 'area deleted' });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
 };

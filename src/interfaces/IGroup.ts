@@ -9,6 +9,7 @@ export interface IGroup {
   description?: number;
   thumbnail?: string;
   is_active: boolean;
+  area_id: number;
 }
 export interface IGroupDTO {
   id?: number;
@@ -16,6 +17,7 @@ export interface IGroupDTO {
   description?: number;
   thumbnail?: string;
   is_active: boolean;
+  area_id: number;
 }
 
 export interface IGroupModel extends Model<IGroup & ILoger>, IGroup, ILoger {}
