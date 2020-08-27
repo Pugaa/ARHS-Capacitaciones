@@ -19,7 +19,7 @@ export default class FolderService {
   /**
    * Get groups
    */
-  public async getGroups(): Promise<any> {
+  public async getGroups(areaID: number): Promise<any> {
     try {
       const [record] = await this.pool.query(`
         SELECT
@@ -32,7 +32,7 @@ export default class FolderService {
         FROM team
         LEFT JOIN user_team ON user_team.team_id = team.id
         LEFT JOIN user ON user_team.user_id = user.id
-        WHERE team.deleted_at IS NULL
+        WHERE team.deleted_at IS NULL AND team.area_id = '${areaID}'
         GROUP BY team.id
       `);
       return record;

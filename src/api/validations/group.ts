@@ -1,9 +1,16 @@
 import { celebrate, Joi, Segments } from 'celebrate';
 
 export default {
+  mainRoute: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.number(),
+      }),
+    }),
   assignUserToGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.string(),
         group_id: Joi.string(),
       }),
       [Segments.BODY]: Joi.object().keys({
@@ -12,6 +19,9 @@ export default {
     }),
   createGroup: () =>
     celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.string(),
+      }),
       [Segments.BODY]: Joi.object().keys({
         name: Joi.string().required(),
         description: Joi.string(),
@@ -19,9 +29,16 @@ export default {
         is_active: Joi.boolean().required(),
       }),
     }),
+  getGroups: () =>
+    celebrate({
+      [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.string(),
+      }),
+    }),
   getGroupUsers: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.string(),
         group_id: Joi.string(),
       }),
       [Segments.QUERY]: Joi.object().keys({
@@ -35,6 +52,7 @@ export default {
   getGroupUsersUnattached: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.string(),
         group_id: Joi.string(),
       }),
       [Segments.QUERY]: Joi.object().keys({
@@ -47,12 +65,14 @@ export default {
   getGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.string(),
         group_id: Joi.string(),
       }),
     }),
   updateGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.string(),
         group_id: Joi.string(),
       }),
       [Segments.BODY]: Joi.object().keys({
@@ -65,12 +85,14 @@ export default {
   deleteGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.string(),
         group_id: Joi.string(),
       }),
     }),
   searchUserFromGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.string(),
         group_id: Joi.string(),
       }),
       [Segments.QUERY]: Joi.object().keys({
@@ -91,6 +113,7 @@ export default {
   deleteUsersFromGroup: () =>
     celebrate({
       [Segments.PARAMS]: Joi.object().keys({
+        area_id: Joi.string(),
         group_id: Joi.string(),
       }),
       [Segments.BODY]: Joi.object().keys({

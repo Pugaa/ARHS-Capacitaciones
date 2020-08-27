@@ -21,7 +21,8 @@ export default class AreaService {
       const updated = Boolean(await this.areaModel.update({ uid: areaUID }, { where: { id: recordID } }));
       if (!updated) throw new Error('cannot create area');
 
-      return { ...areaRecord };
+      const { dataValues: areaCreatedRecord } = await this.areaModel.findByPk(recordID);
+      return { ...areaCreatedRecord };
     } catch (error) {
       this.logger.error(`🔴 createArea error: %o`, error);
       throw error;

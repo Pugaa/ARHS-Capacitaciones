@@ -8,29 +8,34 @@ import { parse } from 'path';
 const route = Router();
 
 export default (app: Router) => {
-  app.use('/user-managment/groups', route);
+  app.use('/user-managment', route);
   /**
    * GET GROUPS
    */
-  route.get('', passport.authenticate('jwt', { session: false }), async (req, res, next) => {
-    const logger: Logger = Container.get('logger');
-    logger.debug('🔵 Calling /api/user-managment/groups endpoint with GET Method');
-    try {
-      const groupServiceInstance = Container.get(GroupService);
+  route.get(
+    '/areas/:area_id/groups',
+    validate.getGroups(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/groups endpoint with GET Method');
+      try {
+        const groupServiceInstance = Container.get(GroupService);
+        const { area_id } = req.params;
+        const groups = await groupServiceInstance.getGroups(parseInt(area_id));
 
-      const groups = await groupServiceInstance.getGroups();
-
-      res.status(200).json(groups);
-    } catch (error) {
-      logger.error(`🔴 Error: %o`, error);
-      return next(error);
-    }
-  });
+        res.status(200).json(groups);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
   /**
    * GET USERS UNATTACHED BY GROUP
    */
   route.get(
-    '/:group_id/users/unattached',
+    '/areas/:area_id/groups/:group_id/users/unattached',
     validate.getGroupUsersUnattached(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
@@ -58,7 +63,7 @@ export default (app: Router) => {
    * GET USERS BY GROUP
    */
   route.get(
-    '/:group_id/users',
+    '/areas/:area_id/groups/:group_id/users',
     validate.getGroupUsers(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
@@ -86,24 +91,33 @@ export default (app: Router) => {
   /**
    * CREATE GROUP
    */
-  route.post('', validate.createGroup(), passport.authenticate('jwt', { session: false }), async (req, res, next) => {
-    const logger: Logger = Container.get('logger');
-    logger.debug('🔵 Calling /api/groups/ endpoint with POST Method');
-    try {
-      const groupDTO = req.body;
-      const groupServiceInstance = Container.get(GroupService);
-      const createGroupResponse = await groupServiceInstance.createGroup(groupDTO);
-      res.status(200).json(createGroupResponse);
-    } catch (error) {
-      logger.error(`🔴 Error: %o`, error);
-      return next(error);
-    }
-  });
+  route.post(
+    '/areas/:area_id/groups',
+    validate.createGroup(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/groups/ endpoint with POST Method');
+      try {
+        const { area_id } = req.params;
+        const groupDTO = req.body;
+
+        groupDTO.area_id = area_id;
+
+        const groupServiceInstance = Container.get(GroupService);
+        const createGroupResponse = await groupServiceInstance.createGroup(groupDTO);
+        res.status(200).json(createGroupResponse);
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
   /**
    * GET GROUP
    */
   route.get(
-    '/:group_id',
+    '/areas/:area_id/groups/:group_id',
     validate.getGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
@@ -124,7 +138,7 @@ export default (app: Router) => {
    * UPDATE GROUP
    */
   route.put(
-    '/:group_id',
+    '/areas/:area_id/groups/:group_id',
     validate.updateGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
@@ -146,7 +160,7 @@ export default (app: Router) => {
    * DELETE GROUP
    */
   route.delete(
-    '/:group_id',
+    '/areas/:area_id/groups/:group_id',
     validate.deleteGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
@@ -167,7 +181,7 @@ export default (app: Router) => {
    * DELETE USER FROM GROUP
    */
   route.delete(
-    '/:group_id/users/:user_id',
+    '/areas/:area_id/groups/:group_id/users/:user_id',
     validate.deleteUserFromGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
@@ -188,7 +202,7 @@ export default (app: Router) => {
    * DELETE USERS FROM GROUP
    */
   route.post(
-    '/:group_id/users/delete-requests',
+    '/areas/:area_id/groups/:group_id/users/delete-requests',
     validate.deleteUsersFromGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
@@ -210,7 +224,7 @@ export default (app: Router) => {
    * SEARCH USER FROM GROUP
    */
   route.get(
-    '/:group_id/users/search',
+    '/areas/:area_id/groups/:group_id/users/search',
     validate.searchUserFromGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {
@@ -238,7 +252,7 @@ export default (app: Router) => {
    * ASSING USERS TO GROUP
    */
   route.post(
-    '/:group_id/users',
+    '/areas/:area_id/groups/:group_id/users',
     validate.assignUserToGroup(),
     passport.authenticate('jwt', { session: false }),
     async (req, res, next) => {

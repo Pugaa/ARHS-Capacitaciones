@@ -10,6 +10,7 @@ export default function UserFactory(sequelize: Sequelize): GroupStatic {
         type: DataTypes.INTEGER,
         primaryKey: true,
         unique: true,
+        autoIncrement: true,
       },
       area_id: {
         type: DataTypes.INTEGER,
