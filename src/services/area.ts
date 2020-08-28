@@ -103,7 +103,7 @@ export default class AreaService {
   public async searchAreas(payload: ISearchParams): Promise<any> {
     try {
       const jobTitlesRecord = await this.areaModel.findAll({
-        attributes: ['id', 'title', 'description'],
+        attributes: { exclude: ['createdAt', 'updatedAt', 'deletedAt'] },
         where: {
           [Op.and]: [
             {
