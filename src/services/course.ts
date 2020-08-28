@@ -496,7 +496,10 @@ export default class CourseService {
    */
   public async getCategories(): Promise<any> {
     try {
-      const categoriesRecord = await this.categoryModel.findAll({ attributes: ['id', 'category'] });
+      const categoriesRecord = await this.categoryModel.findAll({
+        attributes: ['id', 'category'],
+        order: [['category', 'ASC']],
+      });
       return { data: categoriesRecord };
     } catch (error) {
       this.logger.error(`🔴 getCategories error: %o`, error);
