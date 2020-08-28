@@ -32,4 +32,14 @@ export default {
         color: Joi.string(),
       }),
     }),
+  searchArea: () =>
+    celebrate({
+      [Segments.QUERY]: Joi.object().keys({
+        q: Joi.string().required(),
+        search_limit: Joi.number().integer().required(),
+        search_by: Joi.string()
+          .pattern(new RegExp(/^\w+(?:,\w+)*$/i))
+          .required(),
+      }),
+    }),
 };

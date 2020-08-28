@@ -111,6 +111,7 @@ export default class InstructorService {
     try {
       const jobTitlesRecord = await this.jobTitleModel.findAll({
         attributes: ['id', 'title', 'description'],
+        order: [['title', 'ASC']],
         // include: [
         //   {
         //     association: 'competencies',
@@ -263,6 +264,7 @@ export default class InstructorService {
     try {
       const searchOptions: any = {
         attributes: ['id', 'title', 'description', 'type'],
+        order: [['title', 'ASC']],
       };
 
       if (options.filter_by) searchOptions.where = { type: options.filter_by };

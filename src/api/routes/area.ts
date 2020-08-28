@@ -28,6 +28,35 @@ export default (app: Router) => {
     }
   });
   /**
+   * SEARCH AREAS
+   */
+  route.get(
+    '/search',
+    validate.searchArea(),
+    passport.authenticate('jwt', { session: false }),
+    async (req, res, next) => {
+      const logger: Logger = Container.get('logger');
+      logger.debug('🔵 Calling /api/user-managment/areas/search endpoint with GET Method');
+      try {
+        const areaServiceInstance = Container.get(AreaService);
+
+        const { q, search_limit, search_by } = req.query;
+        const searchBy: Array<string> = (search_by as string).split(',');
+
+        const areaRecord = await areaServiceInstance.searchAreas({
+          q: q as string,
+          search_limit: parseInt(search_limit as string),
+          search_by: searchBy,
+        });
+
+        res.status(200).json({ message: 'areas obtained', data: areaRecord });
+      } catch (error) {
+        logger.error(`🔴 Error: %o`, error);
+        return next(error);
+      }
+    },
+  );
+  /**
    * GET AREAS
    */
   route.get('', passport.authenticate('jwt', { session: false }), async (req, res, next) => {

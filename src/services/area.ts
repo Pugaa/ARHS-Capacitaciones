@@ -2,6 +2,8 @@ import Container, { Service, Inject } from 'typedi';
 import { Logger } from 'winston';
 import UtilsService from './utils';
 import { IAreaDTO, AreaStatic } from '../interfaces/IArea';
+import { ISearchParams } from '../types/apiRest';
+import { Op } from 'sequelize';
 
 @Service()
 export default class AreaService {
@@ -92,6 +94,34 @@ export default class AreaService {
       return 'area deleted';
     } catch (error) {
       this.logger.error(`🔴 deleteArea error: %o`, error);
+      throw error;
+    }
+  }
+  /**
+   * Search Job titles
+   */
+  public async searchAreas(payload: ISearchParams): Promise<any> {
+    try {
+      const jobTitlesRecord = await this.areaModel.findAll({
+        attributes: ['id', 'title', 'description'],
+        where: {
+          [Op.and]: [
+            {
+              [Op.or]: payload.search_by.map((el: any) => {
+                return {
+                  [el]: {
+                    [Op.like]: `%${payload.q}%`,
+                  },
+                };
+              }),
+            },
+          ],
+        },
+        limit: payload.search_limit,
+      });
+      return [...jobTitlesRecord];
+    } catch (error) {
+      this.logger.error(`🔴 searchAreas error: %o`, error);
       throw error;
     }
   }

@@ -267,7 +267,7 @@ export default class FolderService {
   ): Promise<any> {
     try {
       const record = await this.userModel.findAll({
-        attributes: ['id', 'first_name', 'last_name', 'job_title', 'photo'],
+        attributes: ['id', 'first_name', 'last_name', 'photo'],
         include: [
           {
             association: 'crew',
@@ -275,6 +275,10 @@ export default class FolderService {
             where: {
               id: groupId,
             },
+          },
+          {
+            association: 'job_title',
+            attributes: ['title'],
           },
         ],
         where: {
