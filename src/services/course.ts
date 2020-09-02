@@ -235,6 +235,12 @@ export default class CourseService {
               {
                 association: 'user',
                 attributes: ['id', 'first_name', 'last_name', 'photo', 'job_title'],
+                include: [
+                  {
+                    association: 'job_title',
+                    attributes: ['title'],
+                  },
+                ],
               },
             ],
           },
